@@ -3,6 +3,7 @@ import { useState, useEffect, memo } from 'react';
 import { ArrowUpRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion, useSpring, useMotionValue } from 'motion/react';
+import { cardWebpSrcSet } from '../../lib/utils';
 
 interface Project {
   id: string;
@@ -66,7 +67,7 @@ export const ProjectShowcase = memo(({ projects }: ProjectShowcaseProps) => {
 
   return (
     <div onMouseMove={handleMouseMove} onMouseLeave={() => setHoveredProject(null)} className="relative w-full">
-      {/* Floating Preview (Desktop only — mounts ONLY the currently hovered project) */}
+      {/* Floating Preview (Desktop only, mounts ONLY the currently hovered project) */}
       <motion.div
         className="pointer-events-none fixed top-0 left-0 z-40 overflow-hidden rounded-sm shadow-2xl hidden lg:block will-change-transform"
         style={{ x, y }}
@@ -99,13 +100,16 @@ export const ProjectShowcase = memo(({ projects }: ProjectShowcaseProps) => {
                   />
                 )
               ) : (
-                <img
-                  key={hoveredProject.id}
-                  src={activePreview.url}
-                  alt={hoveredProject.project}
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
-                />
+                <picture className="contents">
+                  <source type="image/webp" srcSet={cardWebpSrcSet(activePreview.url)} sizes="320px" />
+                  <img
+                    key={hoveredProject.id}
+                    src={activePreview.url}
+                    alt={hoveredProject.project}
+                    className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
+                  />
+                </picture>
               )}
               {activePreview.hasVideo && (
                 <div className="absolute top-3 right-3 flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-[#F4F4F0] bg-[#050505]/85 px-2 py-0.5 rounded-xs border border-white/15">
@@ -141,7 +145,6 @@ export const ProjectShowcase = memo(({ projects }: ProjectShowcaseProps) => {
                       <span className="text-xs font-mono text-white/60 tabular-nums shrink-0">
                         {project.year}
                       </span>
-                      <span aria-hidden="true" className="h-3.5 w-px bg-white/15 shrink-0" />
                       <div className="inline-flex items-center gap-2 min-w-0">
                         <h2 className="text-[#F4F4F0] font-display font-semibold text-lg sm:text-2xl tracking-[-0.02em] truncate">
                           {project.project}
@@ -157,9 +160,8 @@ export const ProjectShowcase = memo(({ projects }: ProjectShowcaseProps) => {
                       </div>
                     </div>
 
-                    <div className="text-white/70 text-xs sm:text-sm mt-2 font-light flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <div className="text-white/70 text-xs sm:text-sm mt-2 font-light flex flex-wrap items-center gap-x-5 gap-y-1">
                       <span>{project.client}</span>
-                      <span aria-hidden="true" className="h-3 w-px bg-white/20" />
                       <span className="text-white/85">{project.category}</span>
                     </div>
                   </div>
@@ -183,16 +185,19 @@ export const ProjectShowcase = memo(({ projects }: ProjectShowcaseProps) => {
                         />
                       )
                     ) : (
-                      <img
-                        src={mobileMedia.url}
-                        alt={project.project}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                        onError={() =>
-                          setFailedThumbIds((prev) => ({ ...prev, [project.id]: true }))
-                        }
-                      />
+                      <picture className="contents">
+                        <source type="image/webp" srcSet={cardWebpSrcSet(mobileMedia.url)} sizes="100vw" />
+                        <img
+                          src={mobileMedia.url}
+                          alt={project.project}
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedThumbIds((prev) => ({ ...prev, [project.id]: true }))
+                          }
+                        />
+                      </picture>
                     )}
                   </div>
                 </div>
