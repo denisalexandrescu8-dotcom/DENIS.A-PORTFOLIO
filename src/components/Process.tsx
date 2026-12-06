@@ -7,7 +7,7 @@ export default function Process() {
   return (
     <section id="process" className="section-padding border-t border-white/[0.08]">
       <div className="editorial-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-10 sm:mb-16">
           <div className="lg:col-span-5">
             <h2 className="text-3xl sm:text-5xl font-display font-semibold text-[#F4F4F0]">
               {content.process.sectionTitle}
@@ -21,7 +21,7 @@ export default function Process() {
         </div>
 
         {/* Open Staggered Architectural Progression — Zero Closed Boxes */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-12 items-start">
+        <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 sm:gap-x-10 gap-y-12 items-start overflow-x-auto snap-x snap-mandatory -mx-6 px-6 scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:overflow-visible sm:mx-0 sm:px-0 sm:scroll-px-0">
           {content.process.steps.map((step, index) => (
             <motion.div
               key={step.number}
@@ -29,7 +29,7 @@ export default function Process() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.45, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className={`group ${index % 2 === 1 ? 'lg:mt-12' : ''}`}
+              className={`group shrink-0 w-[78%] sm:w-auto snap-start ${index % 2 === 1 ? 'lg:mt-12' : ''}`}
             >
               <div className="text-5xl sm:text-6xl font-display font-light text-white/15 group-hover:text-[#F4F4F0] transition-colors duration-300 mb-5 tabular-nums tracking-tight">
                 {step.number}

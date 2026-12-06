@@ -21,7 +21,7 @@ export default function About() {
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-display font-semibold leading-[1.08] text-[#F4F4F0] text-balance">
               {content.about.headline}
             </h2>
-            <picture className="block mt-8 max-w-[340px]">
+            <picture className="block mt-8 max-w-[220px] sm:max-w-[340px]">
               <source type="image/webp" srcSet="/about/denis.webp" />
               <img
                 src="/about/denis.jpg"

@@ -41,7 +41,7 @@ export default function Services({ onSelectService }: ServicesProps) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <div className="flex md:grid md:grid-cols-2 gap-4 sm:gap-5 items-start md:items-stretch overflow-x-auto snap-x snap-mandatory -mx-6 px-6 scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:overflow-visible md:mx-0 md:px-0 md:scroll-px-0">
           {content.services.list.map((service, index) => {
             const cleanTitle = service.title.replace(/^\d+\.\s*/, '');
             const deliverables = service.deliverables.map((item) => (
@@ -57,7 +57,7 @@ export default function Services({ onSelectService }: ServicesProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.4, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="group flex flex-col p-6 sm:p-8 rounded-[2rem] [corner-shape:squircle] bg-white/[0.035] ring-1 ring-white/[0.09] hover:bg-white/[0.06] hover:ring-white/20 transition-colors duration-200"
+                className="group shrink-0 w-[84%] sm:w-[60%] md:w-auto snap-start flex flex-col p-6 sm:p-8 rounded-[2rem] [corner-shape:squircle] bg-white/[0.035] ring-1 ring-white/[0.09] hover:bg-white/[0.06] hover:ring-white/20 transition-colors duration-200"
               >
                 <span className="text-sm font-mono tabular-nums text-white/60 mb-5">0{index + 1}</span>
                 <h3 className="text-2xl sm:text-[1.7rem] font-display font-semibold text-[#F4F4F0] mb-3">{cleanTitle}</h3>

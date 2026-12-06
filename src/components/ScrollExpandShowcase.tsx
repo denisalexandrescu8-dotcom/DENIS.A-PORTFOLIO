@@ -160,14 +160,14 @@ export default function ScrollExpandShowcase() {
                 <div className="flex items-center gap-2 text-xs">
                   <span
                     className={`font-mono tabular-nums transition-colors ${
-                      selected ? 'text-[#F4F4F0]' : 'text-white/40 group-hover:text-white/70'
+                      selected ? 'text-[#F4F4F0]' : 'text-white/60 group-hover:text-white/80'
                     }`}
                   >
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <span
                     className={`font-display truncate transition-colors ${
-                      selected ? 'text-[#F4F4F0] font-medium' : 'text-white/45 group-hover:text-white/75'
+                      selected ? 'text-[#F4F4F0] font-medium' : 'text-white/65 group-hover:text-white/85'
                     }`}
                   >
                     {proj.project}

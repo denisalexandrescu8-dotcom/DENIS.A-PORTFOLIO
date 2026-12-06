@@ -17,7 +17,7 @@ export default function Conditions() {
           </div>
 
           {/* Right Open 2x2 Architectural Principles (Zero Boxes) */}
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-10">
+          <div className="lg:col-span-8 flex sm:grid sm:grid-cols-2 gap-x-6 sm:gap-x-12 gap-y-10 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:overflow-visible sm:mx-0 sm:px-0 sm:scroll-px-0">
             {content.conditions.items.map((item, index) => (
               <motion.div
                 key={index}
@@ -25,7 +25,7 @@ export default function Conditions() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.35, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="pt-6 border-t border-white/[0.14] group"
+                className="pt-6 border-t border-white/[0.14] group shrink-0 w-[78%] sm:w-auto snap-start"
               >
                 <span className="block text-xs font-mono text-[#F4F4F0] tabular-nums mb-3">
                   0{index + 1}

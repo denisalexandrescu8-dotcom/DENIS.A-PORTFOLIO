@@ -35,8 +35,8 @@ export default function Hero() {
 
           {/* Monumental Sculptural Display Headline */}
           <motion.h1
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.5, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
             className="text-[2.35rem] sm:text-6xl lg:text-[4.35rem] xl:text-[5rem] font-display font-semibold leading-[1.01] tracking-[-0.045em] text-[#F4F4F0] mb-10 text-balance"
           >
