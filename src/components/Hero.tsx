@@ -36,6 +36,12 @@ export default function Hero() {
             className="text-[2.35rem] sm:text-6xl lg:text-[4.35rem] xl:text-[5rem] font-display font-semibold leading-[1.01] tracking-[-0.045em] text-[#F4F4F0] mb-10 text-balance"
           >
             {content.hero.h1}
+            {content.hero.h1Accent && (
+              <>
+                {' '}
+                <span className="block text-premium-gold">{content.hero.h1Accent}</span>
+              </>
+            )}
           </motion.h1>
 
           {/* Editorial Subheadline + Single Focal CTA & Borderless Secondary Link */}
@@ -55,7 +61,7 @@ export default function Hero() {
                 onClick={() =>
                   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 }
-                className="group inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] px-7 bg-[#F4F4F0] text-[#050505] hover:bg-white transition-all duration-200 rounded-full font-display font-semibold text-sm tracking-tight whitespace-nowrap shrink-0 cursor-pointer shadow-[0_12px_40px_rgba(244,244,240,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+                className="group inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] px-7 bg-premium-gold text-[#050505] hover:bg-[#D8FF70] transition-all duration-200 rounded-full font-display font-semibold text-sm tracking-tight whitespace-nowrap shrink-0 cursor-pointer shadow-[0_12px_40px_rgba(200,255,62,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
               >
                 <span>{content.hero.primaryCta}</span>
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />

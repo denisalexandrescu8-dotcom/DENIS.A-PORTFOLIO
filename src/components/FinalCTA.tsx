@@ -442,7 +442,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group h-13 px-9 bg-[#F4F4F0] text-[#050505] hover:bg-white disabled:opacity-60 transition-all duration-200 rounded-full font-display font-semibold text-sm tracking-tight inline-flex items-center justify-center gap-2.5 cursor-pointer shadow-[0_12px_40px_rgba(244,244,240,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+                className="group h-13 px-9 bg-premium-gold text-[#050505] hover:bg-[#D8FF70] disabled:opacity-60 transition-all duration-200 rounded-full font-display font-semibold text-sm tracking-tight inline-flex items-center justify-center gap-2.5 cursor-pointer shadow-[0_12px_40px_rgba(200,255,62,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
               >
                 {isSubmitting ? (
                   <>
