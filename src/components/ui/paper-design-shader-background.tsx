@@ -1,5 +1,9 @@
-import React, { Component, memo, useEffect, useState } from 'react';
-import { MeshGradient } from '@paper-design/shaders-react';
+import React, { Component, Suspense, lazy, memo, useEffect, useState } from 'react';
+
+// Loaded after first paint so the WebGL runtime stays out of the main bundle.
+const MeshGradient = lazy(() =>
+  import('@paper-design/shaders-react').then((m) => ({ default: m.MeshGradient })),
+);
 
 class ShaderErrorBoundary extends Component<
   { children: React.ReactNode },
@@ -40,7 +44,11 @@ export const GradientBackground = memo(() => {
   const [webglReady, setWebglReady] = useState(false);
 
   useEffect(() => {
-    setWebglReady(canUseWebGL2());
+    // Start the shader once the page is idle, after the first paint.
+    const start = () => setWebglReady(canUseWebGL2());
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(start, { timeout: 2500 });
+    else setTimeout(start, 1200);
   }, []);
 
   const wavePaths = Array.from({ length: 26 }, (_, i) => {
@@ -66,6 +74,7 @@ export const GradientBackground = memo(() => {
       {/* Layer 1: Living WebGL Fluid Mesh Gradient (Pure Monochrome Black, Graphite & Silver-Alabaster) */}
       {webglReady && (
         <ShaderErrorBoundary>
+          <Suspense fallback={null}>
           <div className="absolute inset-0 opacity-65">
             <MeshGradient
               style={{ width: '100%', height: '100%' }}
@@ -75,6 +84,7 @@ export const GradientBackground = memo(() => {
               speed={0.22}
             />
           </div>
+        </Suspense>
         </ShaderErrorBoundary>
       )}
 
