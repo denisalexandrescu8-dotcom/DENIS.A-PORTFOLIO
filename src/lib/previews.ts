@@ -10,11 +10,3 @@ export const PROJECT_PREVIEWS: Record<string, string> = {
   'puerta-madriz': '/projects/previews/puerta-madriz-h.mp4',
 };
 
-// Hero mosaic: motion loops (src) and identity stills (no src), each linking to its project.
-export const HERO_REEL: { id: string; src?: string; poster: string }[] = [
-  { id: 'tabletop-creator', src: '/projects/previews/ttc-halloween-v.mp4', poster: '/projects/previews/ttc-halloween-v.jpg' },
-  { id: 'vanguard-campaign', poster: '/projects/cards/vanguard-campaign-800.webp' },
-  { id: 'teros-motion', src: '/projects/previews/teros-motion-h.mp4', poster: '/projects/previews/teros-motion-h.jpg' },
-  { id: 'conef-2025', poster: '/projects/cards/conef-2025-800.webp' },
-  { id: 'arcade-shangoclub', src: '/projects/previews/arcade-v.mp4', poster: '/projects/previews/arcade-v.jpg' },
-];
