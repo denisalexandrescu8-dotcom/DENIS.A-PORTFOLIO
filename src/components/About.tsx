@@ -1,48 +1,48 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function About() {
   const { content } = useLanguage();
 
   return (
-    <section id="about" className="section-padding overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+    <section id="about" className="section-padding">
+      <div className="editorial-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 lg:sticky lg:top-28"
           >
-            <div className="aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10">
-              <img 
-                src={content.about.image} 
-                alt={`${content.global.name} - Diseñador Gráfico & Creador de Contenido Visual`}
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
-                loading="lazy"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-            {/* Decorative elements */}
-            <div className="absolute top-1/2 -left-10 -translate-y-1/2 w-20 h-20 border border-white/10 rounded-full flex items-center justify-center text-[10px] font-mono uppercase tracking-widest rotate-90 text-white/70">
+            <span className="text-xs font-mono tracking-[0.18em] uppercase text-premium-gold mb-4 block">
               {content.about.badge}
-            </div>
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-display font-semibold leading-[1.08] text-[#F4F4F0] text-balance">
+              {content.about.headline}
+            </h2>
+            <div className="w-12 h-px bg-white/25 mt-7" aria-hidden="true" />
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
           >
-            <span className="text-xs font-mono uppercase tracking-[0.3em] text-premium-gold mb-6 block font-medium">{content.about.badge}</span>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-8 leading-tight text-white">
-              {content.about.headline}
-            </h2>
-            <div className="space-y-6 text-white/80 text-lg font-light leading-relaxed">
+            <div className="space-y-6 text-white/75 text-base sm:text-[17px] font-light leading-[1.75] max-w-[62ch]">
               {content.about.paragraphs.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
+                <p
+                  key={index}
+                  className={
+                    index === 0
+                      ? 'text-[#F4F4F0] text-lg sm:text-xl font-normal leading-relaxed'
+                      : ''
+                  }
+                >
+                  {paragraph}
+                </p>
               ))}
             </div>
           </motion.div>

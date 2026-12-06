@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface SEOProps {
   title?: string;
@@ -10,19 +11,26 @@ interface SEOProps {
 }
 
 export default function SEO({
-  title = "Denis Alexandrescu | Identidad visual y edición de vídeo",
-  description = "Denis Alexandrescu. Diseño gráfico y edición de vídeo.",
+  title,
+  description,
   image = "https://lh3.googleusercontent.com/d/1zi-oBDk1WAng22OjJt89mlLCt3odwkEC",
   url = "https://denisalexandrescu.com",
   type = "website",
   jsonLd,
 }: SEOProps) {
+  const { content, language } = useLanguage();
+
+  const resolvedTitle = title || content.seo.title;
+  const resolvedDescription = description || content.seo.description;
+  const resolvedLocale = language === 'es' ? 'es_ES' : 'en_US';
+
   useEffect(() => {
-    // 1. Update Title
-    document.title = title;
+    // 1. Update Document Title & Language
+    document.title = resolvedTitle;
+    document.documentElement.lang = language;
 
     // Helper function to update or create meta tags
-    const updateMeta = (name: string, content: string, isProperty = false) => {
+    const updateMeta = (name: string, metaContent: string, isProperty = false) => {
       const attribute = isProperty ? 'property' : 'name';
       let element = document.querySelector(`meta[${attribute}="${name}"]`);
       if (!element) {
@@ -30,7 +38,7 @@ export default function SEO({
         element.setAttribute(attribute, name);
         document.head.appendChild(element);
       }
-      element.setAttribute('content', content);
+      element.setAttribute('content', metaContent);
     };
 
     // Helper function to update link canonical
@@ -45,22 +53,22 @@ export default function SEO({
     };
 
     // 2. Standard Meta
-    updateMeta('description', description);
+    updateMeta('description', resolvedDescription);
     updateCanonical(url);
 
     // 3. Open Graph Meta
-    updateMeta('og:title', title, true);
-    updateMeta('og:description', description, true);
+    updateMeta('og:title', resolvedTitle, true);
+    updateMeta('og:description', resolvedDescription, true);
     updateMeta('og:url', url, true);
     updateMeta('og:type', type, true);
     updateMeta('og:image', image, true);
     updateMeta('og:site_name', 'Denis Alexandrescu', true);
-    updateMeta('og:locale', 'es_ES', true);
+    updateMeta('og:locale', resolvedLocale, true);
 
     // 4. Twitter Card Meta
     updateMeta('twitter:card', 'summary_large_image');
-    updateMeta('twitter:title', title);
-    updateMeta('twitter:description', description);
+    updateMeta('twitter:title', resolvedTitle);
+    updateMeta('twitter:description', resolvedDescription);
     updateMeta('twitter:image', image);
 
     // 5. Dynamic JSON-LD Structured Data
@@ -76,7 +84,7 @@ export default function SEO({
     } else if (scriptTag) {
       scriptTag.remove();
     }
-  }, [title, description, image, url, type, jsonLd]);
+  }, [resolvedTitle, resolvedDescription, resolvedLocale, language, image, url, type, jsonLd]);
 
   return null;
 }

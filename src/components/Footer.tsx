@@ -5,23 +5,24 @@ export default function Footer() {
   const { content } = useLanguage();
 
   return (
-    <footer className="py-12 px-6 md:px-12 lg:px-24 border-t border-white/5 bg-black transition-colors duration-300">
-      <div className="max-w-7xl mx-auto">
+    <footer className="py-14 border-t border-white/[0.08]">
+      <div className="editorial-container">
         <div className="mb-10 max-w-xl">
-          <p className="text-sm md:text-base text-white/70 font-light leading-relaxed">
+          <p className="text-sm sm:text-base text-white/65 font-light leading-relaxed">
             {content.footer.bio}
           </p>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 text-xs font-mono uppercase tracking-[0.15em] text-white/60 pt-6 border-t border-white/10">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs font-mono tracking-wide text-white/50 pt-6 border-t border-white/[0.08]">
           <div>
             © 2026 Denis Alexandrescu. {content.footer.rights}
           </div>
-          <div className="flex flex-wrap gap-6">
-            <Link to="/privacy" className="hover:text-white transition-colors">
+          <div className="flex flex-wrap items-center gap-4">
+            <Link to="/privacy" className="hover:text-[#F4F4F0] transition-colors">
               {content.ui.privacyPolicy}
             </Link>
-            <Link to="/terms" className="hover:text-white transition-colors">
+            <span aria-hidden="true" className="h-3 w-px bg-white/20" />
+            <Link to="/terms" className="hover:text-[#F4F4F0] transition-colors">
               {content.ui.termsOfService}
             </Link>
           </div>

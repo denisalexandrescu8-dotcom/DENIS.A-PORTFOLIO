@@ -5,8 +5,11 @@
     "whatsapp": "+34666160732",
     "location": "España"
   },
-  "topBanner": "Disponibilidad para nuevos proyectos · Respuesta en menos de 24 h",
-  "trustSectionHeadline": "Proyectos de identidad visual y vídeo para clientes en España y fuera de ella.",
+  "topBannerItems": [
+    "Disponibilidad para nuevos proyectos",
+    "Respuesta y primera valoración en menos de 24 h"
+  ],
+  "trustSectionHeadline": "Identidades visuales, sistemas gráficos y piezas de vídeo desarrolladas para marcas y clientes en España y fuera de ella.",
   "trustBrands": [
     "CONEF 2025",
     "Anna Language Coaching",
@@ -18,88 +21,95 @@
     "Puerta Madriz"
   ],
   "ui": {
-    "work": "Trabajo",
+    "work": "Proyectos",
     "services": "Servicios",
     "about": "Sobre mí",
     "contact": "Contacto",
-    "viewArchive": "Ver trabajos seleccionados",
-    "backToArchive": "Volver al Archivo",
-    "backToHome": "Volver al Inicio",
+    "viewArchive": "Ver archivo completo",
+    "backToArchive": "Volver al archivo",
+    "backToHome": "Volver al inicio",
     "role": "Rol",
     "deliverables": "Entregables",
     "client": "Cliente",
     "privacyPolicy": "Política de privacidad",
     "termsOfService": "Términos de servicio",
     "languageToggle": "EN",
-    "thanks": "¡Gracias!",
+    "thanks": "Mensaje recibido",
     "backToForm": "Volver al formulario",
     "allRightsReserved": "Todos los derechos reservados"
   },
   "seo": {
     "title": "Denis Alexandrescu | Identidad visual y edición de vídeo",
-    "description": "Diseño de identidad de marca y edición de vídeo para empresas y creadores. Plazos acordados, dos rondas de revisión y trato directo. Respondo en 24 h."
+    "description": "Diseño de identidad de marca y edición de vídeo para empresas, estudios y creadores. Alcance cerrado, plazos fijados por escrito y trato directo. Respuesta en 24 h."
   },
   "hero": {
     "h1": "Identidad visual y edición de vídeo para marcas que se toman en serio su imagen",
-    "subheadline": "Diseño marcas desde cero y edito contenido recurrente. Trato directo, plazos acordados antes de empezar y sin intermediarios.",
+    "subheadline": "Construyo marcas desde cero y edito contenido audiovisual recurrente con criterio gráfico. Hablas directamente con quien ejecuta el trabajo, con alcance y fechas de entrega cerradas antes de empezar.",
     "primaryCta": "Cuéntame tu proyecto",
     "secondaryCta": "Ver trabajos seleccionados",
-    "microcopy": "Trato directo con quien diseña · Plazos acordados antes de empezar"
+    "microcopyItems": [
+      "Trato directo sin intermediarios",
+      "Plazos fijados por escrito antes de empezar",
+      "Dos rondas de revisión incluidas"
+    ]
   },
   "caseStudies": {
     "sectionTitle": "Trabajos seleccionados",
-    "sectionSubtitle": "Identidades visuales y piezas de vídeo para proyectos de coaching de idiomas, compraventa de relojes e inmobiliaria. Cada encargo resuelto con criterio gráfico a medida.",
-    "viewAllCta": "Ver todos los proyectos"
+    "sectionSubtitle": "Sistemas de identidad visual, dirección gráfica y producción de vídeo para relojería, inmobiliaria, eventos, gastronomía y marcas personales. Cada encargo resuelto a medida según su contexto comercial.",
+    "viewAllCta": "Ver los 8 proyectos en el archivo"
   },
   "services": {
     "sectionTitle": "Servicios",
-    "sectionSubtitle": "Dos áreas principales de trabajo, con alcance acordado desde el primer día y dos rondas de revisión incluidas.",
+    "sectionSubtitle": "Cuatro líneas de trabajo pensadas para cubrir desde el nacimiento de una marca hasta su publicación continua en vídeo y redes, siempre con alcance delimitado desde el primer día.",
     "list": [
       {
         "id": "brand-identity",
         "title": "1. Identidad visual completa",
-        "description": "Para empresas que nacen o marcas que necesitan ordenar su imagen para transmitir solidez.",
+        "description": "Para empresas que salen al mercado o negocios consolidados cuya imagen actual se ha quedado por detrás de la calidad real de su producto o servicio.",
         "icon": "Palette",
         "deliverables": [
-          "Logotipo y variantes de uso",
-          "Paleta de color y tipografías definidas",
-          "Manual de uso de la marca",
-          "Archivos finales organizados para imprenta y digital",
-          "Entrega estimada: 3-4 semanas"
+          "Logotipo principal, símbolo y versiones adaptadas a cada formato",
+          "Sistema cromático y selección tipográfica jerarquizada",
+          "Manual de identidad con normas claras de uso y aplicación",
+          "Carpeta final con vectores editables y exportaciones para imprenta y digital",
+          "Plazo habitual de entrega: 3 a 4 semanas"
         ]
       },
       {
         "id": "video-editing",
         "title": "2. Edición de vídeo recurrente",
-        "description": "Para creadores, marcas personales y empresas que publican con frecuencia y delegan el montaje para centrarse en grabar.",
+        "description": "Para creadores, directivos y empresas que publican con regularidad y necesitan delegar la postproducción con garantías de ritmo, limpieza visual y puntualidad.",
         "icon": "Video",
         "deliverables": [
-          "Vídeo vertical para redes y formato largo para YouTube",
-          "Montaje con ritmo trabajado",
-          "Rotulación, grafismos y subtítulos",
-          "Lotes mensuales con entrega en 5 días laborables"
+          "Piezas verticales (Reels, Shorts, TikTok) y formato horizontal para YouTube",
+          "Montaje narrativo con ritmo dinámico, limpieza de audio y música",
+          "Rotulación a medida, grafismos de apoyo y subtítulos cuidados",
+          "Corrección y gradación de color consistente con tu marca",
+          "Trabajo por lotes mensuales con entregas en 5 días laborables"
         ]
       },
       {
         "id": "graphic-pieces",
         "title": "3. Piezas gráficas y cartelería",
-        "description": "Carteles, carruseles y piezas para campañas puntuales o lanzamientos.",
+        "description": "Diseño de activos visuales de alto impacto para lanzamientos comerciales, eventos presenciales, ciclos de contenido o campañas de publicidad.",
         "icon": "Share2",
         "deliverables": [
-          "Miniaturas para YouTube",
-          "Gráficas para anuncios",
-          "Cartelería para eventos"
+          "Cartelería impresa y digital para eventos, locales y promociones",
+          "Miniaturas de alta retención para canales de YouTube",
+          "Creatividades estáticas y en movimiento para anuncios y redes sociales",
+          "Adaptación de formatos lista para publicar o enviar a imprenta"
         ]
       },
       {
         "id": "art-direction",
         "title": "4. Dirección de arte puntual",
-        "description": "Supervisión del criterio visual de una campaña o revisión de piezas existentes antes de publicarlas.",
+        "description": "Supervisión del criterio estético de un lanzamiento o auditoría visual de una marca que necesita recuperar orden y coherencia antes de producir nuevas piezas.",
         "icon": "Target",
         "deliverables": [
-          "Revisión del estilo visual de la marca actual",
-          "Definición de pautas gráficas para lanzamientos",
-          "Coordinación de activos con el equipo del cliente"
+          "Diagnóstico visual de la marca y de sus canales actuales",
+          "Definición de referencias, encuadres, tipografías y pautas de estilo",
+          "Revisión de piezas existentes y guía de corrección para tu equipo",
+          "Acompañamiento directo durante la producción de la campaña"
         ]
       }
     ]
@@ -108,83 +118,82 @@
     "sectionTitle": "Condiciones claras antes de empezar",
     "items": [
       {
-        "title": "Plazos acordados antes de empezar",
-        "description": "Las fechas de entrega quedan fijadas por escrito antes de iniciar el trabajo."
+        "title": "Plazos acordados por escrito",
+        "description": "El calendario de hitos y la fecha de entrega final quedan fijados antes de iniciar el proyecto."
       },
       {
         "title": "Dos rondas de revisión incluidas",
-        "description": "Margen definido para ajustar detalles con el alcance delimitado."
+        "description": "Margen estructurado en cada fase para pulir cualquier detalle dentro del alcance acordado."
       },
       {
         "title": "Trato directo con quien diseña",
-        "description": "La comunicación se realiza de principio a fin conmigo."
+        "description": "Sin comerciales ni gestores de cuenta: hablas y revisas cada avance directamente conmigo."
       },
       {
-        "title": "Condiciones de pago",
-        "description": "50 % al inicio y 50 % a la entrega final. Presupuestos con validez de 15 días."
+        "title": "Reserva y forma de pago",
+        "description": "50 % al comenzar y 50 % previo al envío de los archivos finales. Presupuestos válidos durante 15 días."
       }
     ]
   },
   "about": {
     "badge": "Sobre mí",
-    "headline": "Criterio visual, técnica cuidada y comunicación directa",
-    "image": "https://picsum.photos/seed/denis/800/1000",
+    "headline": "Criterio visual, oficio técnico y comunicación sin intermediarios",
     "paragraphs": [
-      "Soy Denis Alexandrescu, diseñador y editor audiovisual con base en España. Graduado en Comunicación Audiovisual, trabajo con clientes de forma profesional e independiente desde 2024.",
-      "Trabajo sin intermediarios ni gestores de cuentas: hablas, revisas y decides directamente conmigo. No prometo fórmulas mágicas; garantizo rigor estético, entregas en la fecha acordada y un proceso ordenado de principio a fin.",
-      "He desarrollado proyectos en ámbitos tan distintos como el coaching de idiomas, la compraventa de relojes o el sector inmobiliario. Esa variedad me exige abordar cada encargo desde un folio en blanco, sin plantillas prefabricadas ni estilos forzados."
+      "Soy Denis Alexandrescu, diseñador gráfico y editor audiovisual con base en España. Graduado en Comunicación Audiovisual, desarrollo proyectos de identidad de marca y vídeo para clientes directos y estudios desde 2024.",
+      "Trabajo bajo una premisa sencilla: cuando contratas diseño o edición, quieres hablar con la persona que toma las decisiones visuales y ejecuta el archivo, no con un intermediario. No vendo fórmulas mágicas ni humo estratégico; ofrezco rigor estético, orden técnico y entregas en la fecha pactada.",
+      "He resuelto encargos para sectores con códigos muy distintos entre sí: desde compraventa de alta relojería, promoción inmobiliaria y congresos nacionales hasta restauración, ocio nocturno y marcas personales. Esa diversidad me obliga a empezar cada proyecto desde el problema real del cliente, sin reciclar plantillas ni imponer un estilo prefabricado."
     ],
     "agencyBlock": {
-      "title": "Colaboración con agencias y estudios",
-      "description": "Además de proyectos independientes para clientes directos, colaboro puntualmente como apoyo en diseño de identidad y edición de vídeo para estudios y agencias. Si encajo en tu equipo, escríbeme a",
+      "title": "Colaboración con agencias, productoras y estudios",
+      "description": "Además de trabajar con clientes finales, me integro puntualmente como refuerzo externo de diseño de identidad, cartelería y edición de vídeo para estudios y agencias que necesitan ampliar capacidad sin perder nivel de acabado. Si encajo en tu flujo de trabajo, escríbeme a",
       "email": "denisalexandrescu8@gmail.com"
     }
   },
   "process": {
     "sectionTitle": "Cómo trabajo",
-    "sectionSubtitle": "Plazos acordados por escrito antes de empezar y dos rondas de revisión incluidas.",
+    "sectionSubtitle": "Un proceso en cuatro pasos diseñado para evitar malentendidos, proteger tus plazos y llegar al resultado final sin fricción.",
     "steps": [
       {
         "number": "01",
-        "title": "Definición del encargo",
-        "description": "Analizo lo que necesitas, las referencias estéticas y el uso que tendrá cada pieza. Cierro el alcance por escrito antes de empezar."
+        "title": "Definición y alcance",
+        "description": "Aterrizamos objetivos, público, referencias estéticas y formatos necesarios. Dejo cerrados por escrito el presupuesto, los entregables y las fechas antes de empezar."
       },
       {
         "number": "02",
-        "title": "Propuesta y dirección",
-        "description": "Presento una primera dirección visual con aplicaciones de la marca o un primer corte de vídeo montado."
+        "title": "Dirección y primera propuesta",
+        "description": "Presento el camino visual construido con aplicaciones reales de marca o un primer corte completo de vídeo para evaluar narrativa, ritmo y tono sobre seguro."
       },
       {
         "number": "03",
-        "title": "Desarrollo y revisiones",
-        "description": "Ajusto los detalles con dos rondas de revisión incluidas para pulir tipografías, colores, ritmo de montaje o grafismos."
+        "title": "Refinamiento y revisiones",
+        "description": "Con dos rondas de revisión incluidas, ajustamos tipografías, proporciones, color, ritmo de montaje o grafismos hasta que cada pieza funcione con precisión."
       },
       {
         "number": "04",
-        "title": "Entrega final de archivos",
-        "description": "Recibes los archivos organizados en carpetas: vectores originales, tipografías, formatos de imprenta y web, o vídeos listos para publicar."
+        "title": "Entrega final organizada",
+        "description": "Recibes un paquete de archivos limpio y estructurado por carpetas: maestros vectoriales, licencias/fuentes, perfiles de imprenta y web, o másters de vídeo listos para publicar."
       }
     ]
   },
   "contact": {
     "h2": "Hablemos de tu próximo proyecto",
-    "subtitle": "Cuéntame qué necesitas y te respondo con una primera valoración y disponibilidad de fechas.",
-    "directEmailLabel": "Correo directo (clic para copiar)",
+    "subtitle": "Cuéntame qué necesitas desarrollar y en qué plazos te mueves. Te responderé en menos de 24 horas con una primera valoración realista y disponibilidad de fechas.",
+    "directEmailLabel": "Correo directo",
     "directEmail": "denisalexandrescu8@gmail.com",
-    "whatsappLabel": "WhatsApp directo",
-    "whatsappMessageText": "Hola Denis, me gustaría consultar la disponibilidad para un proyecto.",
-    "successMessage": "He recibido tu mensaje. Te responderé por correo en menos de 24 h con una primera valoración de fechas y presupuesto.",
+    "whatsappLabel": "Escribir por WhatsApp directo",
+    "whatsappMessageText": "Hola Denis, me gustaría comentarte un proyecto y consultar tu disponibilidad.",
+    "successMessage": "He recibido los detalles de tu encargo. Te responderé por correo en menos de 24 h con una primera valoración de enfoque, fechas y presupuesto.",
     "form": {
-      "nameLabel": "Nombre y apellidos",
-      "namePlaceholder": "Tu nombre o el de la empresa",
+      "nameLabel": "Nombre o empresa",
+      "namePlaceholder": "Tu nombre o el de tu marca",
       "emailLabel": "Correo electrónico",
       "emailPlaceholder": "nombre@empresa.com",
       "projectTypeLabel": "¿Qué necesitas desarrollar?",
       "projectTypeOptions": [
         "Identidad visual completa",
         "Edición de vídeo recurrente",
-        "Pieza o campaña puntual",
-        "Otro"
+        "Pieza gráfica o campaña puntual",
+        "Dirección de arte / Otro"
       ],
       "budgetLabel": "Presupuesto orientativo",
       "budgetOptions": [
@@ -194,26 +203,26 @@
         "Más de 2.500 €",
         "Aún por definir"
       ],
-      "messageLabel": "Cuéntame sobre el encargo",
-      "messagePlaceholder": "Breve descripción, enlaces de referencia si los tienes y fecha límite si existe.",
-      "submitButton": "Solicitar presupuesto",
-      "microcopy": "Te responderé por correo en menos de 24 h con una primera valoración de fechas y presupuesto."
+      "messageLabel": "Detalles del encargo",
+      "messagePlaceholder": "Describe brevemente qué buscas, qué piezas o vídeos necesitas, enlaces de referencia si los tienes y fecha objetivo.",
+      "submitButton": "Solicitar valoración y presupuesto",
+      "microcopy": "Respuesta directa por correo en menos de 24 h con disponibilidad y presupuesto orientativo."
     }
   },
   "footer": {
-    "bio": "Diseñador gráfico y editor audiovisual con base en España. Proyectos independientes y colaboraciones con agencias.",
+    "bio": "Diseñador gráfico y editor audiovisual con base en España. Identidad visual, dirección gráfica y postproducción de vídeo para marcas, creadores y agencias.",
     "rights": "Todos los derechos reservados."
   },
   "projectDetailClosing": {
-    "title": "¿Hablamos de tu proyecto?",
-    "subtitle": "Cuéntame qué necesitas y te responderé en menos de 24 h con una primera valoración.",
-    "primaryCta": "Pedir presupuesto",
-    "secondaryCta": "Ver otros proyectos"
+    "title": "¿Tienes en mente un proyecto similar?",
+    "subtitle": "Cuéntame qué necesitas construir y te responderé en menos de 24 h con disponibilidad de fechas y una primera valoración de presupuesto.",
+    "primaryCta": "Solicitar presupuesto para este servicio",
+    "secondaryCta": "Explorar más proyectos"
   },
   "archive": {
     "title": "Archivo de",
     "titleHighlight": "Proyectos",
-    "subtitle": "Una lista completa de proyectos pasados, experimentos y trabajos para clientes.",
+    "subtitle": "Catálogo completo de identidades visuales, campañas gráficas y producciones de vídeo realizadas para clientes.",
     "projects": [
       {
         "id": "creator-pro-assets",
@@ -225,16 +234,18 @@
         "gallery": [
           "https://lh3.googleusercontent.com/d/1eI7g7zPatJG8SCswgX_6F_fmHvNqPK0T"
         ],
-        "description": "Logotipo para una profesional de la enseñanza de idiomas.",
-        "role": "Diseñador gráfico",
-        "startingPoint": "Anna necesitaba un logotipo para su actividad como coach de idiomas.",
+        "description": "Identidad verbal y logotipo para una marca personal especializada en coaching de idiomas.",
+        "role": "Diseñador de identidad visual",
+        "startingPoint": "Anna necesitaba una identidad propia para lanzar su actividad independiente como coach de idiomas, diferenciándose desde el primer vistazo de las academias tradicionales.",
         "execution": [
-          "El símbolo funde dos formas en una: un cerebro trazado a línea que se convierte en un bocadillo de diálogo macizo. Pensar en un idioma y hablarlo, que es justo lo que distingue a un coach de una academia.",
-          "El logotipo va en minúsculas, con una sans geométrica de trazo redondeado y terminaciones blandas: cercanía antes que autoridad académica. Las tres palabras descienden de peso —«anna» en el más contundente, «coaching» casi en filete— para que el nombre propio se lea primero, porque la marca es ella y no el servicio.",
-          "La paleta se construye sobre una gama de violetas sobre negro, con el bocadillo en el tono más claro para que sea lo primero que salta. Una decisión deliberada para alejarse del azul y el rojo institucionales que usa casi todo el sector de idiomas."
+          "El símbolo funde dos conceptos en una sola lectura limpia: un cerebro trazado a línea continua que se transforma en un bocadillo de diálogo macizo. Sintetiza la idea de pensar en un idioma y atreverse a hablarlo, que es exactamente lo que separa el acompañamiento de un coach frente a una academia convencional.",
+          "El logotipo se construye en caja baja con una sans geométrica de trazo redondeado y terminaciones amables para priorizar la cercanía sobre la rigidez académica. Las tres palabras descienden progresivamente de grosor —«anna» con el peso principal y «coaching» en trazo ligero— para que el nombre propio lidere la marca.",
+          "La paleta apuesta por una escala de violetas luminosos sobre negro profundo, reservando el tono más claro para el bocadillo de diálogo como foco de atención. Una decisión deliberada para romper con el azul y rojo institucional que satura todo el sector de la enseñanza de idiomas."
         ],
         "deliverables": [
-          "Logotipo"
+          "Logotipo principal y símbolo",
+          "Versiones para fondo oscuro y claro",
+          "Paleta cromática y pauta tipográfica"
         ]
       },
       {
@@ -248,18 +259,18 @@
           "https://lh3.googleusercontent.com/d/19lBy4n4pXjCuMNupI1wtuRexg_XD8d4_",
           "https://lh3.googleusercontent.com/d/1FLc0fzakTTp9lgWhjmhsvOf-aLg7rHgU"
         ],
-        "description": "Identidad de marca completa para un negocio de compraventa de relojes.",
-        "role": "Director creativo",
-        "startingPoint": "L'Heure d'Or compra y vende relojes. Necesitaba una identidad completa, no solo un logotipo.",
+        "description": "Sistema de identidad visual completo para una firma especializada en compraventa de alta relojería.",
+        "role": "Director creativo y diseñador de marca",
+        "startingPoint": "L'Heure d'Or opera en la compraventa de relojes de colección. En transacciones de alto valor, la marca no podía conformarse con un logotipo suelto: necesitaba una identidad que transmitiera solvencia, discreción y oficio desde el primer contacto.",
         "execution": [
-          "La marca se articula en dos piezas que funcionan por separado: un monograma coronado, donde la H se enlaza con una curva que cierra el conjunto, y un logotipo en serif de caja alta, de remates marcados y contraste alto entre asta gruesa y fina.",
-          "En compraventa de relojes el cliente entrega o recibe piezas de mucho valor, así que la identidad tenía que transmitir solvencia desde el primer vistazo. De ahí los códigos clásicos del lujo —corona, oro sobre negro, serif con remate— asumidos sin ironía ni relectura moderna: una marca que se lee como establecida, no como recién llegada. El propio nombre, «la hora dorada», ya jugaba a favor.",
-          "El sistema se desarrolló en cuatro combinaciones —oro sobre negro, negro sobre blanco, blanco sobre gris y oro sobre bronce— por decisión propia, no por encargo: un rótulo, una tarjeta impresa a una tinta y una foto de redes no admiten la misma versión. Ese juego de positivos y negativos es lo que convierte un logotipo en una identidad utilizable."
+          "El sistema se articula en dos piezas autónomas y complementarias: un monograma coronado donde la letra H se enlaza mediante una curva continua que equilibra el conjunto, y una denominación en serif de caja alta con fuerte contraste entre astas gruesas y remates finos.",
+          "En el mercado de relojería de segunda mano, la confianza es el activo principal. Por eso se asumieron sin complejos los códigos clásicos de la alta relojería —motivo de corona, oro viejo sobre negro obsidiana y proporción clásica—, logrando una marca que se percibe consolidada y con patrimonio propio desde su lanzamiento.",
+          "Para garantizar su uso real en cualquier soporte, la identidad se cerró en cuatro matrices de color —oro sobre negro, negro sobre blanco, blanco sobre gris piedra y oro sobre bronce—. Así la marca mantiene el mismo carácter tanto en un sello lacrado o una tarjeta impresa a una tinta como en fotografía digital para coleccionistas."
         ],
         "deliverables": [
-          "Guía de identidad de marca",
-          "Logotipo y variantes",
-          "Paleta de color"
+          "Manual de identidad de marca",
+          "Logotipo, monograma y variantes de composición",
+          "Sistema cromático en cuatro combinaciones"
         ]
       },
       {
@@ -274,21 +285,24 @@
           "https://drive.google.com/file/d/13R9CHfv7ie-NyZk17t7N7ATGBb7WNZst/preview",
           "https://drive.google.com/file/d/1Vtsd2dZR-y9UpE25XjYz-1ivKFunMvK-/preview"
         ],
-        "description": "Vídeos cortos para mostrar inmuebles en redes sociales.",
-        "role": "Editor de vídeo y creador de contenido",
-        "startingPoint": "Templum necesitaba enseñar sus pisos en redes sociales en formato vídeo.",
+        "description": "Producción y edición de piezas de vídeo vertical para presentar inmuebles en redes sociales.",
+        "role": "Editor de vídeo y guionista",
+        "startingPoint": "Templum Real Estate necesitaba transformar la forma en que mostraba sus propiedades en redes sociales, pasando de galerías estáticas a recorridos en vídeo capaces de retener la atención y cualificar visitas reales.",
         "execution": [
-          "Cada pieza se construyó con distintos planos del inmueble montados sobre una voz en off, con guion escrito y grabado para la ocasión. La música sostiene el ritmo del recorrido y los subtítulos permiten seguir la narración sin sonido, que es como se ve la mayor parte del vídeo en redes."
+          "Cada pieza se estructuró como una visita guiada concisa: seleccionamos los planos arquitectónicos con mejor entrada de luz y amplitud espacial, montados al corte sobre una locución con guion escrito y grabado específicamente para destacar los puntos fuertes de cada vivienda.",
+          "El ritmo del montaje se apoya en una base musical limpia que acompaña el recorrido sin invadir la voz, incorporando rotulación y subtítulos de alta legibilidad para garantizar que el argumento comercial se entienda incluso cuando el usuario reproduce el vídeo sin sonido en móvil."
         ],
         "deliverables": [
-          "3 vídeos en formato corto"
+          "Lote de 3 vídeos verticales en formato corto",
+          "Guionización y locución en off",
+          "Subtitulado y adaptación para Reels y TikTok"
         ]
       },
       {
         "id": "arcade-shangoclub",
         "year": "2026",
         "client": "ShangoClub",
-        "project": "Arcade",
+        "project": "Arcade — ShangoClub",
         "category": "Contenido de Redes Sociales",
         "image": "https://lh3.googleusercontent.com/d/1DSCIAqYgCFefe9PCAYw_8VscHFcAkxqh",
         "gallery": [
@@ -303,20 +317,24 @@
           "https://drive.google.com/file/d/1N288yQ2m3DO8BfkDZ9ledLC1JyVNKtTK/preview?usp=sharing",
           "https://drive.google.com/file/d/1TBhNpSJjgsuDHbMjoC1eY_qYjGjBuMTV/preview?usp=sharing"
         ],
-        "description": "Creación de la identidad visual de ARCADE, una fiesta temática inmersiva organizada por ShangoClub con estética retro-futurista.",
-        "role": "Director Creativo",
+        "description": "Dirección visual, cartelería y campaña de motion graphics para la noche temática inmersiva ARCADE de ShangoClub.",
+        "role": "Director creativo y diseñador de motion",
+        "startingPoint": "ShangoClub lanzaba ARCADE, una producción temática de estética retro-futurista que necesitaba desmarcarse de la cartelería genérica de discoteca y construir un universo visual propio capaz de generar expectación durante semanas en Instagram y TikTok.",
+        "execution": [
+          "Desarrollamos un lenguaje visual inspirado en interfaces de consolas clásicas, pantallas CRT y tipografía modular de alto contraste, llevándolo a un terreno contemporáneo y nocturno donde toda la información clave (fecha, cartel y venta de entradas) se lee en menos de dos segundos.",
+          "La campaña se desplegó como un sistema coordinado de piezas estáticas y animadas: carteles principales, teasers en vídeo con ritmo percusivo, efectos de sonido arcade y formatos verticales para Stories y Reels que mantuvieron una estética unificada desde el primer anuncio hasta la noche del evento."
+        ],
         "deliverables": [
-          "Diseño Gráfico",
-          "Motion Graphics",
-          "Cartelería Digital",
-          "Contenido para Instagram Stories y Reels"
+          "Identidad gráfica del evento ARCADE",
+          "Cartelería digital principal y adaptaciones",
+          "7 piezas de vídeo y motion graphics para Reels y Stories"
         ]
       },
       {
         "id": "conef-2025",
         "year": "2025",
         "client": "CONEF 2025",
-        "project": "Identidad de Marca Completa",
+        "project": "CONEF 2025 — Identidad de Marca",
         "category": "Branding",
         "image": "https://lh3.googleusercontent.com/d/16qy54PX4EgqGN862uoqHTO20QGNYDzHc",
         "gallery": [
@@ -326,20 +344,25 @@
           "https://lh3.googleusercontent.com/d/1KDAxgqJ3HbS0s-h3Pht1kdQNWgaJLKGo",
           "https://lh3.googleusercontent.com/d/1I_Etgevx_DYOQekooGKkSfTKc1XT5dXK"
         ],
-        "description": "Creación integral de la identidad de marca de CONEF 2025 desde cero.",
-        "role": "Director Creativo & Diseñador de Identidad",
+        "description": "Creación integral de la identidad visual, manual de marca y aplicaciones para el evento CONEF 2025.",
+        "role": "Director creativo y diseñador de identidad",
+        "startingPoint": "La edición 2025 de CONEF requería una identidad visual construida desde cero que funcionara con rigor institucional ante ponentes, patrocinadores y asistentes, y que al mismo tiempo resolviera decenas de piezas físicas y digitales sin perder coherencia.",
+        "execution": [
+          "Diseñamos un sistema gráfico basado en geometría limpia, jerarquía tipográfica clara y una paleta sobria de alto contraste pensada para funcionar tanto en pantallas de auditorio como en impresión de gran formato.",
+          "Para facilitar el trabajo de organización y proveedores de imprenta, se redactó una guía completa de identidad con retículas, márgenes de seguridad, usos incorrectos y plantillas listas para aplicar en acreditaciones, papelería, escenarios, photocalls y comunicación digital."
+        ],
         "deliverables": [
-          "Guía Completa de Identidad de Marca",
-          "Manual de Estilo",
-          "Papelería Corporativa",
-          "Aplicaciones para Escenarios y Photocalls"
+          "Guía completa de identidad de marca",
+          "Manual de estilo y normativa gráfica",
+          "Papelería, acreditaciones y señalética",
+          "Diseño de aplicaciones para escenarios y photocalls"
         ]
       },
       {
         "id": "luxe-wear-launch",
         "year": "2025",
         "client": "Fernando Hernandez CEO",
-        "project": "Creación de Contenido Digital",
+        "project": "Fernando Hernandez CEO — Contenido Digital",
         "category": "Contenido de Redes Sociales, Edición de Video",
         "image": "https://drive.google.com/file/d/1_iMyeeN3FNL64r4N36Y6zRtPSP5Lud1p/preview?usp=sharing",
         "gallery": [
@@ -355,21 +378,24 @@
           "https://lh3.googleusercontent.com/d/1P07Jw1Wle6MN6dlq4Uex_9fbY6L_1CcB",
           "https://lh3.googleusercontent.com/d/1KJTb3BO5hsmOJZBR_rkN55WjzjFs8iui"
         ],
-        "description": "Estrategia audiovisual y producción de contenido para los canales oficiales de Fernando Hernandez CEO.",
-        "role": "Director Creativo, Editor de Video, Diseñador Gráfico",
+        "description": "Edición audiovisual, dirección estética y sistema de miniaturas para los canales oficiales de marca personal de Fernando Hernandez CEO.",
+        "role": "Director creativo, editor de vídeo y diseñador gráfico",
+        "startingPoint": "Para consolidar una marca personal de perfil directivo en vídeo y redes, el contenido no solo debía aportar valor verbal: tenía que verse y sonar con acabado cinematográfico y mantener una línea gráfica reconocible en cada publicación y miniatura.",
+        "execution": [
+          "En la edición de vídeo trabajamos un corte ágil pero sobrio, apoyado en diseño de sonido sutil, corrección y gradación de color cálida y grafismos limpios que refuerzan las ideas clave del discurso sin saturar la pantalla con efectos infantiles.",
+          "En paralelo, desarrollamos una línea de piezas gráficas y miniaturas con composición editorial, contraste fotográfico cuidado y tipografía contundente, logrando que todo el ecosistema digital del canal proyecte autoridad y coherencia visual."
+        ],
         "deliverables": [
-          "Diseño de Sonido",
-          "Edición de Video",
-          "Gradación y Corrección de Color",
-          "Diseño Gráfico",
-          "Thumbnails"
+          "Edición de vídeo y montaje narrativo",
+          "Diseño de sonido y gradación de color",
+          "Sistema de miniaturas (Thumbnails) y piezas gráficas para redes"
         ]
       },
       {
         "id": "techflow-web",
         "year": "2025",
         "client": "BBT Otra",
-        "project": "Branding de Restaurante",
+        "project": "BBT Otra — Branding Gastronómico",
         "category": "Branding",
         "image": "https://lh3.googleusercontent.com/d/1DFliI-IoIKv7vnZCDKimOCRV1_YxBwPj",
         "gallery": [
@@ -380,20 +406,24 @@
           "https://lh3.googleusercontent.com/d/1fImHese-ZE1azfYtisMP5GP026qsHKCN",
           "https://drive.google.com/file/d/1BW2OJulV6bjg45dEM9YxeGWRLRWXGs5O/preview"
         ],
-        "description": "Branding completo y dirección visual gastronómica para el restaurante BBT Otra.",
-        "role": "Diseñador Gráfico & Brand Designer",
+        "description": "Identidad visual, cartas, rotulación y dirección gráfica para el restaurante BBT Otra.",
+        "role": "Diseñador de marca y director de arte",
+        "startingPoint": "En restauración, la marca se toca y se vive dentro del local. BBT Otra necesitaba una identidad con personalidad propia que trasladara el carácter de su propuesta gastronómica tanto a la fachada y las cartas físicas como a su presencia en redes.",
+        "execution": [
+          "Construimos un sistema visual expresivo y directo, con una selección tipográfica de fuerte presencia en titulares y una maquetación de cartas y menús pensada para que el comensal lea con comodidad y perciba cuidado en cada detalle.",
+          "La identidad se extendió a todos los puntos de contacto del restaurante: rotulación exterior e interior, cartelería promocional, soportes de mesa y piezas audiovisuales cortas para trasladar el ambiente del local al entorno digital."
+        ],
         "deliverables": [
-          "Diseño de Identidad",
-          "Cartelería y Menús",
-          "Rotulación",
-          "Material Promocional"
+          "Identidad visual del restaurante",
+          "Diseño de cartas, menús y cartelería",
+          "Rotulación y material promocional impreso y digital"
         ]
       },
       {
         "id": "puerta-madriz",
         "year": "2025",
         "client": "Puerta Madriz",
-        "project": "Diseño de Contenido para Discoteca",
+        "project": "Puerta Madriz — Campañas y Redes",
         "category": "Contenido de Redes Sociales",
         "image": "https://lh3.googleusercontent.com/d/1Ju2UBEYEM9dr4m1US5_WbHaLIxth4Sfx",
         "gallery": [
@@ -404,13 +434,17 @@
           "https://lh3.googleusercontent.com/d/1neB2_u12QV0sMtfiJJE7r1B0OfsZuDPD",
           "https://lh3.googleusercontent.com/d/1jMwGEYlRJvYJEaQJOhyUtcArdyKh0fy-"
         ],
-        "description": "Creación de publicaciones dinámicas y llamativas para las redes sociales de la discoteca Puerta Madriz.",
-        "role": "Diseñador Gráfico & Content Creator",
+        "description": "Diseño de cartelería semanal, piezas animadas y estrategia visual en redes sociales para la sala Puerta Madriz.",
+        "role": "Diseñador gráfico y creador de contenido",
+        "startingPoint": "En el sector del ocio nocturno, el ritmo de publicación semanal suele hacer que las marcas pierdan consistencia y caigan en carteles improvisados. Puerta Madriz necesitaba mantener un flujo constante de piezas llamativas sin perder identidad como sala.",
+        "execution": [
+          "Definimos una estructura gráfica versátil que permite anunciar cada sesión, artista invitado o fiesta especial con un impacto visual inmediato en el feed y en Stories, manteniendo siempre los códigos de color, composición y sello de la sala.",
+          "Combinamos cartelería estática de alto contraste con adaptaciones en vídeo para Instagram Stories y Reels, logrando una comunicación ágil, ordenada y reconocible semana tras semana."
+        ],
         "deliverables": [
-          "Diseño de Posts",
-          "Estrategia Visual",
-          "Contenido para Instagram Stories",
-          "Carteles de Fiesta"
+          "Cartelería para sesiones y eventos especiales",
+          "Piezas gráficas y animadas para Instagram Feed y Stories",
+          "Línea visual continua para redes sociales"
         ]
       }
     ]
@@ -420,23 +454,23 @@
     "sections": [
       {
         "title": "1. Información que Recopilamos",
-        "content": "Recopilamos la información que nos proporciona directamente cuando completa el formulario de contacto o se comunica por correo electrónico. Esto incluye su nombre, dirección de correo electrónico, tipo de proyecto y detalles del encargo."
+        "content": "Recopilamos únicamente la información que nos proporcionas directamente al completar el formulario de contacto o escribirnos por correo electrónico: nombre, dirección de correo, tipo de encargo, presupuesto orientativo y descripción del proyecto."
       },
       {
-        "title": "2. Cómo Usamos Su Información",
-        "content": "Usamos la información exclusivamente para responder a sus consultas, elaborar valoraciones de fechas y presupuestos, y comunicarnos sobre los encargos solicitados."
+        "title": "2. Uso de la Información",
+        "content": "Utilizamos tus datos exclusivamente para responder a tu solicitud, valorar la viabilidad y las fechas del proyecto, preparar el presupuesto correspondiente y mantener la comunicación profesional derivada del encargo."
       },
       {
-        "title": "3. Intercambio de Información",
-        "content": "No compartimos, vendemos ni alquilamos su información personal a terceros con fines comerciales ni de marketing."
+        "title": "3. Confidencialidad y Terceros",
+        "content": "No vendemos, alquilamos ni cedemos tus datos personales a terceros con fines comerciales ni publicitarios. Toda la información compartida sobre tu proyecto o empresa se trata con estricta confidencialidad."
       },
       {
         "title": "4. Seguridad de los Datos",
-        "content": "Tomamos medidas organizativas razonables para proteger su información frente a pérdida, uso indebido, acceso no autorizado o alteración."
+        "content": "Aplicamos medidas técnicas y organizativas razonables para proteger la información recibida frente a accesos no autorizados, pérdida o alteración."
       },
       {
-        "title": "5. Contacto",
-        "content": "Si tiene alguna pregunta sobre esta Política de Privacidad, contáctenos en denisalexandrescu8@gmail.com."
+        "title": "5. Contacto y Derechos",
+        "content": "Puedes solicitar el acceso, rectificación o eliminación de tus datos en cualquier momento escribiendo directamente a denisalexandrescu8@gmail.com."
       }
     ]
   },
@@ -444,24 +478,24 @@
     "lastUpdated": "Última actualización: 2026",
     "sections": [
       {
-        "title": "1. Aceptación de los Términos",
-        "content": "Al acceder y utilizar este sitio web, usted acepta estar sujeto a los términos y condiciones aquí dispuestos."
+        "title": "1. Alcance y Presupuestos",
+        "content": "Todo encargo de identidad visual, diseño gráfico o edición de vídeo comienza con una propuesta escrita donde se detallan los entregables, el calendario de fechas y el presupuesto. Los presupuestos emitidos tienen una validez de 15 días naturales."
       },
       {
-        "title": "2. Servicios Prestados",
-        "content": "Denis Alexandrescu proporciona servicios profesionales de diseño de identidad visual y edición audiovisual. Los alcances y plazos específicos se fijan por escrito antes de iniciar cada encargo."
+        "title": "2. Condiciones de Pago",
+        "content": "Para reservar fechas e iniciar el trabajo se abona el 50 % del presupuesto aprobado. El 50 % restante se abona una vez aprobadas las piezas y antes del envío de los archivos finales editables o másters de vídeo."
       },
       {
-        "title": "3. Propiedad Intelectual",
-        "content": "Salvo pacto en contrario por escrito, todos los entregables y derechos de uso se transfieren al cliente una vez completado el pago final estipulado."
+        "title": "3. Revisiones y Modificaciones",
+        "content": "Cada proyecto o lote incluye dos rondas de revisión dentro del alcance acordado inicialmente. Cualquier ampliación de alcance o pieza adicional solicitada posteriormente se valorará y presupuestará por separado."
       },
       {
-        "title": "4. Revisiones y Plazos",
-        "content": "Cada proyecto incluye dos rondas de revisión dentro del alcance acordado. Los plazos de entrega quedan fijados por escrito antes de iniciar el trabajo."
+        "title": "4. Propiedad Intelectual y Derechos de Uso",
+        "content": "Una vez completado el pago total del proyecto, el cliente recibe los derechos de uso y explotación acordados sobre las piezas finales entregadas. Denis Alexandrescu conserva el derecho a mostrar el trabajo realizado en su portfolio profesional, salvo acuerdo expreso de confidencialidad firmado entre las partes."
       },
       {
         "title": "5. Contacto",
-        "content": "Para cualquier consulta sobre estos términos, escríbanos a denisalexandrescu8@gmail.com."
+        "content": "Para cualquier consulta sobre estas condiciones de trabajo, puedes escribir directamente a denisalexandrescu8@gmail.com."
       }
     ]
   }

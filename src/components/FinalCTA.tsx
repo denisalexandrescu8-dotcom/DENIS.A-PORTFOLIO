@@ -1,22 +1,68 @@
-import { motion } from 'framer-motion';
-import { ArrowRight, Mail, MessageSquare, AlertCircle, Loader2 } from 'lucide-react';
-import React, { useState } from 'react';
+import { motion } from 'motion/react';
+import { ArrowRight, Mail, MessageSquare, AlertCircle, Loader2, CheckCircle2, ExternalLink } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import CopyToClipboard from './CopyToClipboard';
-import { LiquidButton } from './ui/liquid-glass-button';
 
-export default function FinalCTA() {
+interface FinalCTAProps {
+  preselectedService?: { index: number; nonce: number } | null;
+}
+
+export default function FinalCTA({ preselectedService }: FinalCTAProps) {
   const { content, language } = useLanguage();
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [deliveryState, setDeliveryState] = useState<'idle' | 'server' | 'fallback'>('idle');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    projectType: 'Identidad visual completa',
-    budget: '1.000 € – 2.500 €',
-    message: ''
-  });
+  const [highlightServiceGroup, setHighlightServiceGroup] = useState(false);
+
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [projectTypeIndex, setProjectTypeIndex] = useState(0);
+  const [budgetIndex, setBudgetIndex] = useState(2);
+  const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState(''); // Honeypot
+
+  const projectTypeOptions = content.contact.form.projectTypeOptions;
+  const budgetOptions = content.contact.form.budgetOptions;
+
+  const selectedProjectType = projectTypeOptions[projectTypeIndex] || projectTypeOptions[0];
+  const selectedBudget = budgetOptions[budgetIndex] || budgetOptions[0];
+
+  useEffect(() => {
+    if (!preselectedService) return;
+    const safeIdx = Math.max(0, Math.min(preselectedService.index, projectTypeOptions.length - 1));
+    setProjectTypeIndex(safeIdx);
+    setDeliveryState('idle');
+    setHighlightServiceGroup(true);
+    const timer = window.setTimeout(() => setHighlightServiceGroup(false), 1600);
+    return () => window.clearTimeout(timer);
+  }, [preselectedService, projectTypeOptions.length]);
+
+  const formattedBriefText = useMemo(() => {
+    if (language === 'en') {
+      return `Name: ${name}\nEmail: ${email}\nProject Type: ${selectedProjectType}\nEstimated Budget: ${selectedBudget}\n\nProject Details:\n${message}`;
+    }
+    return `Nombre: ${name}\nCorreo: ${email}\nTipo de encargo: ${selectedProjectType}\nPresupuesto orientativo: ${selectedBudget}\n\nDetalles del encargo:\n${message}`;
+  }, [language, name, email, selectedProjectType, selectedBudget, message]);
+
+  const mailtoUrl = useMemo(() => {
+    const subject = encodeURIComponent(
+      language === 'en'
+        ? `New Project Inquiry: ${name} — ${selectedProjectType}`
+        : `Nuevo proyecto: ${name} — ${selectedProjectType}`
+    );
+    const body = encodeURIComponent(formattedBriefText);
+    return `mailto:${content.global.email}?subject=${subject}&body=${body}`;
+  }, [language, name, selectedProjectType, formattedBriefText, content.global.email]);
+
+  const whatsappBriefUrl = useMemo(() => {
+    const phone = content.global.whatsapp.replace(/\+/g, '').replace(/\s/g, '');
+    const intro =
+      language === 'en'
+        ? `Hi Denis, I'd like to request an estimate:\n\n`
+        : `Hola Denis, te escribo para pedir presupuesto:\n\n`;
+    return `https://wa.me/${phone}?text=${encodeURIComponent(intro + formattedBriefText)}`;
+  }, [content.global.whatsapp, language, formattedBriefText]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,99 +75,180 @@ export default function FinalCTA() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name,
+          email,
+          projectType: selectedProjectType,
+          budget: selectedBudget,
+          message,
+          website,
+          language,
+        }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (response.ok && data.success) {
-        setIsSubmitted(true);
+        if (data.deliveryMode === 'fallback') {
+          setDeliveryState('fallback');
+        } else {
+          setDeliveryState('server');
+        }
+      } else if (response.status >= 400 && response.status < 500 && data.error) {
+        setErrorMessage(data.error);
       } else {
-        throw new Error(data.error || 'Error al enviar mensaje');
+        setDeliveryState('fallback');
       }
-    } catch (err: any) {
-      console.warn('API contact request failed, falling back to mailto:', err);
-      const subject = encodeURIComponent(`Nuevo Proyecto: ${formData.name} - ${formData.projectType}`);
-      const body = encodeURIComponent(
-        `Nombre: ${formData.name}\nEmail: ${formData.email}\nTipo de encargo: ${formData.projectType}\nPresupuesto: ${formData.budget}\n\nDetalles del encargo:\n${formData.message}`
-      );
-      const mailtoUrl = `mailto:${content.global.email}?subject=${subject}&body=${body}`;
-      
-      const tempLink = document.createElement('a');
-      tempLink.href = mailtoUrl;
-      tempLink.style.display = 'none';
-      document.body.appendChild(tempLink);
-      tempLink.click();
-      document.body.removeChild(tempLink);
-
-      setIsSubmitted(true);
+    } catch {
+      setDeliveryState('fallback');
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  if (isSubmitted) {
+  const resetForm = () => {
+    setDeliveryState('idle');
+    setErrorMessage(null);
+  };
+
+  if (deliveryState === 'server') {
     return (
-      <section id="contact" className="section-padding relative overflow-hidden">
-        <div className="max-w-3xl mx-auto glass p-12 md:p-20 rounded-[3rem] border border-white/10 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="space-y-8"
-          >
-            <h2 className="text-4xl font-display font-bold text-white">{content.ui.thanks}</h2>
-            <p className="text-xl text-white/80 font-light max-w-lg mx-auto leading-relaxed">
-              {content.contact.successMessage || (language === 'es' 
-                ? 'He recibido tu mensaje. Te responderé por correo en menos de 24 h con una primera valoración de fechas y presupuesto.' 
-                : 'I have received your message. I will reply by email within 24 hours with an initial assessment and timeline.')}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-              <LiquidButton 
-                onClick={() => setIsSubmitted(false)}
-                className="text-white font-bold"
-                size="lg"
-              >
-                {content.ui.backToForm}
-              </LiquidButton>
-            </div>
-          </motion.div>
+      <section id="contact" className="section-padding border-t border-white/[0.08]">
+        <div className="editorial-container">
+          <div className="max-w-2xl mx-auto py-12 text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="space-y-6"
+            >
+              <div className="w-12 h-12 rounded-full bg-premium-gold/15 flex items-center justify-center mx-auto text-premium-gold">
+                <CheckCircle2 size={24} />
+              </div>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold text-[#F4F4F0]">
+                {content.ui.thanks}
+              </h2>
+              <p className="text-base sm:text-lg text-white/75 font-light max-w-lg mx-auto leading-relaxed">
+                {content.contact.successMessage}
+              </p>
+              <div className="pt-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setName('');
+                    setEmail('');
+                    setMessage('');
+                    resetForm();
+                  }}
+                  className="inline-flex items-center justify-center h-11 px-7 bg-[#F4F4F0] text-[#050505] hover:bg-white transition-colors rounded-full font-display font-semibold text-sm cursor-pointer"
+                >
+                  {content.ui.backToForm}
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (deliveryState === 'fallback') {
+    return (
+      <section id="contact" className="section-padding border-t border-white/[0.08]">
+        <div className="editorial-container">
+          <div className="max-w-2xl mx-auto py-12 text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="space-y-6"
+            >
+              <div className="w-12 h-12 rounded-full bg-premium-gold/15 flex items-center justify-center mx-auto text-premium-gold">
+                <Mail size={22} />
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-display font-semibold text-[#F4F4F0]">
+                {language === 'es' ? 'Tu consulta está lista para enviar' : 'Your Inquiry Is Ready to Send'}
+              </h2>
+              <p className="text-base text-white/75 font-light max-w-xl mx-auto leading-relaxed">
+                {language === 'es'
+                  ? 'Para asegurar que me llega al instante, envíala directamente desde tu correo o por WhatsApp con todos los datos ya rellenados:'
+                  : 'To make sure it reaches me immediately, send it directly from your email app or WhatsApp with all your details pre-filled:'}
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-3.5 justify-center pt-2">
+                <a
+                  href={mailtoUrl}
+                  className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-[#F4F4F0] text-[#050505] hover:bg-white font-display font-semibold text-xs sm:text-sm transition-colors"
+                >
+                  <Mail size={16} />
+                  <span>{language === 'es' ? 'Abrir correo pre-rellenado' : 'Open Pre-Filled Email'}</span>
+                  <ExternalLink size={14} />
+                </a>
+
+                <a
+                  href={whatsappBriefUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-transparent border border-white/25 hover:border-white/60 text-[#F4F4F0] font-display font-medium text-xs sm:text-sm transition-colors"
+                >
+                  <MessageSquare size={16} className="text-[#F4F4F0]" />
+                  <span>{language === 'es' ? 'Enviar por WhatsApp' : 'Send via WhatsApp'}</span>
+                </a>
+              </div>
+
+              <div className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-4 border-t border-white/10">
+                <div className="flex items-center gap-3 text-xs font-mono text-white/65">
+                  <span>{language === 'es' ? 'Copiar resumen del encargo:' : 'Copy project summary:'}</span>
+                  <CopyToClipboard text={formattedBriefText} />
+                </div>
+                <span aria-hidden="true" className="hidden sm:inline-block h-3.5 w-px bg-white/20" />
+                <button
+                  type="button"
+                  onClick={resetForm}
+                  className="text-xs font-mono uppercase tracking-wider text-white/65 hover:text-white underline underline-offset-4 cursor-pointer"
+                >
+                  {content.ui.backToForm}
+                </button>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
     );
   }
 
   return (
-    <section id="contact" className="section-padding relative overflow-hidden">
-      <div className="max-w-5xl mx-auto glass p-10 md:p-16 rounded-[3rem] border border-white/10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+    <section id="contact" className="section-padding border-t border-white/[0.08]">
+      <div className="editorial-container">
+        {/* Open 12-Column Editorial Contact Layout (Zero Outer Box, Zero Inner Card Boxes) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+          {/* Left Column: Editorial Lead + Unboxed Direct Channels */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-left flex flex-col justify-between"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.4 }}
+            className="lg:col-span-5 flex flex-col justify-between text-left"
           >
             <div>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6 leading-[1.05] tracking-tight text-white">
+              <h2 className="text-3xl sm:text-5xl font-display font-semibold mb-6 leading-[1.04] text-[#F4F4F0]">
                 {content.contact.h2}
               </h2>
-              <p className="text-lg text-white/80 mb-8 font-light leading-relaxed">
+              <p className="text-base sm:text-lg text-white/75 mb-12 font-light leading-relaxed max-w-[42ch]">
                 {content.contact.subtitle}
               </p>
             </div>
 
-            <div className="space-y-5">
-              {/* Direct email card with copy */}
-              <div className="flex items-center gap-4 text-white/80 p-4 rounded-2xl bg-white/[0.02] border border-white/10 group">
-                <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-premium-gold shrink-0 group-hover:border-premium-gold/40 transition-all">
-                  <Mail size={20} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="text-xs font-mono uppercase tracking-widest text-white/60 mb-1">
-                    {content.contact.directEmailLabel}
-                  </div>
-                  <div className="text-base md:text-lg break-all font-medium text-white">
-                    {content.contact.directEmail}
+            <div className="border-t border-white/[0.12] divide-y divide-white/[0.12]">
+              {/* Unboxed Direct Email Row */}
+              <div className="py-5 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <Mail size={17} className="text-premium-gold shrink-0" />
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-mono uppercase tracking-wider text-white/50 mb-0.5">
+                      {content.contact.directEmailLabel}
+                    </div>
+                    <div className="text-sm sm:text-base break-all font-medium text-[#F4F4F0]">
+                      {content.contact.directEmail}
+                    </div>
                   </div>
                 </div>
                 <div className="shrink-0">
@@ -129,175 +256,232 @@ export default function FinalCTA() {
                 </div>
               </div>
 
-              {/* WhatsApp direct — without showing phone number */}
+              {/* Unboxed Direct WhatsApp Row */}
               {content.global.whatsapp && (
-                <a 
+                <a
                   href={`https://wa.me/${content.global.whatsapp.replace(/\+/g, '').replace(/\s/g, '')}?text=${encodeURIComponent(content.contact.whatsappMessageText)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 text-white/80 p-4 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-emerald-500/40 hover:bg-emerald-500/5 transition-all group"
+                  className="py-5 flex items-center justify-between gap-4 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
                 >
-                  <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400 shrink-0 group-hover:scale-105 transition-all">
-                    <MessageSquare size={20} />
-                  </div>
-                  <div className="flex-1">
-                    <div className="text-base font-medium text-white">
+                  <div className="flex items-center gap-3.5">
+                    <MessageSquare size={17} className="text-[#F4F4F0] shrink-0" />
+                    <span className="text-sm sm:text-base font-medium text-[#F4F4F0] group-hover:text-white transition-colors">
                       {content.contact.whatsappLabel}
-                    </div>
+                    </span>
                   </div>
+                  <ArrowRight
+                    size={16}
+                    className="text-white/45 group-hover:text-[#F4F4F0] group-hover:translate-x-1 transition-all"
+                  />
                 </a>
               )}
             </div>
           </motion.div>
 
+          {/* Right Column: Minimalist Editorial Form with Bottom-Line Inputs */}
           <motion.form
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="space-y-5 text-left"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.4, delay: 0.06 }}
+            className="lg:col-span-7 space-y-9 text-left"
             onSubmit={handleSubmit}
           >
+            {/* Invisible honeypot field for spam bots */}
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="contact-website">Website</label>
+              <input
+                id="contact-website"
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
+            </div>
+
             {errorMessage && (
-              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm flex items-center gap-3">
-                <AlertCircle size={18} />
+              <div
+                role="alert"
+                className="p-4 rounded-xl bg-red-500/10 border border-red-500/35 text-red-200 text-sm flex items-center gap-3"
+              >
+                <AlertCircle size={17} className="shrink-0" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="space-y-2">
-                <label className="text-xs font-mono uppercase tracking-widest text-white/70 ml-2 font-medium">
+            {/* Name & Email — Minimalist Bottom-Border Editorial Inputs */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="text-[11px] font-mono uppercase tracking-wider text-white/60 block mb-1"
+                >
                   {content.contact.form.nameLabel} *
                 </label>
-                <input 
-                  type="text" 
+                <input
+                  id="contact-name"
+                  type="text"
                   required
-                  value={formData.name}
-                  onChange={(e) => setFormData({...formData, name: e.target.value})}
-                  placeholder={content.contact.form.namePlaceholder} 
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder:text-white/30 focus:outline-none focus:border-premium-gold/50 focus:ring-1 focus:ring-premium-gold/50 transition-colors" 
+                  maxLength={120}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder={content.contact.form.namePlaceholder}
+                  className="w-full bg-transparent border-0 border-b border-white/20 focus:border-[#F4F4F0] px-0 py-3.5 text-base text-[#F4F4F0] placeholder:text-white/30 focus:outline-none transition-colors rounded-none"
                 />
               </div>
-              <div className="space-y-2">
-                <label className="text-xs font-mono uppercase tracking-widest text-white/70 ml-2 font-medium">
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="text-[11px] font-mono uppercase tracking-wider text-white/60 block mb-1"
+                >
                   {content.contact.form.emailLabel} *
                 </label>
-                <input 
-                  type="email" 
+                <input
+                  id="contact-email"
+                  type="email"
                   required
-                  value={formData.email}
-                  onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  placeholder={content.contact.form.emailPlaceholder} 
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder:text-white/30 focus:outline-none focus:border-premium-gold/50 focus:ring-1 focus:ring-premium-gold/50 transition-colors" 
+                  maxLength={180}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder={content.contact.form.emailPlaceholder}
+                  className="w-full bg-transparent border-0 border-b border-white/20 focus:border-[#F4F4F0] px-0 py-3.5 text-base text-[#F4F4F0] placeholder:text-white/30 focus:outline-none transition-colors rounded-none"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="space-y-2">
-                <label className="text-xs font-mono uppercase tracking-widest text-white/70 ml-2 font-medium">
-                  {content.contact.form.projectTypeLabel}
-                </label>
-                <select 
-                  value={formData.projectType}
-                  onChange={(e) => setFormData({...formData, projectType: e.target.value})}
-                  className="w-full bg-dark-surface border border-white/10 rounded-2xl px-5 py-3.5 focus:outline-none focus:border-premium-gold/50 focus:ring-1 focus:ring-premium-gold/50 transition-colors text-white" 
-                >
-                  {content.contact.form.projectTypeOptions.map((opt: string) => (
-                    <option key={opt} className="bg-black text-white" value={opt}>
+            {/* Project Type — Sculptural Pill Selectors */}
+            <fieldset className="space-y-3.5">
+              <legend className="text-[11px] font-mono uppercase tracking-wider text-white/60">
+                {content.contact.form.projectTypeLabel}
+              </legend>
+              <div
+                role="radiogroup"
+                aria-label={content.contact.form.projectTypeLabel}
+                className={`flex flex-wrap gap-2.5 rounded-xl transition-all ${
+                  highlightServiceGroup ? 'ring-2 ring-premium-gold/70 ring-offset-4 ring-offset-[#050505]' : ''
+                }`}
+              >
+                {projectTypeOptions.map((opt: string, idx: number) => {
+                  const isSelected = projectTypeIndex === idx;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      role="radio"
+                      aria-checked={isSelected}
+                      onClick={() => setProjectTypeIndex(idx)}
+                      className={`min-h-[42px] px-5 py-2 text-xs sm:text-sm rounded-full border transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold ${
+                        isSelected
+                          ? 'bg-[#F4F4F0] text-[#050505] border-[#F4F4F0] font-semibold shadow-[0_8px_24px_rgba(244,244,240,0.15)]'
+                          : 'bg-white/[0.02] text-white/75 border-white/15 hover:border-white/40 hover:text-white'
+                      }`}
+                    >
                       {opt}
-                    </option>
-                  ))}
-                </select>
+                    </button>
+                  );
+                })}
               </div>
+            </fieldset>
 
-              <div className="space-y-2">
-                <label className="text-xs font-mono uppercase tracking-widest text-white/70 ml-2 font-medium">
-                  {content.contact.form.budgetLabel}
-                </label>
-                <select 
-                  value={formData.budget}
-                  onChange={(e) => setFormData({...formData, budget: e.target.value})}
-                  className="w-full bg-dark-surface border border-white/10 rounded-2xl px-5 py-3.5 focus:outline-none focus:border-premium-gold/50 focus:ring-1 focus:ring-premium-gold/50 transition-colors text-white" 
-                >
-                  {content.contact.form.budgetOptions.map((opt: string) => (
-                    <option key={opt} className="bg-black text-white" value={opt}>
+            {/* Budget — Sculptural Pill Selectors */}
+            <fieldset className="space-y-3.5">
+              <legend className="text-[11px] font-mono uppercase tracking-wider text-white/60">
+                {content.contact.form.budgetLabel}
+              </legend>
+              <div
+                role="radiogroup"
+                aria-label={content.contact.form.budgetLabel}
+                className="flex flex-wrap gap-2.5"
+              >
+                {budgetOptions.map((opt: string, idx: number) => {
+                  const isSelected = budgetIndex === idx;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      role="radio"
+                      aria-checked={isSelected}
+                      onClick={() => setBudgetIndex(idx)}
+                      className={`min-h-[40px] px-4 py-2 text-xs sm:text-[13px] rounded-full border transition-all duration-150 cursor-pointer tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold ${
+                        isSelected
+                          ? 'bg-[#F4F4F0] text-[#050505] border-[#F4F4F0] font-semibold shadow-[0_8px_24px_rgba(244,244,240,0.15)]'
+                          : 'bg-white/[0.02] text-white/75 border-white/15 hover:border-white/40 hover:text-white'
+                      }`}
+                    >
                       {opt}
-                    </option>
-                  ))}
-                </select>
+                    </button>
+                  );
+                })}
               </div>
-            </div>
+            </fieldset>
 
-            <div className="space-y-2">
-              <label className="text-xs font-mono uppercase tracking-widest text-white/70 ml-2 font-medium">
+            {/* Brief Message — Minimalist Bottom-Border Editorial Textarea */}
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="text-[11px] font-mono uppercase tracking-wider text-white/60 block mb-1"
+              >
                 {content.contact.form.messageLabel} *
               </label>
-              <textarea 
-                rows={4} 
+              <textarea
+                id="contact-message"
+                rows={3}
                 required
-                value={formData.message}
-                onChange={(e) => setFormData({...formData, message: e.target.value})}
-                placeholder={content.contact.form.messagePlaceholder} 
-                className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder:text-white/30 focus:outline-none focus:border-premium-gold/50 focus:ring-1 focus:ring-premium-gold/50 transition-colors resize-none" 
+                maxLength={4000}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder={content.contact.form.messagePlaceholder}
+                className="w-full bg-transparent border-0 border-b border-white/20 focus:border-[#F4F4F0] px-0 py-3.5 text-base text-[#F4F4F0] placeholder:text-white/30 focus:outline-none transition-colors resize-none rounded-none"
               />
             </div>
 
-            <div className="pt-2">
-              <LiquidButton 
-                type="submit" 
+            {/* Submit */}
+            <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <button
+                type="submit"
                 disabled={isSubmitting}
-                className="w-full text-white font-bold uppercase tracking-wider group focus-visible:ring-2 focus-visible:ring-premium-gold"
-                size="xl"
+                className="group h-13 px-9 bg-[#F4F4F0] text-[#050505] hover:bg-white disabled:opacity-60 transition-all duration-200 rounded-full font-display font-semibold text-sm tracking-tight inline-flex items-center justify-center gap-2.5 cursor-pointer shadow-[0_12px_40px_rgba(244,244,240,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
               >
-                <span className="flex items-center justify-center gap-2">
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 size={20} className="animate-spin" />
-                      <span>{language === 'es' ? 'Enviando...' : 'Sending...'}</span>
-                    </>
-                  ) : (
-                    <>
-                      {content.contact.form.submitButton}
-                      <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-                    </>
-                  )}
-                </span>
-              </LiquidButton>
-              <p className="text-xs font-mono text-white/60 text-center mt-3">
+                {isSubmitting ? (
+                  <>
+                    <Loader2 size={17} className="animate-spin" />
+                    <span>{language === 'es' ? 'Enviando...' : 'Sending...'}</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{content.contact.form.submitButton}</span>
+                    <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                  </>
+                )}
+              </button>
+              <p className="text-xs font-mono text-white/55">
                 {content.contact.form.microcopy}
               </p>
             </div>
           </motion.form>
         </div>
 
-        {/* Bloque para agencias y estudios debajo del formulario */}
+        {/* Open Editorial Agency Strip Below Hairline */}
         {content.about.agencyBlock && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mt-12 pt-8 border-t border-white/10"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-white/[0.02] border border-white/5">
-              <div>
-                <h3 className="text-sm font-display font-semibold text-white/90 mb-1">
-                  {content.about.agencyBlock.title}
-                </h3>
-                <p className="text-xs md:text-sm font-light text-white/60 leading-relaxed">
-                  {content.about.agencyBlock.description}
-                </p>
-              </div>
-              <a 
-                href={`mailto:${content.about.agencyBlock.email}`} 
-                className="shrink-0 text-xs md:text-sm font-mono text-white hover:text-premium-gold underline underline-offset-4 transition-colors"
-              >
-                {content.about.agencyBlock.email}
-              </a>
+          <div className="mt-20 pt-8 border-t border-white/[0.1] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="max-w-2xl">
+              <h3 className="text-sm font-display font-semibold text-[#F4F4F0] mb-1">
+                {content.about.agencyBlock.title}
+              </h3>
+              <p className="text-xs sm:text-sm font-light text-white/65 leading-relaxed">
+                {content.about.agencyBlock.description}
+              </p>
             </div>
-          </motion.div>
+            <a
+              href={`mailto:${content.about.agencyBlock.email}`}
+              className="shrink-0 text-xs sm:text-sm font-mono text-[#F4F4F0] hover:text-premium-gold underline underline-offset-4 transition-colors"
+            >
+              {content.about.agencyBlock.email}
+            </a>
+          </div>
         )}
       </div>
     </section>

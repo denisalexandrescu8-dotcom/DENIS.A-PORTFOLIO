@@ -5,8 +5,11 @@
     "whatsapp": "+34666160732",
     "location": "Spain"
   },
-  "topBanner": "Available for new projects · Response within 24 hours",
-  "trustSectionHeadline": "Visual identity and video projects for clients in Spain and abroad.",
+  "topBannerItems": [
+    "Available for new projects",
+    "Direct reply & initial estimate within 24 hours"
+  ],
+  "trustSectionHeadline": "Visual identities, graphic systems, and video productions crafted for brands and clients in Spain and internationally.",
   "trustBrands": [
     "CONEF 2025",
     "Anna Language Coaching",
@@ -22,7 +25,7 @@
     "services": "Services",
     "about": "About",
     "contact": "Contact",
-    "viewArchive": "View selected work",
+    "viewArchive": "View full archive",
     "backToArchive": "Back to Archive",
     "backToHome": "Back to Home",
     "role": "Role",
@@ -31,189 +34,195 @@
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
     "languageToggle": "ES",
-    "thanks": "Thank you!",
+    "thanks": "Message Received",
     "backToForm": "Back to form",
     "allRightsReserved": "All rights reserved"
   },
   "seo": {
     "title": "Denis Alexandrescu | Visual Identity & Video Editing",
-    "description": "Brand identity design and video editing for businesses and creators. Agreed deadlines, two revision rounds, and direct collaboration. Replies within 24h."
+    "description": "Brand identity design and recurring video editing for businesses, studios, and creators. Defined scope, written deadlines, and direct collaboration. Replies within 24h."
   },
   "hero": {
-    "h1": "Visual identity and video editing for brands serious about their image",
-    "subheadline": "I build brands from the ground up and edit recurring video content. Direct contact, agreed deadlines upfront, and zero middlemen.",
-    "primaryCta": "Tell me about your project",
-    "secondaryCta": "View selected work",
-    "microcopy": "Direct collaboration with the designer · Deadlines agreed before starting"
+    "h1": "Visual Identity and Video Editing for Brands Serious About Their Image",
+    "subheadline": "I build brands from the ground up and edit recurring video content with sharp visual criteria. You work directly with the person executing your project, with scope and delivery dates locked in before we start.",
+    "primaryCta": "Tell Me About Your Project",
+    "secondaryCta": "View Selected Work",
+    "microcopyItems": [
+      "Direct collaboration with no middlemen",
+      "Deadlines agreed in writing upfront",
+      "Two revision rounds included"
+    ]
   },
   "caseStudies": {
-    "sectionTitle": "Selected work",
-    "sectionSubtitle": "Visual identities and video assets for language coaching, luxury watch trading, and real estate. Every commission solved with bespoke graphic criteria.",
-    "viewAllCta": "View all projects"
+    "sectionTitle": "Selected Work",
+    "sectionSubtitle": "Visual identity systems, art direction, and video production across watch trading, real estate, major events, hospitality, and personal brands. Every brief solved with custom graphic criteria.",
+    "viewAllCta": "Explore all 8 projects in the archive"
   },
   "services": {
     "sectionTitle": "Services",
-    "sectionSubtitle": "Two primary areas of work, with defined scope from day one and two revision rounds included.",
+    "sectionSubtitle": "Four core areas structured to cover everything from launching a new brand identity to sustaining high-level video and social publishing, with clear scope from day one.",
     "list": [
       {
         "id": "brand-identity",
         "title": "1. Complete Visual Identity",
-        "description": "For emerging businesses or brands needing to structure their image to convey authority and trust.",
+        "description": "For emerging companies entering the market or established businesses whose visual presence no longer reflects the true quality of their product or service.",
         "icon": "Palette",
         "deliverables": [
-          "Logo suite and usage variations",
-          "Color palette and typography system",
-          "Brand guidelines manual",
-          "Final organized print and digital vector files",
-          "Estimated turnaround: 3-4 weeks"
+          "Primary logotype, brand mark, and responsive usage variations",
+          "Curated color architecture and hierarchical typography system",
+          "Brand guidelines manual with clear usage and layout rules",
+          "Master vector package organized for print and digital production",
+          "Typical turnaround: 3 to 4 weeks"
         ]
       },
       {
         "id": "video-editing",
         "title": "2. Recurring Video Editing",
-        "description": "For creators, personal brands, and businesses publishing frequently who delegate editing to focus on filming.",
+        "description": "For creators, founders, and brands publishing consistently who want to delegate post-production without sacrificing pacing, visual polish, or deadlines.",
         "icon": "Video",
         "deliverables": [
-          "Vertical video for social platforms and long-form for YouTube",
-          "Tight, rhythm-driven editing",
-          "Motion graphics, lower thirds, and subtitles",
-          "Monthly batches delivered in 5 business days"
+          "Short-form vertical cuts (Reels, Shorts, TikTok) and long-form YouTube videos",
+          "Narrative-driven editing with tight pacing, audio cleanup, and sound design",
+          "Custom lower thirds, on-screen motion graphics, and high-legibility subtitles",
+          "Consistent color correction and grading aligned with your brand look",
+          "Monthly batches delivered within 5 business days"
         ]
       },
       {
         "id": "graphic-pieces",
         "title": "3. Graphic Assets & Posters",
-        "description": "Posters, carousels, and visual collateral for key campaigns or event launches.",
+        "description": "High-impact visual collateral designed for commercial launches, live events, content series, or paid advertising campaigns.",
         "icon": "Share2",
         "deliverables": [
-          "YouTube thumbnails",
-          "Ad creative graphics",
-          "Event posters"
+          "Print and digital poster systems for events, venues, and promotions",
+          "High-retention YouTube thumbnails crafted with editorial composition",
+          "Static and motion ad creatives for social campaigns",
+          "Production-ready exports adapted across all required aspect ratios"
         ]
       },
       {
         "id": "art-direction",
         "title": "4. Dedicated Art Direction",
-        "description": "Supervising visual criteria for a campaign or reviewing existing assets prior to release.",
+        "description": "Visual supervision for an upcoming campaign or an aesthetic audit for brands needing to restore order and consistency before producing new assets.",
         "icon": "Target",
         "deliverables": [
-          "Visual audit of current brand styling",
-          "Graphic guidelines definition for launches",
-          "Asset coordination with client teams"
+          "Visual audit of your current brand identity and publishing channels",
+          "Definition of visual references, framing, typography, and styling rules",
+          "Hands-on review of existing assets with actionable correction guidelines",
+          "Direct creative coordination alongside your internal or production team"
         ]
       }
     ]
   },
   "conditions": {
-    "sectionTitle": "Clear terms before getting started",
+    "sectionTitle": "Clear Terms Before Getting Started",
     "items": [
       {
-        "title": "Deadlines agreed before starting",
-        "description": "Delivery milestones are set in writing before any work begins."
+        "title": "Deadlines fixed in writing",
+        "description": "Milestones and final delivery dates are locked in writing before any project work begins."
       },
       {
-        "title": "Two rounds of revisions included",
-        "description": "Defined room to refine details within the agreed scope."
+        "title": "Two revision rounds included",
+        "description": "Structured feedback windows at each stage to refine details within the agreed scope."
       },
       {
-        "title": "Direct contact with the designer",
-        "description": "Communication takes place directly with me from start to finish."
+        "title": "Direct contact from start to finish",
+        "description": "Zero account managers or intermediaries: you discuss and review every step directly with me."
       },
       {
-        "title": "Payment terms",
-        "description": "50% upfront deposit and 50% upon final delivery. Estimates valid for 15 days."
+        "title": "Booking & payment terms",
+        "description": "50% deposit upon kickoff and 50% prior to final master file delivery. Estimates valid for 15 days."
       }
     ]
   },
   "about": {
     "badge": "About",
-    "headline": "Visual discernment, crafted technique, and direct communication",
-    "image": "https://picsum.photos/seed/denis/800/1000",
+    "headline": "Visual Discernment, Technical Craft, and Direct Communication",
     "paragraphs": [
-      "I'm Denis Alexandrescu, a graphic designer and audiovisual editor based in Spain. Holding a degree in Audiovisual Communication, I have worked professionally and independently with clients since 2024.",
-      "I work without account managers or middlemen: you discuss, review, and decide directly with me. I don't promise magic formulas; I guarantee aesthetic rigor, on-schedule deliveries, and an orderly process from start to finish.",
-      "I have built projects across diverse fields such as language coaching, luxury watch trading, and real estate. This versatility demands that I approach every brief from a blank canvas, without prefabricated templates or forced aesthetics."
+      "I'm Denis Alexandrescu, a graphic designer and audiovisual editor based in Spain. Holding a degree in Audiovisual Communication, I have worked independently with direct clients and creative studios since 2024.",
+      "My approach is straightforward: when you commission design or video editing, you want to speak directly with the person making the visual decisions and building the files—not an account manager. I don't sell vague buzzwords; I deliver aesthetic rigor, technical order, and on-time execution.",
+      "I have developed work across industries with vastly different visual codes: from luxury watch trading, real estate, and national conferences to hospitality, nightlife, and executive personal brands. That range requires me to approach every project from the client's actual business context, never recycling templates or forcing a prefabricated look."
     ],
     "agencyBlock": {
-      "title": "Agency & Studio Collaborations",
-      "description": "In addition to independent projects for direct clients, I selectively support design studios and agencies on brand identity and video editing. If I fit your team, write to me at",
+      "title": "Collaborations with Agencies, Production Houses & Studios",
+      "description": "Alongside direct client projects, I partner selectively with design studios and agencies as external reinforcement for brand identity, campaign graphics, and video post-production. If my work fits your roster, reach out at",
       "email": "denisalexandrescu8@gmail.com"
     }
   },
   "process": {
-    "sectionTitle": "How I work",
-    "sectionSubtitle": "Milestones agreed in writing before starting and two revision rounds included.",
+    "sectionTitle": "How I Work",
+    "sectionSubtitle": "A clear four-stage workflow built to eliminate guesswork, protect your schedule, and deliver ready-to-use assets without friction.",
     "steps": [
       {
         "number": "01",
-        "title": "Brief Definition",
-        "description": "I analyze your requirements, aesthetic references, and intended medium for every asset. We establish scope in writing before kick-off."
+        "title": "Brief & Scope Definition",
+        "description": "We align on goals, target audience, visual references, and required formats. Deliverables, timeline, and budget are confirmed in writing before kickoff."
       },
       {
         "number": "02",
-        "title": "Direction & Concept",
-        "description": "I present an initial visual direction with brand mockups or an assembled rough video cut."
+        "title": "Visual Direction & First Cut",
+        "description": "I present a complete initial visual direction using real-world brand applications or a structured first video assembly to validate tone and pacing early."
       },
       {
         "number": "03",
-        "title": "Development & Revisions",
-        "description": "I fine-tune details with two rounds of revisions included to polish typography, colors, pacing, or motion graphics."
+        "title": "Refinement & Revisions",
+        "description": "With two revision rounds included, we fine-tune typography, proportions, color grading, edit pacing, and motion graphics until every detail locks into place."
       },
       {
         "number": "04",
-        "title": "Final File Delivery",
-        "description": "You receive structured assets organized in folders: master vectors, fonts, print and web exports, or publication-ready video files."
+        "title": "Organized Master Delivery",
+        "description": "You receive a clean, structured folder package: editable source vectors, font files, print and web exports, or publication-ready video masters."
       }
     ]
   },
   "contact": {
-    "h2": "Let's talk about your next project",
-    "subtitle": "Tell me what you need and I will reply with an initial evaluation and timeline availability.",
-    "directEmailLabel": "Direct email (click to copy)",
+    "h2": "Let's Talk About Your Next Project",
+    "subtitle": "Tell me what you need to build and your target timeline. I will reply within 24 hours with a realistic assessment, schedule availability, and estimate.",
+    "directEmailLabel": "Direct email",
     "directEmail": "denisalexandrescu8@gmail.com",
-    "whatsappLabel": "Direct WhatsApp",
-    "whatsappMessageText": "Hi Denis, I would like to check your availability for a project.",
-    "successMessage": "I have received your message. I will reply by email within 24 hours with an initial assessment and timeline.",
+    "whatsappLabel": "Message directly on WhatsApp",
+    "whatsappMessageText": "Hi Denis, I'd like to discuss a project and check your schedule availability.",
+    "successMessage": "I have received your project details. I will reply by email within 24 hours with an initial evaluation of approach, dates, and budget.",
     "form": {
-      "nameLabel": "Full Name",
-      "namePlaceholder": "Your name or company name",
+      "nameLabel": "Name or Company",
+      "namePlaceholder": "Your name or brand name",
       "emailLabel": "Email address",
       "emailPlaceholder": "name@company.com",
-      "projectTypeLabel": "What do you need to build?",
+      "projectTypeLabel": "What do you need to develop?",
       "projectTypeOptions": [
         "Complete visual identity",
         "Recurring video editing",
-        "One-off piece or campaign",
-        "Other"
+        "Graphic piece or campaign",
+        "Art direction / Other"
       ],
       "budgetLabel": "Estimated budget",
       "budgetOptions": [
-        "Under 500 €",
-        "500 € – 1,000 €",
-        "1,000 € – 2,500 €",
-        "Over 2,500 €",
+        "Under €500",
+        "€500 – €1,000",
+        "€1,000 – €2,500",
+        "Over €2,500",
         "Still to be defined"
       ],
-      "messageLabel": "Tell me about the project",
-      "messagePlaceholder": "Brief overview, reference links if available, and target deadline if any.",
-      "submitButton": "Request estimate",
-      "microcopy": "I will reply by email within 24 hours with an initial evaluation and timeline."
+      "messageLabel": "Project details",
+      "messagePlaceholder": "Briefly describe what you need, deliverables or video formats, reference links if any, and your target deadline.",
+      "submitButton": "Request Assessment & Estimate",
+      "microcopy": "Direct email response within 24 hours with availability and an initial budget estimate."
     }
   },
   "footer": {
-    "bio": "Graphic designer and audiovisual editor based in Spain. Independent projects and agency collaborations.",
+    "bio": "Graphic designer and audiovisual editor based in Spain. Visual identity, art direction, and video post-production for brands, creators, and agencies.",
     "rights": "All rights reserved."
   },
   "projectDetailClosing": {
-    "title": "Shall we discuss your project?",
-    "subtitle": "Tell me what you need and I will respond within 24h with an initial estimate.",
-    "primaryCta": "Request a quote",
-    "secondaryCta": "View other projects"
+    "title": "Planning a Similar Project?",
+    "subtitle": "Tell me what you need to build and I will reply within 24 hours with schedule availability and an initial budget assessment.",
+    "primaryCta": "Request an Estimate for This Service",
+    "secondaryCta": "Explore More Projects"
   },
   "archive": {
     "title": "Project",
     "titleHighlight": "Archive",
-    "subtitle": "A full catalogue of selected client works, experiments, and brand systems.",
+    "subtitle": "Complete index of visual identities, graphic campaigns, and video productions crafted for clients.",
     "projects": [
       {
         "id": "creator-pro-assets",
@@ -225,16 +234,18 @@
         "gallery": [
           "https://lh3.googleusercontent.com/d/1eI7g7zPatJG8SCswgX_6F_fmHvNqPK0T"
         ],
-        "description": "Logo design for a language coaching professional.",
-        "role": "Graphic Designer",
-        "startingPoint": "Anna needed a logo for her practice as an executive language coach.",
+        "description": "Visual identity and logotype for a personal brand specialized in language coaching.",
+        "role": "Brand Identity Designer",
+        "startingPoint": "Anna needed a distinct visual identity to launch her independent practice as a language coach, standing apart from traditional language academies at first glance.",
         "execution": [
-          "The mark merges two shapes into one: a line-art brain transitioning into a solid speech balloon. Thinking in a language and speaking it, precisely what distinguishes a language coach from a traditional academy.",
-          "The wordmark is lowercase with a rounded geometric sans: warmth and accessibility over academic rigidity. The three words descend in weight—«anna» being the boldest, «coaching» light—ensuring the personal name leads, as the coach herself is the brand.",
-          "The palette is built upon violet shades against deep black, with the speech balloon rendered in the brightest tone to capture immediate focus. A deliberate departure from the standard institutional blues and reds used across the language learning sector."
+          "The symbol merges two ideas into a single mark: a continuous-line brain transitioning into a solid speech balloon. It captures the shift from thinking in a language to speaking it confidently—the exact difference between personal coaching and conventional classroom instruction.",
+          "The wordmark is set in lowercase using a rounded geometric sans to emphasize approachability over academic stiffness. The three words step down progressively in stroke weight—\"anna\" carrying the boldest presence and \"coaching\" rendered in a light hairline—so her personal name leads the brand.",
+          "The color system pairs luminous violet tones against deep black, reserving the brightest shade for the speech balloon as the immediate focal point. A deliberate break from the institutional blues and reds that dominate language education."
         ],
         "deliverables": [
-          "Logo mark and wordmark"
+          "Primary logotype and symbol",
+          "Dark and light surface variations",
+          "Color palette and typography specifications"
         ]
       },
       {
@@ -248,18 +259,18 @@
           "https://lh3.googleusercontent.com/d/19lBy4n4pXjCuMNupI1wtuRexg_XD8d4_",
           "https://lh3.googleusercontent.com/d/1FLc0fzakTTp9lgWhjmhsvOf-aLg7rHgU"
         ],
-        "description": "Complete brand identity for a luxury watch trading business.",
-        "role": "Creative Director",
-        "startingPoint": "L'Heure d'Or buys and sells luxury timepieces. It needed a full identity system, not just a standalone logo.",
+        "description": "Complete brand identity system for a fine watch trading business.",
+        "role": "Creative Director & Brand Designer",
+        "startingPoint": "L'Heure d'Or operates in high-value watch trading. When clients entrust or acquire collectible timepieces, a standalone logo is never enough—the business needed a complete identity system that projected heritage, discretion, and financial solidity from first contact.",
         "execution": [
-          "The brand operates on two distinct assets that function independently: a crowned monogram where the letter H connects with an overarching curve, and a high-contrast uppercase serif logotype with pronounced brackets.",
-          "In watch trading, clients buy and sell high-value assets, requiring the brand to radiate solvency at first glance. Classic luxury signifiers—crown motif, gold on black, bracketed serifs—were embraced without irony: establishing the mark as timeless rather than a transient newcomer.",
-          "The identity was developed in four distinct colorways—gold on black, black on white, white on grey, and gold on bronze—to guarantee legibility across signage, single-ink print stationery, and high-contrast digital media."
+          "The brand is built around two pieces that work both together and independently: a crowned monogram where the letter H locks into a continuous enclosing curve, and an uppercase high-contrast serif wordmark with sharp bracketed terminals.",
+          "In secondary luxury watch trading, trust is the primary currency. Classic horological codes—the crown motif, antique gold on obsidian black, and traditional proportions—were embraced unapologetically so the brand reads as established rather than newly minted.",
+          "To guarantee versatility across physical and digital touchpoints, the system was developed in four color matrices: gold on black, black on white, white on stone grey, and gold on bronze—ensuring crisp reproduction across wax seals, single-ink print cards, and macro watch photography."
         ],
         "deliverables": [
-          "Brand identity guidelines",
-          "Logotype and monogram variants",
-          "Color system"
+          "Brand identity guidelines manual",
+          "Logotype, crowned monogram, and lockup variants",
+          "Four-way color matrix system"
         ]
       },
       {
@@ -274,21 +285,24 @@
           "https://drive.google.com/file/d/13R9CHfv7ie-NyZk17t7N7ATGBb7WNZst/preview",
           "https://drive.google.com/file/d/1Vtsd2dZR-y9UpE25XjYz-1ivKFunMvK-/preview"
         ],
-        "description": "Short-form video content showcasing properties across social media.",
-        "role": "Video Editor & Content Creator",
-        "startingPoint": "Templum needed to showcase its properties on social platforms through video format.",
+        "description": "Short-form vertical video production and editing to showcase real estate listings on social media.",
+        "role": "Video Editor & Scriptwriter",
+        "startingPoint": "Templum Real Estate wanted to elevate how its properties were presented on social channels, moving beyond static photo carousels to paced video walkthroughs capable of holding attention and driving qualified inquiries.",
         "execution": [
-          "Each piece was constructed from multiple architectural shots edited over a dedicated voiceover, with custom script writing and voice recording. Modern soundtrack pacing drives the walkthrough, while high-contrast subtitles ensure clarity without audio."
+          "Each video was crafted as a concise guided tour: selecting architectural angles that best convey natural light and spatial flow, cut to a custom-written and recorded voiceover highlighting the property's strongest selling points.",
+          "Edit pacing is anchored by clean musical rhythm that supports the narration without overpowering it, paired with high-contrast subtitles so the sales narrative lands clearly even when viewed on mute."
         ],
         "deliverables": [
-          "3 short-form videos"
+          "Batch of 3 short-form vertical property videos",
+          "Scriptwriting and custom voiceover recording",
+          "On-screen captioning optimized for Reels and TikTok"
         ]
       },
       {
         "id": "arcade-shangoclub",
         "year": "2026",
         "client": "ShangoClub",
-        "project": "Arcade",
+        "project": "Arcade — ShangoClub",
         "category": "Social Media Content",
         "image": "https://lh3.googleusercontent.com/d/1DSCIAqYgCFefe9PCAYw_8VscHFcAkxqh",
         "gallery": [
@@ -303,20 +317,24 @@
           "https://drive.google.com/file/d/1N288yQ2m3DO8BfkDZ9ledLC1JyVNKtTK/preview?usp=sharing",
           "https://drive.google.com/file/d/1TBhNpSJjgsuDHbMjoC1eY_qYjGjBuMTV/preview?usp=sharing"
         ],
-        "description": "Visual identity creation for ARCADE, an immersive themed night organized by ShangoClub with a retro-futuristic aesthetic.",
-        "role": "Creative Director",
+        "description": "Visual direction, poster design, and motion graphics campaign for ShangoClub's immersive ARCADE themed event.",
+        "role": "Creative Director & Motion Designer",
+        "startingPoint": "ShangoClub was launching ARCADE, an immersive retro-futuristic themed night that needed to break away from generic club flyers and build a recognizable visual universe capable of sustaining hype across Instagram and TikTok for weeks.",
+        "execution": [
+          "We developed a graphic system inspired by classic arcade cabinets, CRT scanlines, and high-contrast modular typography—engineered so critical event details (date, lineup, and ticket callouts) read in under two seconds on a mobile feed.",
+          "The campaign rolled out as a coordinated suite of static posters and kinetic motion pieces: percussive video teasers, custom arcade sound design, and vertical Reels and Stories formats that kept a unified look from announcement through event night."
+        ],
         "deliverables": [
-          "Graphic Design",
-          "Motion Graphics",
-          "Digital Posters",
-          "Instagram Stories & Reels Content"
+          "ARCADE event visual identity",
+          "Key digital poster suite and format adaptations",
+          "7 motion graphics and vertical video teasers for Reels & Stories"
         ]
       },
       {
         "id": "conef-2025",
         "year": "2025",
         "client": "CONEF 2025",
-        "project": "Complete Brand Identity",
+        "project": "CONEF 2025 — Brand Identity",
         "category": "Branding",
         "image": "https://lh3.googleusercontent.com/d/16qy54PX4EgqGN862uoqHTO20QGNYDzHc",
         "gallery": [
@@ -326,20 +344,25 @@
           "https://lh3.googleusercontent.com/d/1KDAxgqJ3HbS0s-h3Pht1kdQNWgaJLKGo",
           "https://lh3.googleusercontent.com/d/1I_Etgevx_DYOQekooGKkSfTKc1XT5dXK"
         ],
-        "description": "Full brand identity creation for CONEF 2025 from scratch.",
+        "description": "End-to-end visual identity, style manual, and environmental stage applications for CONEF 2025.",
         "role": "Creative Director & Identity Designer",
+        "startingPoint": "The 2025 edition of CONEF required a ground-up brand identity capable of projecting institutional authority to speakers, sponsors, and attendees while scaling seamlessly across dozens of physical and digital touchpoints.",
+        "execution": [
+          "We designed a visual architecture rooted in clean geometry, strict typographic hierarchy, and a high-contrast palette engineered to perform equally well on auditorium LED screens and large-format print signage.",
+          "To keep internal teams and print vendors aligned, we produced a comprehensive brand manual specifying construction grids, clear-space rules, color profiles, and turnkey layouts for badges, corporate stationery, stage backdrops, and photocalls."
+        ],
         "deliverables": [
-          "Full Brand Identity Guidelines",
-          "Style Manual",
-          "Corporate Stationery",
-          "Stage and Photocall Applications"
+          "Complete Brand Identity Guidelines",
+          "Style Manual & Graphic Standards",
+          "Corporate Stationery, Badges & Wayfinding",
+          "Stage Backdrop and Photocall Applications"
         ]
       },
       {
         "id": "luxe-wear-launch",
         "year": "2025",
         "client": "Fernando Hernandez CEO",
-        "project": "Digital Content Creation",
+        "project": "Fernando Hernandez CEO — Digital Content",
         "category": "Social Media Content, Video Editing",
         "image": "https://drive.google.com/file/d/1_iMyeeN3FNL64r4N36Y6zRtPSP5Lud1p/preview?usp=sharing",
         "gallery": [
@@ -355,21 +378,24 @@
           "https://lh3.googleusercontent.com/d/1P07Jw1Wle6MN6dlq4Uex_9fbY6L_1CcB",
           "https://lh3.googleusercontent.com/d/1KJTb3BO5hsmOJZBR_rkN55WjzjFs8iui"
         ],
-        "description": "Audiovisual strategy and high-impact content production for the official channels of Fernando Hernandez CEO.",
-        "role": "Creative Director, Video Editor, Graphic Designer",
+        "description": "Audiovisual post-production, visual direction, and thumbnail system for the official channels of Fernando Hernandez CEO.",
+        "role": "Creative Director, Video Editor & Graphic Designer",
+        "startingPoint": "To position an executive personal brand across video and social platforms, strong spoken insights weren't enough—every piece needed cinematic audio-visual finish and an unmistakable graphic signature across thumbnails and feeds.",
+        "execution": [
+          "On the video side, we established a sharp, restrained editing style supported by subtle sound design, warm color grading, and clean on-screen graphics that reinforce key business takeaways without noisy gimmicks.",
+          "Alongside the video pipeline, we built a cohesive thumbnail and social graphic system featuring editorial typography, balanced portrait lighting, and structured layouts that make the channel immediately recognizable."
+        ],
         "deliverables": [
-          "Sound Design",
-          "Video Editing",
-          "Color Grading",
-          "Graphic Design",
-          "Thumbnails"
+          "Narrative Video Editing & Pacing",
+          "Sound Design & Color Grading",
+          "YouTube Thumbnail System & Social Graphics"
         ]
       },
       {
         "id": "techflow-web",
         "year": "2025",
         "client": "BBT Otra",
-        "project": "Restaurant Branding",
+        "project": "BBT Otra — Restaurant Branding",
         "category": "Branding",
         "image": "https://lh3.googleusercontent.com/d/1DFliI-IoIKv7vnZCDKimOCRV1_YxBwPj",
         "gallery": [
@@ -380,20 +406,24 @@
           "https://lh3.googleusercontent.com/d/1fImHese-ZE1azfYtisMP5GP026qsHKCN",
           "https://drive.google.com/file/d/1BW2OJulV6bjg45dEM9YxeGWRLRWXGs5O/preview"
         ],
-        "description": "Complete branding and culinary visual direction for BBT Otra restaurant.",
-        "role": "Graphic Designer & Brand Designer",
+        "description": "Complete brand identity, menu design, signage, and visual direction for BBT Otra restaurant.",
+        "role": "Brand Designer & Art Director",
+        "startingPoint": "In hospitality, a brand is experienced physically inside the room. BBT Otra needed a visual identity with character that translated its culinary concept across exterior signage, printed menus, and digital channels.",
+        "execution": [
+          "We crafted a bold, expressive graphic identity anchored by characterful display typography and a structured menu layout engineered for effortless reading and strong table presence.",
+          "The identity system was rolled out across every physical and digital touchpoint: venue signage, promotional posters, tabletop collateral, and short-form video pieces capturing the restaurant's atmosphere."
+        ],
         "deliverables": [
-          "Identity Design",
-          "Menus and Posters",
-          "Signage",
-          "Promotional Collateral"
+          "Restaurant Visual Identity System",
+          "Menu, Poster & Tabletop Collateral Design",
+          "Venue Signage & Digital Promotional Assets"
         ]
       },
       {
         "id": "puerta-madriz",
         "year": "2025",
         "client": "Puerta Madriz",
-        "project": "Club Content Design",
+        "project": "Puerta Madriz — Club Campaigns & Social",
         "category": "Social Media Content",
         "image": "https://lh3.googleusercontent.com/d/1Ju2UBEYEM9dr4m1US5_WbHaLIxth4Sfx",
         "gallery": [
@@ -404,13 +434,17 @@
           "https://lh3.googleusercontent.com/d/1neB2_u12QV0sMtfiJJE7r1B0OfsZuDPD",
           "https://lh3.googleusercontent.com/d/1jMwGEYlRJvYJEaQJOhyUtcArdyKh0fy-"
         ],
-        "description": "Creation of dynamic and eye-catching social media posts for Puerta Madriz nightclub.",
+        "description": "Weekly event poster systems, motion assets, and social media visual strategy for Puerta Madriz nightclub.",
         "role": "Graphic Designer & Content Creator",
+        "startingPoint": "In nightlife, the pressure of weekly event promotion often causes venues to lose visual consistency and fall back on improvised flyers. Puerta Madriz needed a high-output graphic system that stayed sharp and recognizable week after week.",
+        "execution": [
+          "We established a modular poster framework capable of showcasing guest artists, themed nights, and ticket releases with immediate feed-stopping contrast while preserving the venue's core visual signature.",
+          "Static event posters were paired with animated vertical adaptations for Instagram Stories and Reels, maintaining a fast, cohesive, and unmistakable visual rhythm across every weekend cycle."
+        ],
         "deliverables": [
-          "Post Design",
-          "Visual Strategy",
-          "Instagram Stories Content",
-          "Party Posters"
+          "Event & Guest Session Poster Suite",
+          "Static & Motion Assets for Instagram Feed & Stories",
+          "Ongoing Social Media Visual Direction"
         ]
       }
     ]
@@ -420,23 +454,23 @@
     "sections": [
       {
         "title": "1. Information We Collect",
-        "content": "We collect information you provide directly when filling out the contact form or reaching out via email. This includes your name, email address, project type, and brief details."
+        "content": "We collect only the information you provide directly when submitting the contact form or emailing us: your name, email address, project type, estimated budget range, and project description."
       },
       {
         "title": "2. How We Use Your Information",
-        "content": "We use the information solely to respond to inquiries, evaluate schedules and budgets, and communicate regarding requested projects."
+        "content": "Your details are used exclusively to reply to your inquiry, assess timeline availability, prepare your project estimate, and maintain professional communication regarding your commission."
       },
       {
-        "title": "3. Information Sharing",
-        "content": "We do not sell, rent, or share your personal data with third parties for commercial or marketing purposes."
+        "title": "3. Confidentiality & Third Parties",
+        "content": "We never sell, rent, or share your personal information with third parties for marketing or commercial purposes. All project details shared with us are treated with strict professional confidentiality."
       },
       {
         "title": "4. Data Security",
-        "content": "We implement reasonable organizational safeguards to protect your personal details against unauthorized access, loss, or alteration."
+        "content": "We apply reasonable technical and organizational measures to safeguard received information against unauthorized access, loss, or alteration."
       },
       {
-        "title": "5. Contact",
-        "content": "If you have any questions regarding this Privacy Policy, please contact us at denisalexandrescu8@gmail.com."
+        "title": "5. Contact & Rights",
+        "content": "You may request access, correction, or deletion of your data at any time by writing directly to denisalexandrescu8@gmail.com."
       }
     ]
   },
@@ -444,24 +478,24 @@
     "lastUpdated": "Last updated: 2026",
     "sections": [
       {
-        "title": "1. Acceptance of Terms",
-        "content": "By accessing and using this website, you agree to be bound by the terms and conditions outlined herein."
+        "title": "1. Scope & Estimates",
+        "content": "Every brand identity, graphic design, or video editing commission begins with a written proposal detailing deliverables, schedule milestones, and pricing. Issued estimates remain valid for 15 calendar days."
       },
       {
-        "title": "2. Provided Services",
-        "content": "Denis Alexandrescu provides professional visual identity design and audiovisual editing services. Specific project scopes and timelines are fixed in writing before any engagement begins."
+        "title": "2. Payment Terms",
+        "content": "A 50% deposit of the approved estimate is required to lock dates and commence work. The remaining 50% is due upon approval of the work and prior to delivery of editable master files or final video exports."
       },
       {
-        "title": "3. Intellectual Property",
-        "content": "Unless agreed otherwise in writing, final deliverables and usage rights transfer to the client upon receipt of the final stipulated payment."
+        "title": "3. Revisions & Scope Changes",
+        "content": "Each project or monthly batch includes two revision rounds within the agreed scope. Any additional deliverables or scope expansions requested after kickoff are quoted separately."
       },
       {
-        "title": "4. Revisions & Timelines",
-        "content": "Every project includes two revision rounds within the agreed scope. Milestones and deadlines are agreed upon in writing prior to work commencing."
+        "title": "4. Intellectual Property & Usage Rights",
+        "content": "Upon receipt of full final payment, agreed usage and exploitation rights for the delivered final assets transfer to the client. Denis Alexandrescu retains the right to showcase completed work in his professional portfolio unless a specific non-disclosure agreement is signed."
       },
       {
         "title": "5. Contact",
-        "content": "For inquiries regarding these terms, contact us at denisalexandrescu8@gmail.com."
+        "content": "For any questions regarding these working terms, reach out directly at denisalexandrescu8@gmail.com."
       }
     ]
   }

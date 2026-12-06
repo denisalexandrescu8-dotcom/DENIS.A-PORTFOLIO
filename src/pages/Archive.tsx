@@ -1,37 +1,117 @@
+import { useState, useMemo } from 'react';
+import { motion } from 'motion/react';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { ProjectShowcase } from '../components/ui/project-showcase';
 import SEO from '../components/SEO';
 
+type FilterKey = 'all' | 'branding' | 'video-social';
+
 export default function Archive() {
   const { content, language } = useLanguage();
+  const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
+
+  const projects = content.archive.projects;
+
+  const isBranding = (category: string) => category.toLowerCase().includes('branding');
+
+  const counts = useMemo(() => {
+    const brandingCount = projects.filter((p) => isBranding(p.category)).length;
+    return {
+      all: projects.length,
+      branding: brandingCount,
+      'video-social': projects.length - brandingCount,
+    };
+  }, [projects]);
+
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === 'branding') return projects.filter((p) => isBranding(p.category));
+    if (activeFilter === 'video-social') return projects.filter((p) => !isBranding(p.category));
+    return projects;
+  }, [projects, activeFilter]);
+
+  const filterTabs: { key: FilterKey; label: string }[] = [
+    { key: 'all', label: language === 'es' ? 'Todos' : 'All' },
+    { key: 'branding', label: 'Branding' },
+    { key: 'video-social', label: language === 'es' ? 'Vídeo y redes' : 'Video & Social' },
+  ];
 
   return (
     <>
       <SEO
-        title={language === 'es' ? "Archivo de Trabajos & Casos de Estudio | Denis Alexandrescu" : "Selected Archive & Case Studies | Denis Alexandrescu"}
-        description={language === 'es'
-          ? "Explora el archivo completo de proyectos de diseño gráfico, identidades de marca, edición audiovisual y contenido digital por Denis Alexandrescu."
-          : "Explore the complete archive of graphic design, brand identities, video editing, and digital content projects by Denis Alexandrescu."}
+        title={
+          language === 'es'
+            ? 'Archivo de Proyectos | Denis Alexandrescu'
+            : 'Project Archive | Denis Alexandrescu'
+        }
+        description={
+          language === 'es'
+            ? 'Explora el archivo completo de proyectos de identidad visual, diseño gráfico y edición de vídeo por Denis Alexandrescu.'
+            : 'Explore the complete archive of visual identity, graphic design, and video editing projects by Denis Alexandrescu.'
+        }
         url="https://denisalexandrescu.com/archive"
       />
-      <section className="pt-32 pb-20 px-6 md:px-12 lg:px-24 min-h-screen">
-        <div className="max-w-5xl mx-auto">
-          <div className="mb-16">
-            <Link to="/" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm font-mono uppercase tracking-widest mb-8">
-              <ArrowLeft size={16} />
-              {content.ui.backToHome}
+      <section className="pt-32 sm:pt-36 pb-24 min-h-screen">
+        <div className="editorial-container">
+          <div className="mb-12">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 text-white/65 hover:text-[#F4F4F0] transition-colors text-xs font-mono uppercase tracking-wider mb-8"
+            >
+              <ArrowLeft size={14} />
+              <span>{content.ui.backToHome}</span>
             </Link>
-            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6 text-white">
-              {content.archive.title} <span className="text-white/40 italic">{content.archive.titleHighlight}</span>
+            <h1 className="text-4xl md:text-6xl font-display font-semibold mb-4 text-[#F4F4F0]">
+              {content.archive.title}{' '}
+              <span className="text-white/40">{content.archive.titleHighlight}</span>
             </h1>
-            <p className="text-white/80 text-lg font-light max-w-2xl leading-relaxed">
+            <p className="text-white/75 text-base sm:text-lg font-light max-w-2xl leading-relaxed">
               {content.archive.subtitle}
             </p>
           </div>
 
-          <ProjectShowcase projects={content.archive.projects} />
+          {/* Open Borderless Typographic Category Filters with Sliding Gold Underline */}
+          <div
+            role="tablist"
+            aria-label={language === 'es' ? 'Filtrar proyectos por categoría' : 'Filter projects by category'}
+            className="flex flex-wrap items-center gap-7 mb-10"
+          >
+            {filterTabs.map((tab) => {
+              const active = activeFilter === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveFilter(tab.key)}
+                  className={`relative py-2 text-sm font-display transition-colors duration-150 cursor-pointer whitespace-nowrap flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold ${
+                    active
+                      ? 'text-[#F4F4F0] font-semibold'
+                      : 'text-white/55 hover:text-white'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span
+                    className={`text-xs font-mono tabular-nums ${
+                      active ? 'text-[#F4F4F0]' : 'text-white/35'
+                    }`}
+                  >
+                    {counts[tab.key]}
+                  </span>
+                  {active && (
+                    <motion.span
+                      layoutId="archiveFilterUnderline"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#F4F4F0]"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <ProjectShowcase projects={filteredProjects} />
         </div>
       </section>
     </>

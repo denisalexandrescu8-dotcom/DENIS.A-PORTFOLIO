@@ -1,178 +1,262 @@
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
+import { ArrowUpRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import React, { useMemo, useState } from 'react';
 
-const ProjectCard: React.FC<{ project: any, index: number }> = ({ project, index }) => {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+type HomeFilterKey = 'all' | 'branding' | 'video-social';
 
-  const springX = useSpring(mouseX, { damping: 25, stiffness: 150 });
-  const springY = useSpring(mouseY, { damping: 25, stiffness: 150 });
+const isVideoUrl = (url: string) =>
+  typeof url === 'string' &&
+  (url.match(/\.(mp4|webm|ogg|mov)$/i) ||
+    (url.includes('drive.google.com/file/d/') && url.includes('/preview')));
 
-  const moveX = useTransform(springX, [-0.5, 0.5], ["-3%", "3%"]);
-  const moveY = useTransform(springY, [-0.5, 0.5], ["-3%", "3%"]);
+const isBrandingCategory = (category: string) => category.toLowerCase().includes('branding');
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(x);
-    mouseY.set(y);
-  };
+const ProjectCard: React.FC<{
+  project: any;
+  index: number;
+  layoutVariant: 'hero-wide' | 'asymmetric-left' | 'asymmetric-right' | 'staggered';
+}> = ({ project, index, layoutVariant }) => {
+  const [imgFailed, setImgFailed] = useState(false);
 
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
+  const primaryIsVideo = isVideoUrl(project.image);
+  const fallbackStaticImage =
+    primaryIsVideo && Array.isArray(project.gallery)
+      ? project.gallery.find((item: string) => !isVideoUrl(item))
+      : null;
 
-  const isVideo = (url: string) => {
-    return typeof url === 'string' && (url.match(/\.(mp4|webm|ogg|mov)$/i) || (url.includes('drive.google.com/file/d/') && url.includes('/preview')));
-  };
+  const displayUrl = fallbackStaticImage || project.image;
+  const displayIsVideo = isVideoUrl(displayUrl);
 
-  // Function to ensure video shows a frame instead of black
-  const formatVideoUrl = (url: string) => {
-    if (url.includes('drive.google.com')) return url;
-    return `${url}#t=0.001`; // Tells browser to jump to first frame
-  };
+  const colSpanClass =
+    layoutVariant === 'hero-wide'
+      ? 'lg:col-span-12'
+      : layoutVariant === 'asymmetric-left'
+      ? 'lg:col-span-7'
+      : layoutVariant === 'asymmetric-right'
+      ? 'lg:col-span-5 lg:mt-16'
+      : index % 2 === 1
+      ? 'lg:col-span-6 lg:mt-14'
+      : 'lg:col-span-6';
 
-  const renderMedia = (url: string, index?: number) => {
-    if (isVideo(url)) {
-      if (url.includes('drive.google.com')) {
-        return (
-          <iframe
-            src={url.replace('/view', '/preview')}
-            className="w-full h-full scale-[1.5] pointer-events-none object-cover opacity-85 group-hover:opacity-100 transition-opacity"
-            frameBorder="0"
-            title={`${project.title || project.project} preview media ${index ? index + 1 : ''}`}
-            loading="lazy"
-          />
-        );
-      }
-      return (
-        <video
-          src={formatVideoUrl(url)}
-          className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
-          muted
-          playsInline
-          preload="metadata"
-        />
-      );
-    }
-    return (
-      <img 
-        src={url} 
-        alt={`${project.title || project.project} - ${project.category} por Denis Alexandrescu`}
-        className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
-        loading="lazy"
-        referrerPolicy="no-referrer"
-      />
-    );
-  };
+  const aspectClass =
+    layoutVariant === 'hero-wide'
+      ? 'aspect-[16/10] lg:aspect-[21/9]'
+      : layoutVariant === 'asymmetric-right'
+      ? 'aspect-[4/3]'
+      : 'aspect-[16/10]';
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8, delay: index * 0.1 }}
-      className={`group relative ${index === 0 ? 'lg:col-span-2' : ''}`}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.2), ease: [0.16, 1, 0.3, 1] }}
+      className={colSpanClass}
     >
-      <Link 
-        to={`/project/${project.id}`} 
-        className="block relative aspect-[16/9] overflow-hidden rounded-3xl bg-dark-surface border border-white/5 transition-shadow duration-500 group-hover:shadow-[0_20px_50px_rgba(212,175,55,0.05)] group-hover:border-premium-gold/20"
+      <Link
+        to={`/project/${project.id}`}
+        className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-2xl"
       >
-        {/* Zoom layer */}
-        <motion.div 
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.6, ease: [0.33, 1, 0.68, 1] }}
-          className="w-full h-full"
+        {/* Sculptural Soft-Radius Artwork Stage (Zero Box Chrome) */}
+        <div
+          className={`relative overflow-hidden rounded-2xl bg-[#09090C] ring-1 ring-white/[0.1] group-hover:ring-white/30 shadow-[0_24px_70px_rgba(0,0,0,0.65)] transition-all duration-300 ${aspectClass}`}
         >
-          {/* Parallax layer */}
-          <motion.div 
-            style={{ x: moveX, y: moveY, scale: 1.1 }}
-            className="w-full h-full"
-          >
-            {project.thumbnailGallery ? (
-              <div className="grid grid-cols-2 grid-rows-2 w-full h-full gap-1 p-1 bg-white/5">
-                {project.thumbnailGallery.slice(0, 4).map((media: string, i: number) => (
-                  <div key={i} className="w-full h-full overflow-hidden">
-                    {renderMedia(media, i)}
-                  </div>
-                ))}
+          {imgFailed ? (
+            <div className="w-full h-full bg-[#0B0B0D] flex items-center justify-center p-8">
+              <span className="font-display text-2xl font-semibold text-white/30 text-center">
+                {project.title}
+              </span>
+            </div>
+          ) : displayIsVideo ? (
+            displayUrl.includes('drive.google.com') ? (
+              <div className="w-full h-full relative bg-[#0A0A0C]">
+                <iframe
+                  src={displayUrl.replace('/view', '/preview')}
+                  className="w-full h-full scale-[1.28] pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity border-0"
+                  title={`${project.title} preview`}
+                  loading="lazy"
+                />
               </div>
             ) : (
-              <div className="w-full h-full">
-                {renderMedia(project.image)}
-              </div>
-            )}
-          </motion.div>
-        </motion.div>
-        
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-        
-        {/* Content Overlay */}
-        <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-white/80 mb-2 block font-medium">
-              {project.category} — {project.client}
-            </span>
-            <h3 className="text-2xl md:text-3xl font-display font-bold text-white">
-              {project.title}
-            </h3>
+              <video
+                src={`${displayUrl}#t=0.001`}
+                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                muted
+                playsInline
+                preload="metadata"
+              />
+            )
+          ) : (
+            <img
+              src={displayUrl}
+              alt={`${project.title} — ${project.category}`}
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              onError={() => setImgFailed(true)}
+            />
+          )}
+
+          {/* Subtle Corner Video Indicator */}
+          {primaryIsVideo && (
+            <div className="absolute top-4 right-4 flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-[#F4F4F0] bg-black/70 backdrop-blur-md px-3 py-1 rounded-full">
+              <Play size={10} className="fill-current text-premium-gold" />
+              <span>Video</span>
+            </div>
+          )}
+        </div>
+
+        {/* Open Editorial Caption Below Artwork — Zero Box Borders */}
+        <div className="pt-5 flex items-baseline justify-between gap-4">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2.5">
+              <h3 className="text-xl sm:text-2xl font-display font-semibold text-[#F4F4F0] group-hover:text-white transition-colors truncate">
+                {project.title}
+              </h3>
+              <ArrowUpRight
+                size={18}
+                className="text-[#F4F4F0] opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-200 shrink-0"
+              />
+            </div>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-white/60 font-light">
+              <span>{project.client}</span>
+              <span aria-hidden="true" className="h-3 w-px bg-white/20" />
+              <span className="text-white/80">{project.category}</span>
+            </div>
           </div>
-          <div className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 shadow-xl">
-            <ArrowUpRight size={24} />
-          </div>
+
+          <span className="text-xs font-mono text-white/45 tabular-nums shrink-0">
+            {project.year}
+          </span>
         </div>
       </Link>
-    </motion.div>
+    </motion.article>
   );
 };
 
 export default function CaseStudies() {
-  const { content } = useLanguage();
+  const { content, language } = useLanguage();
+  const [activeFilter, setActiveFilter] = useState<HomeFilterKey>('all');
 
-  // Highlight top 3 flagship projects
-  // Selecciona 3 proyectos aleatorios al recargar la página
-  const featuredProjects = useMemo(() => {
-    const allProjects = [...content.archive.projects];
-    // Fisher-Yates shuffle
-    for (let i = allProjects.length - 1; i > 0; i--) {
+  const [randomFeaturedIds] = useState<string[]>(() => {
+    const ids = content.archive.projects.map((p) => p.id);
+    for (let i = ids.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [allProjects[i], allProjects[j]] = [allProjects[j], allProjects[i]];
+      [ids[i], ids[j]] = [ids[j], ids[i]];
     }
-    return allProjects.slice(0, 3).map(p => ({
-      ...p,
-      title: p.project,
-      thumbnailGallery: p.gallery ? p.gallery.slice(0, 4) : null
-    }));
-  }, [content.archive.projects]);
+    return ids.slice(0, 3);
+  });
+
+  const displayedProjects = useMemo(() => {
+    const all = content.archive.projects;
+    if (activeFilter === 'branding') {
+      return all
+        .filter((p) => isBrandingCategory(p.category))
+        .slice(0, 4)
+        .map((p) => ({ ...p, title: p.project }));
+    }
+    if (activeFilter === 'video-social') {
+      return all
+        .filter((p) => !isBrandingCategory(p.category))
+        .slice(0, 4)
+        .map((p) => ({ ...p, title: p.project }));
+    }
+    const byId = new Map(all.map((p) => [p.id, p]));
+    return randomFeaturedIds
+      .map((id) => byId.get(id))
+      .filter((p): p is (typeof all)[number] => Boolean(p))
+      .map((p) => ({ ...p, title: p.project }));
+  }, [content.archive.projects, activeFilter, randomFeaturedIds]);
+
+  const filterTabs: { key: HomeFilterKey; label: string }[] = [
+    { key: 'all', label: language === 'es' ? 'Todos' : 'All' },
+    { key: 'branding', label: 'Branding' },
+    { key: 'video-social', label: language === 'es' ? 'Vídeo y redes' : 'Video & Social' },
+  ];
 
   return (
     <section id="work" className="section-padding">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+      <div className="editorial-container">
+        {/* Section Header + Open Typographic Filter Strip */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-14 pb-6 border-b border-white/[0.1] gap-8">
           <div className="max-w-2xl">
-            <h2 className="text-4xl md:text-6xl font-display font-bold mb-6 text-white">
+            <h2 className="text-3xl sm:text-5xl font-display font-semibold mb-4 text-[#F4F4F0]">
               {content.caseStudies.sectionTitle}
             </h2>
-            <p className="text-white/80 text-lg font-light leading-relaxed">
+            <p className="text-white/70 text-base sm:text-lg font-light leading-relaxed">
               {content.caseStudies.sectionSubtitle}
             </p>
           </div>
-          <Link to="/archive" className="text-sm font-mono uppercase tracking-widest border-b border-white/20 pb-1 text-white/80 hover:text-white hover:border-white transition-all shrink-0">
-            {content.caseStudies.viewAllCta || content.ui.viewArchive}
-          </Link>
+
+          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-6 sm:gap-8">
+            {/* Borderless Editorial Filter Tabs with Sliding Gold Underline */}
+            <div
+              role="tablist"
+              aria-label={language === 'es' ? 'Filtrar trabajos por disciplina' : 'Filter work by discipline'}
+              className="flex items-center gap-6"
+            >
+              {filterTabs.map((tab) => {
+                const isSelected = activeFilter === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveFilter(tab.key)}
+                    className={`relative py-2 text-xs sm:text-sm font-display transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold ${
+                      isSelected ? 'text-[#F4F4F0] font-semibold' : 'text-white/50 hover:text-white/85'
+                    }`}
+                  >
+                    {tab.label}
+                    {isSelected && (
+                      <motion.span
+                        layoutId="workFilterUnderline"
+                        className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#F4F4F0]"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <span aria-hidden="true" className="hidden sm:inline-block h-4 w-px bg-white/15" />
+
+            <Link
+              to="/archive"
+              className="group inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-white/75 hover:text-[#F4F4F0] transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>{content.caseStudies.viewAllCta || content.ui.viewArchive}</span>
+              <ArrowUpRight
+                size={14}
+                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+              />
+            </Link>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {featuredProjects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
-          ))}
+        {/* Asymmetric Editorial 12-Column Gallery */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 lg:gap-x-10 gap-y-12 lg:gap-y-16 items-start">
+          {displayedProjects.map((project, index) => {
+            const layoutVariant =
+              activeFilter === 'all'
+                ? index === 0
+                  ? 'hero-wide'
+                  : index === 1
+                  ? 'asymmetric-left'
+                  : 'asymmetric-right'
+                : 'staggered';
+            return (
+              <ProjectCard
+                key={`${activeFilter}-${project.id}`}
+                project={project}
+                index={index}
+                layoutVariant={layoutVariant}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /admin/ # Even if it doesn't exist
+Disallow: /admin/
 Sitemap: https://denisalexandrescu.com/sitemap.xml

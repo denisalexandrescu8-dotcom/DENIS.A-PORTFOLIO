@@ -1,161 +1,210 @@
-import { motion } from 'framer-motion';
-import { Menu, X, Globe } from 'lucide-react';
-import { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { LiquidButton } from './ui/liquid-glass-button';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { content, language, toggleLanguage } = useLanguage();
 
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
+
   const handleScroll = (id: string) => {
     setIsOpen(false);
     if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
+      navigate(`/#${id}`);
     } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
   const navItems = [
-    { id: 'work', label: content.ui.work, type: 'scroll' },
-    { id: 'archive', label: language === 'es' ? 'Archivo' : 'Archive', type: 'link', path: '/archive' },
-    { id: 'services', label: content.ui.services, type: 'scroll' },
-    { id: 'about', label: content.ui.about, type: 'scroll' },
-    { id: 'process', label: content.process.sectionTitle, type: 'scroll' }
+    { id: 'work', label: content.ui.work, type: 'scroll' as const },
+    { id: 'archive', label: language === 'es' ? 'Archivo' : 'Archive', type: 'link' as const, path: '/archive' },
+    { id: 'services', label: content.ui.services, type: 'scroll' as const },
+    { id: 'about', label: content.ui.about, type: 'scroll' as const },
+    { id: 'process', label: content.process.sectionTitle, type: 'scroll' as const },
   ];
 
   const handleLogoClick = (e: React.MouseEvent) => {
+    setIsOpen(false);
     if (location.pathname === '/') {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       navigate('/');
-      setTimeout(() => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 50);
     }
   };
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50">
-      {/* Top Banner */}
-      <div className="w-full bg-black/80 backdrop-blur-md border-b border-white/10 py-2 px-4 text-center text-xs font-mono tracking-wide text-white/90">
-        {content.topBanner}
-      </div>
-
-      <div className="px-6 py-4">
-        <div className="max-w-7xl mx-auto flex justify-between items-center glass rounded-full px-6 py-3">
-        <Link to="/" onClick={handleLogoClick}>
-          <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="text-xl font-display font-bold tracking-tighter text-white"
-          >
-            {content.global.name.split('.')[0]}<span className="text-gray-400">.{content.global.name.split('.')[1] || ''}</span>
-          </motion.div>
+    <header
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-[#050505]/70 backdrop-blur-xl border-b border-white/[0.07]'
+          : 'bg-transparent border-b border-transparent'
+      }`}
+    >
+      {/* Main 3-Zone Top Bar Contract */}
+      <nav
+        aria-label={language === 'es' ? 'Navegación principal' : 'Primary navigation'}
+        className="editorial-container h-16 sm:h-20 flex items-center justify-between gap-8"
+      >
+        {/* Zone 1: Brand Wordmark */}
+        <Link
+          to="/"
+          onClick={handleLogoClick}
+          className="text-base sm:text-lg font-display font-bold tracking-[-0.04em] text-[#F4F4F0] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-xs"
+        >
+          {content.global.name.split('.')[0]}
+          <span className="text-white/40">.{content.global.name.split('.')[1] || ''}</span>
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-200">
-          {navItems.map((item) => (
+        {/* Zone 2: Clean Single-Line Nav Links */}
+        <div className="hidden md:flex items-center gap-8 lg:gap-10 text-[13px] font-normal text-white/65">
+          {navItems.map((item) =>
             item.type === 'link' ? (
               <Link
                 key={item.id}
                 to={item.path!}
-                className="hover:text-white transition-colors"
+                className={`relative py-1 hover:text-[#F4F4F0] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-xs ${
+                  location.pathname === item.path ? 'text-[#F4F4F0]' : ''
+                }`}
               >
                 {item.label}
+                {location.pathname === item.path && (
+                  <span className="absolute left-0 right-0 -bottom-0.5 h-px bg-premium-gold" />
+                )}
               </Link>
             ) : (
-              <button 
-                key={item.id} 
+              <button
+                key={item.id}
+                type="button"
                 onClick={() => handleScroll(item.id)}
-                className="hover:text-white transition-colors cursor-pointer"
+                className="py-1 hover:text-[#F4F4F0] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-xs"
               >
                 {item.label}
               </button>
             )
-          ))}
-          
-          <button 
+          )}
+        </div>
+
+        {/* Zone 3: Language Switch + Sculptural Primary Action */}
+        <div className="hidden md:flex items-center gap-5 shrink-0">
+          <button
+            type="button"
             onClick={toggleLanguage}
-            className="flex items-center gap-2 hover:text-white transition-colors cursor-pointer"
-            title="Toggle Language"
+            className="text-xs font-mono tracking-wider text-white/55 hover:text-[#F4F4F0] transition-colors cursor-pointer py-1 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-xs"
+            aria-label={language === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish'}
+            title={language === 'es' ? 'Switch to English' : 'Cambiar a español'}
           >
-            <Globe size={16} />
-            <span>{content.ui.languageToggle}</span>
+            {content.ui.languageToggle}
           </button>
 
-          <LiquidButton
-            size="lg"
+          <button
+            type="button"
             onClick={() => handleScroll('contact')}
-            className="text-white h-9 px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider"
+            className="group inline-flex items-center gap-1.5 h-10 px-5 bg-[#F4F4F0] text-[#050505] hover:bg-white transition-all rounded-full text-xs font-display font-semibold tracking-tight whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
           >
-            {content.ui.contact}
-          </LiquidButton>
+            <span>{content.ui.contact}</span>
+            <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </button>
         </div>
 
-        {/* Mobile Toggle */}
-        <div className="flex items-center gap-4 md:hidden">
-          <button 
+        {/* Mobile Controls */}
+        <div className="flex items-center gap-3 md:hidden">
+          <button
+            type="button"
             onClick={toggleLanguage}
-            className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors"
+            className="flex items-center justify-center min-h-[40px] px-2 text-xs font-mono tracking-wider text-white/75 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-xs"
+            aria-label={language === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish'}
           >
-            <Globe size={20} />
-            <span className="text-sm font-medium">{content.ui.languageToggle}</span>
+            {content.ui.languageToggle}
           </button>
-          <button onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            className="flex items-center justify-center w-10 h-10 text-white hover:bg-white/[0.06] transition-colors rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+            aria-label={
+              isOpen
+                ? language === 'es'
+                  ? 'Cerrar menú'
+                  : 'Close menu'
+                : language === 'es'
+                ? 'Abrir menú'
+                : 'Open menu'
+            }
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
-      </div>
-    </div>
+      </nav>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="absolute top-24 left-6 right-6 glass rounded-3xl p-8 md:hidden flex flex-col gap-6 text-center"
-        >
-          {navItems.map((item) => (
-            item.type === 'link' ? (
-              <Link
-                key={item.id}
-                to={item.path!}
-                onClick={() => setIsOpen(false)}
-                className="text-2xl font-display font-medium text-white hover:text-premium-gold transition-colors"
+      {/* Mobile Menu Sheet */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden bg-[#050505]/95 backdrop-blur-2xl border-b border-white/10 px-6 py-6 flex flex-col divide-y divide-white/[0.07]"
+          >
+            {navItems.map((item) =>
+              item.type === 'link' ? (
+                <Link
+                  key={item.id}
+                  to={item.path!}
+                  onClick={() => setIsOpen(false)}
+                  className="min-h-[48px] flex items-center justify-between text-base font-display font-medium text-[#F4F4F0] hover:text-premium-gold transition-colors"
+                >
+                  <span>{item.label}</span>
+                </Link>
+              ) : (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="min-h-[48px] flex items-center justify-between text-base font-display font-medium text-[#F4F4F0] hover:text-premium-gold transition-colors cursor-pointer text-left"
+                  onClick={() => handleScroll(item.id)}
+                >
+                  <span>{item.label}</span>
+                </button>
+              )
+            )}
+            <div className="pt-5">
+              <button
+                type="button"
+                onClick={() => handleScroll('contact')}
+                className="w-full min-h-[48px] bg-[#F4F4F0] text-[#050505] hover:bg-white transition-colors rounded-full font-display font-semibold text-sm tracking-tight cursor-pointer"
               >
-                {item.label}
-              </Link>
-            ) : (
-              <button 
-                key={item.id} 
-                className="text-2xl font-display font-medium text-white hover:text-premium-gold transition-colors cursor-pointer"
-                onClick={() => handleScroll(item.id)}
-              >
-                {item.label}
+                {content.ui.contact}
               </button>
-            )
-          ))}
-          <div className="flex justify-center mt-4">
-            <LiquidButton 
-              size="xl"
-              onClick={() => handleScroll('contact')}
-              className="bg-white text-black w-full"
-            >
-              {content.ui.contact}
-            </LiquidButton>
-          </div>
-        </motion.div>
-      )}
-    </nav>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }

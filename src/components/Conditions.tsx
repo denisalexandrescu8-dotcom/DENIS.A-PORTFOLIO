@@ -1,47 +1,44 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
-import { Clock, ShieldCheck, UserCheck, CreditCard } from 'lucide-react';
-
-const icons = [Clock, ShieldCheck, UserCheck, CreditCard];
 
 export default function Conditions() {
   const { content } = useLanguage();
 
   return (
-    <section id="conditions" className="section-padding relative overflow-hidden">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-4xl md:text-6xl font-display font-bold mb-6 text-white">
-            {content.conditions.sectionTitle}
-          </h2>
-        </div>
+    <section id="conditions" className="section-padding border-t border-white/[0.08]">
+      <div className="editorial-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          {/* Left Sticky Heading */}
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
+            <h2 className="text-3xl sm:text-4xl font-display font-semibold text-[#F4F4F0]">
+              {content.conditions.sectionTitle}
+            </h2>
+            <div className="w-10 h-px bg-[#F4F4F0]/60 mt-5" aria-hidden="true" />
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {content.conditions.items.map((item, index) => {
-            const Icon = icons[index % icons.length];
-            return (
+          {/* Right Open 2x2 Architectural Principles (Zero Boxes) */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-10">
+            {content.conditions.items.map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="glass p-8 rounded-[2rem] border border-white/10 hover:border-white/20 transition-all flex items-start gap-5"
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{ duration: 0.35, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                className="pt-6 border-t border-white/[0.14] group"
               >
-                <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-premium-gold shrink-0">
-                  <Icon size={22} />
-                </div>
-                <div>
-                  <h3 className="text-xl font-display font-bold text-white mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-white/80 font-light leading-relaxed text-sm">
-                    {item.description}
-                  </p>
-                </div>
+                <span className="block text-xs font-mono text-[#F4F4F0] tabular-nums mb-3">
+                  0{index + 1}
+                </span>
+                <h3 className="text-lg sm:text-xl font-display font-semibold text-[#F4F4F0] mb-2.5 leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-white/70 font-light leading-relaxed text-sm sm:text-[15px]">
+                  {item.description}
+                </p>
               </motion.div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>
