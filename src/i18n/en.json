@@ -9,7 +9,7 @@
     "Available for new projects",
     "Direct reply & initial estimate within 24 hours"
   ],
-  "trustSectionHeadline": "Visual identities, graphic systems, and video productions crafted for brands and clients in Spain and internationally.",
+  "trustSectionHeadline": "Visual identities and motion graphics for brands and clients in Spain and internationally.",
   "trustBrands": [
     "Tabletop Creator",
     "Teros",
@@ -41,13 +41,13 @@
     "allRightsReserved": "All rights reserved"
   },
   "seo": {
-    "title": "Denis Alexandrescu | Visual Identity & Video Editing",
-    "description": "Brand identity design and recurring video editing for businesses, studios, and creators. Defined scope, written deadlines, and direct collaboration. Replies within 24h."
+    "title": "Denis Alexandrescu | Motion Graphics & Visual Identity",
+    "description": "Motion graphics and visual identity for businesses, studios, and brands. Trailers, explainer videos, and brand systems with defined scope, written deadlines, and direct collaboration. Replies within 24h."
   },
   "hero": {
     "h1": "Brands people recognize.",
-    "h1Accent": "Videos people watch to the end.",
-    "subheadline": "I build brands from the ground up and edit recurring video content with sharp visual criteria. You work directly with the person executing your project, with scope and delivery dates locked in before we start.",
+    "h1Accent": "Built to move.",
+    "subheadline": "I design visual identities and bring them to life: motion graphics for trailers, tutorials, and launches, built with the same graphic criteria as the brand. You work directly with the person doing the work, with scope and dates locked in before we start.",
     "primaryCta": "Tell Me About Your Project",
     "secondaryCta": "View Selected Work",
     "microcopyItems": [
@@ -58,12 +58,12 @@
   },
   "caseStudies": {
     "sectionTitle": "Selected Work",
-    "sectionSubtitle": "Visual identity systems, art direction, and video production across watch trading, real estate, major events, hospitality, and personal brands. Every brief solved with custom graphic criteria.",
-    "viewAllCta": "Explore all 10 projects in the archive"
+    "sectionSubtitle": "Visual identity and motion graphics across digital products, watch trading, events, hospitality, and nightlife. Every brief solved to fit its context.",
+    "viewAllCta": "See every project in the archive"
   },
   "services": {
     "sectionTitle": "Services",
-    "sectionSubtitle": "Four core areas structured to cover everything from launching a new brand identity to sustaining high-level video and social publishing, with clear scope from day one.",
+    "sectionSubtitle": "Four areas to build a brand, give it motion, and support it with graphic pieces, always with clear scope from day one.",
     "list": [
       {
         "id": "brand-identity",
@@ -80,15 +80,15 @@
       },
       {
         "id": "video-editing",
-        "title": "2. Recurring Video Editing",
-        "description": "For creators, founders, and brands publishing consistently who want to delegate post-production without sacrificing pacing, visual polish, or deadlines.",
+        "title": "2. Motion Graphics",
+        "description": "For digital products, brands, and companies that need to explain, launch, or present something in motion with the same care as their identity.",
         "icon": "Video",
         "deliverables": [
-          "Short-form vertical cuts (Reels, Shorts, TikTok) and long-form YouTube videos",
-          "Narrative-driven editing with tight pacing, audio cleanup, and sound design",
-          "Custom lower thirds, on-screen motion graphics, and high-legibility subtitles",
-          "Consistent color correction and grading aligned with your brand look",
-          "Monthly batches delivered within 5 business days"
+          "Trailers and launch videos",
+          "Explainer videos and animated product tutorials",
+          "Reusable motion systems: titles, transitions, and logo animation",
+          "Video editing with integrated graphics",
+          "Horizontal and vertical versions from the same piece"
         ]
       },
       {
@@ -142,14 +142,14 @@
     "badge": "About",
     "headline": "Visual Discernment, Technical Craft, and Direct Communication",
     "paragraphs": [
-      "I'm Denis Alexandrescu, a graphic designer and video editor based in Spain. With a degree in Audiovisual Communication, I've built brand identities and video for direct clients and studios since 2024.",
+      "I'm Denis Alexandrescu, a graphic designer and motion designer based in Spain. With a degree in Audiovisual Communication, I've built visual identities and motion graphics for direct clients and studios since 2024.",
       "You talk to me, the person who makes the visual calls and delivers the files. No middlemen, and on the agreed date.",
-      "I've worked for luxury watch traders, real estate, conferences, hospitality, nightlife and personal brands. Every project starts from the client's real problem, never from a template."
+      "I've worked for digital products, luxury watch traders, conferences, hospitality, nightlife and personal brands. Every project starts from the client's real problem, never from a template."
     ],
-    "photoAlt": "Denis Alexandrescu, graphic designer and video editor",
+    "photoAlt": "Denis Alexandrescu, graphic designer and motion designer",
     "agencyBlock": {
       "title": "Collaborations with Agencies, Production Houses & Studios",
-      "description": "Alongside direct client projects, I partner selectively with design studios and agencies as external reinforcement for brand identity, campaign graphics, and video post-production. If my work fits your roster, reach out at",
+      "description": "Alongside direct client projects, I partner selectively with design studios and agencies as external reinforcement for visual identity, motion graphics, and campaign graphics. If my work fits your roster, reach out at",
       "email": "denisalexandrescu8@gmail.com"
     }
   },
@@ -195,7 +195,7 @@
       "projectTypeLabel": "What do you need to develop?",
       "projectTypeOptions": [
         "Complete visual identity",
-        "Recurring video editing",
+        "Motion graphics",
         "Graphic piece or campaign",
         "Art direction / Other"
       ],
@@ -233,7 +233,7 @@
         "year": "2026",
         "client": "Tabletop Creator",
         "project": "Tabletop Creator",
-        "category": "Video Editing & Motion Graphics",
+        "category": "Motion Graphics & Video Editing",
         "image": "/projects/cards/tabletop-creator.jpg",
         "hero": "/projects/tabletop-creator/trailer.mp4",
         "share": "/projects/tabletop-creator/thumb.jpg",
@@ -330,6 +330,75 @@
           "Interviews with cold open and social clips",
           "Campaign videos and statics in every format",
           "YouTube thumbnail and Instagram cover system"
+        ]
+      },
+      {
+        "id": "vanguard-campaign",
+        "year": "2026",
+        "client": "L'Heure d'Or",
+        "project": "L'Heure d'Or",
+        "category": "Branding",
+        "image": "/projects/cards/vanguard-campaign.jpg",
+        "hero": "/projects/cards/vanguard-campaign.jpg",
+        "share": "/projects/vanguard-campaign/thumb.jpg",
+        "gallery": [
+          "/projects/cards/vanguard-campaign.jpg",
+          "/projects/vanguard-campaign/logo.png",
+          "/projects/vanguard-campaign/brand-kit.jpg",
+          "/projects/vanguard-campaign/lheure-stationery.jpg",
+          "/projects/vanguard-campaign/lheure-social.jpg",
+          "/projects/vanguard-campaign/lheure-web.jpg"
+        ],
+        "sections": [
+          {
+            "title": "Brand system",
+            "text": "Primary logo and the color combinations from the guidelines.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/vanguard-campaign/logo.png",
+                "caption": "Primary logo"
+              },
+              {
+                "src": "/projects/vanguard-campaign/brand-kit.jpg",
+                "caption": "Brand kit"
+              }
+            ]
+          },
+          {
+            "title": "Applications",
+            "text": "The system carried into the firm's touchpoints: stationery and certificate, social media and web.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/vanguard-campaign/lheure-stationery.jpg",
+                "caption": "Stationery and certificate of authenticity"
+              },
+              {
+                "src": "/projects/vanguard-campaign/lheure-social.jpg",
+                "caption": "Social media"
+              },
+              {
+                "src": "/projects/vanguard-campaign/lheure-web.jpg",
+                "caption": "Website"
+              }
+            ]
+          }
+        ],
+        "description": "Visual identity for a luxury watch trading firm, where the brand has to build trust before any deal happens.",
+        "role": "Creative Director & Brand Designer",
+        "startingPoint": "L'Heure d'Or buys and sells collectible watches. In high-value deals a standalone logo is not enough: the brand had to convey solvency, discretion and craft from the very first contact.",
+        "execution": [
+          "The system has two parts that work together or apart: a crowned monogram, with an H linked by one continuous curve, and the name in an uppercase serif with strong contrast between stems and serifs.",
+          "In pre-owned watches, trust is everything. So the classic codes of fine watchmaking (crown, old gold on black, classic proportions) were embraced openly, making the brand feel established from day one.",
+          "The identity was locked into a set of color combinations so it keeps its character on any surface, from one-color print to photography for collectors."
+        ],
+        "deliverables": [
+          "Brand identity guidelines",
+          "Logo, monogram and layout variants",
+          "Color system and combinations"
         ]
       },
       {
@@ -440,300 +509,6 @@
         ]
       },
       {
-        "id": "creator-pro-assets",
-        "year": "2025",
-        "client": "Anna Language Coaching",
-        "project": "Anna Language Coaching",
-        "category": "Branding",
-        "image": "/projects/cards/creator-pro-assets.jpg",
-        "hero": "/projects/cards/creator-pro-assets.jpg",
-        "share": "/projects/creator-pro-assets/thumb.jpg",
-        "gallery": [
-          "/projects/cards/creator-pro-assets.jpg",
-          "/projects/creator-pro-assets/logo.png",
-          "/projects/creator-pro-assets/anna-logo-system.jpg",
-          "/projects/creator-pro-assets/anna-color-type.jpg",
-          "/projects/creator-pro-assets/anna-social.jpg",
-          "/projects/creator-pro-assets/anna-stationery.jpg",
-          "/projects/creator-pro-assets/anna-web.jpg"
-        ],
-        "sections": [
-          {
-            "title": "Logo",
-            "text": "Symbol and name in the primary version.",
-            "layout": "wide",
-            "columns": 1,
-            "items": [
-              {
-                "src": "/projects/creator-pro-assets/logo.png",
-                "caption": "Primary logo"
-              }
-            ]
-          },
-          {
-            "title": "Identity system",
-            "text": "The system extended from the logo: versions, color, typography and applications across social, stationery and web.",
-            "layout": "wide",
-            "columns": 1,
-            "items": [
-              {
-                "src": "/projects/creator-pro-assets/anna-logo-system.jpg",
-                "caption": "Logo system"
-              },
-              {
-                "src": "/projects/creator-pro-assets/anna-color-type.jpg",
-                "caption": "Color and typography"
-              },
-              {
-                "src": "/projects/creator-pro-assets/anna-social.jpg",
-                "caption": "Social media"
-              },
-              {
-                "src": "/projects/creator-pro-assets/anna-stationery.jpg",
-                "caption": "Stationery"
-              },
-              {
-                "src": "/projects/creator-pro-assets/anna-web.jpg",
-                "caption": "Website"
-              }
-            ]
-          }
-        ],
-        "description": "Logo and identity for a language coach who wanted to stand apart from traditional academies at first glance.",
-        "role": "Brand Identity Designer",
-        "startingPoint": "Anna was launching her own practice as a language coach. She needed a brand of her own, warm and easy to remember, that would not look like an academy.",
-        "execution": [
-          "The symbol joins two ideas in a single read: a line-drawn brain that flows into a speech bubble. Thinking in a language and daring to speak it, which is exactly what a coach brings.",
-          "The name is set in lowercase with a geometric sans with rounded terminals, friendlier than academic. Weights step down from \"anna\" to \"coaching\" so the personal name leads the brand.",
-          "The palette stays in bright violets and pinks, with the lightest tone saved for the bubble. A deliberate break from the institutional blue and red that dominate the sector."
-        ],
-        "deliverables": [
-          "Primary logo and symbol",
-          "Dark and light background versions",
-          "Color palette and type guidelines"
-        ]
-      },
-      {
-        "id": "vanguard-campaign",
-        "year": "2026",
-        "client": "L'Heure d'Or",
-        "project": "L'Heure d'Or",
-        "category": "Branding",
-        "image": "/projects/cards/vanguard-campaign.jpg",
-        "hero": "/projects/cards/vanguard-campaign.jpg",
-        "share": "/projects/vanguard-campaign/thumb.jpg",
-        "gallery": [
-          "/projects/cards/vanguard-campaign.jpg",
-          "/projects/vanguard-campaign/logo.png",
-          "/projects/vanguard-campaign/brand-kit.jpg",
-          "/projects/vanguard-campaign/lheure-stationery.jpg",
-          "/projects/vanguard-campaign/lheure-social.jpg",
-          "/projects/vanguard-campaign/lheure-web.jpg"
-        ],
-        "sections": [
-          {
-            "title": "Brand system",
-            "text": "Primary logo and the color combinations from the guidelines.",
-            "layout": "grid",
-            "columns": 2,
-            "items": [
-              {
-                "src": "/projects/vanguard-campaign/logo.png",
-                "caption": "Primary logo"
-              },
-              {
-                "src": "/projects/vanguard-campaign/brand-kit.jpg",
-                "caption": "Brand kit"
-              }
-            ]
-          },
-          {
-            "title": "Applications",
-            "text": "The system carried into the firm's touchpoints: stationery and certificate, social media and web.",
-            "layout": "wide",
-            "columns": 1,
-            "items": [
-              {
-                "src": "/projects/vanguard-campaign/lheure-stationery.jpg",
-                "caption": "Stationery and certificate of authenticity"
-              },
-              {
-                "src": "/projects/vanguard-campaign/lheure-social.jpg",
-                "caption": "Social media"
-              },
-              {
-                "src": "/projects/vanguard-campaign/lheure-web.jpg",
-                "caption": "Website"
-              }
-            ]
-          }
-        ],
-        "description": "Visual identity for a luxury watch trading firm, where the brand has to build trust before any deal happens.",
-        "role": "Creative Director & Brand Designer",
-        "startingPoint": "L'Heure d'Or buys and sells collectible watches. In high-value deals a standalone logo is not enough: the brand had to convey solvency, discretion and craft from the very first contact.",
-        "execution": [
-          "The system has two parts that work together or apart: a crowned monogram, with an H linked by one continuous curve, and the name in an uppercase serif with strong contrast between stems and serifs.",
-          "In pre-owned watches, trust is everything. So the classic codes of fine watchmaking (crown, old gold on black, classic proportions) were embraced openly, making the brand feel established from day one.",
-          "The identity was locked into a set of color combinations so it keeps its character on any surface, from one-color print to photography for collectors."
-        ],
-        "deliverables": [
-          "Brand identity guidelines",
-          "Logo, monogram and layout variants",
-          "Color system and combinations"
-        ]
-      },
-      {
-        "id": "templum-social",
-        "year": "2025",
-        "client": "Templum Real Estate",
-        "project": "Templum Real Estate",
-        "category": "Social Media Content",
-        "image": "/projects/cards/templum-social.jpg",
-        "hero": "/projects/cards/templum-social.jpg",
-        "share": "/projects/templum-social/thumb.jpg",
-        "gallery": [
-          "/projects/cards/templum-social.jpg",
-          "/projects/templum-social/piso-valencia.mp4",
-          "/projects/templum-social/duplex-campanar.mp4",
-          "/projects/templum-social/piso-la-petxina.mp4"
-        ],
-        "sections": [
-          {
-            "title": "Walkthroughs",
-            "text": "Each home gets its own video. Tap a phone to hear it.",
-            "layout": "phones",
-            "columns": 3,
-            "items": [
-              {
-                "src": "/projects/templum-social/piso-valencia.mp4",
-                "caption": "Apartment in Valencia"
-              },
-              {
-                "src": "/projects/templum-social/duplex-campanar.mp4",
-                "caption": "Duplex in Campanar"
-              },
-              {
-                "src": "/projects/templum-social/piso-la-petxina.mp4",
-                "caption": "Apartment in La Petxina"
-              }
-            ]
-          }
-        ],
-        "description": "Vertical video walkthroughs that present properties on social media and turn views into viewings.",
-        "role": "Video Editor & Scriptwriter",
-        "startingPoint": "Templum Real Estate showed its properties with photo galleries. It needed video walkthroughs that hold attention on mobile and bring in real viewings.",
-        "execution": [
-          "Each piece is a short guided tour: the shots with the best light and sense of space, cut tight over a voiceover written and recorded to highlight what makes each home stand out.",
-          "Clean music that supports without covering the voice, plus highly legible titles and subtitles so the pitch lands even with the sound off."
-        ],
-        "deliverables": [
-          "Short vertical videos",
-          "Script and voiceover",
-          "Subtitles and adaptation for Reels and TikTok"
-        ]
-      },
-      {
-        "id": "arcade-shangoclub",
-        "year": "2026",
-        "client": "ShangoClub",
-        "project": "ARCADE",
-        "category": "Social Media Content",
-        "image": "/projects/cards/arcade-shangoclub.jpg",
-        "hero": "/projects/cards/arcade-shangoclub.jpg",
-        "share": "/projects/arcade-shangoclub/thumb.jpg",
-        "gallery": [
-          "/projects/cards/arcade-shangoclub.jpg",
-          "/projects/arcade-shangoclub/arcade-logo.png",
-          "/projects/arcade-shangoclub/poster-feed.jpg",
-          "/projects/arcade-shangoclub/poster-story.jpg",
-          "/projects/arcade-shangoclub/arcade-loop.mp4",
-          "/projects/arcade-shangoclub/arcade-teaser.mp4",
-          "/projects/arcade-shangoclub/dj-marta-feed.mp4",
-          "/projects/arcade-shangoclub/arcade-reel.mp4",
-          "/projects/arcade-shangoclub/arcade-story.mp4",
-          "/projects/arcade-shangoclub/dj-marta-story.mp4",
-          "/projects/arcade-shangoclub/arcade-flyer.mp4"
-        ],
-        "sections": [
-          {
-            "title": "Identity and poster",
-            "text": "Event logo and main poster for feed and Stories.",
-            "layout": "grid",
-            "columns": 3,
-            "items": [
-              {
-                "src": "/projects/arcade-shangoclub/arcade-logo.png",
-                "caption": "ARCADE logo"
-              },
-              {
-                "src": "/projects/arcade-shangoclub/poster-feed.jpg",
-                "caption": "Feed poster"
-              },
-              {
-                "src": "/projects/arcade-shangoclub/poster-story.jpg",
-                "caption": "Stories poster"
-              }
-            ]
-          },
-          {
-            "title": "Teasers",
-            "text": "Feed pieces announcing the night and the artists.",
-            "layout": "grid",
-            "columns": 2,
-            "items": [
-              {
-                "src": "/projects/arcade-shangoclub/arcade-loop.mp4",
-                "caption": "Logo loop"
-              },
-              {
-                "src": "/projects/arcade-shangoclub/arcade-teaser.mp4",
-                "caption": "Main teaser"
-              },
-              {
-                "src": "/projects/arcade-shangoclub/dj-marta-feed.mp4",
-                "caption": "DJ Marta announcement"
-              }
-            ]
-          },
-          {
-            "title": "Reels and Stories",
-            "text": "Vertical formats for the countdown. Tap a phone to hear it.",
-            "layout": "phones",
-            "columns": 4,
-            "items": [
-              {
-                "src": "/projects/arcade-shangoclub/arcade-reel.mp4",
-                "caption": "Reel"
-              },
-              {
-                "src": "/projects/arcade-shangoclub/arcade-story.mp4",
-                "caption": "Poster story"
-              },
-              {
-                "src": "/projects/arcade-shangoclub/dj-marta-story.mp4",
-                "caption": "DJ Marta story"
-              },
-              {
-                "src": "/projects/arcade-shangoclub/arcade-flyer.mp4",
-                "caption": "Animated flyer"
-              }
-            ]
-          }
-        ],
-        "description": "Visual direction, posters and a motion graphics campaign for ARCADE, ShangoClub's retro themed night.",
-        "role": "Creative Director & Motion Designer",
-        "startingPoint": "ShangoClub was launching ARCADE, a party with a retro-futuristic look. It needed to move past generic club posters and build a visual world of its own that would build hype for weeks on Instagram and TikTok.",
-        "execution": [
-          "A visual language inspired by classic consoles, CRT screens and neon type, brought into a modern nightlife setting. The key info (date, lineup and tickets) reads in under two seconds.",
-          "The campaign works as a system: main posters, teasers with percussive pacing and arcade sound effects, and vertical formats for Stories and Reels with one look from the first announcement to the night itself."
-        ],
-        "deliverables": [
-          "ARCADE event visual identity",
-          "Main digital posters and adaptations",
-          "Video and motion graphics pieces for Reels and Stories"
-        ]
-      },
-      {
         "id": "conef-2025",
         "year": "2025",
         "client": "CONEF 2025",
@@ -831,11 +606,186 @@
         ]
       },
       {
+        "id": "arcade-shangoclub",
+        "year": "2026",
+        "client": "ShangoClub",
+        "project": "ARCADE",
+        "category": "Motion Graphics & Art Direction",
+        "image": "/projects/cards/arcade-shangoclub.jpg",
+        "hero": "/projects/cards/arcade-shangoclub.jpg",
+        "share": "/projects/arcade-shangoclub/thumb.jpg",
+        "gallery": [
+          "/projects/cards/arcade-shangoclub.jpg",
+          "/projects/arcade-shangoclub/arcade-logo.png",
+          "/projects/arcade-shangoclub/poster-feed.jpg",
+          "/projects/arcade-shangoclub/poster-story.jpg",
+          "/projects/arcade-shangoclub/arcade-loop.mp4",
+          "/projects/arcade-shangoclub/arcade-teaser.mp4",
+          "/projects/arcade-shangoclub/dj-marta-feed.mp4",
+          "/projects/arcade-shangoclub/arcade-reel.mp4",
+          "/projects/arcade-shangoclub/arcade-story.mp4",
+          "/projects/arcade-shangoclub/dj-marta-story.mp4",
+          "/projects/arcade-shangoclub/arcade-flyer.mp4"
+        ],
+        "sections": [
+          {
+            "title": "Identity and poster",
+            "text": "Event logo and main poster for feed and Stories.",
+            "layout": "grid",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/arcade-shangoclub/arcade-logo.png",
+                "caption": "ARCADE logo"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/poster-feed.jpg",
+                "caption": "Feed poster"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/poster-story.jpg",
+                "caption": "Stories poster"
+              }
+            ]
+          },
+          {
+            "title": "Teasers",
+            "text": "Feed pieces announcing the night and the artists.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/arcade-shangoclub/arcade-loop.mp4",
+                "caption": "Logo loop"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/arcade-teaser.mp4",
+                "caption": "Main teaser"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/dj-marta-feed.mp4",
+                "caption": "DJ Marta announcement"
+              }
+            ]
+          },
+          {
+            "title": "Reels and Stories",
+            "text": "Vertical formats for the countdown. Tap a phone to hear it.",
+            "layout": "phones",
+            "columns": 4,
+            "items": [
+              {
+                "src": "/projects/arcade-shangoclub/arcade-reel.mp4",
+                "caption": "Reel"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/arcade-story.mp4",
+                "caption": "Poster story"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/dj-marta-story.mp4",
+                "caption": "DJ Marta story"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/arcade-flyer.mp4",
+                "caption": "Animated flyer"
+              }
+            ]
+          }
+        ],
+        "description": "Visual direction, posters and a motion graphics campaign for ARCADE, ShangoClub's retro themed night.",
+        "role": "Creative Director & Motion Designer",
+        "startingPoint": "ShangoClub was launching ARCADE, a party with a retro-futuristic look. It needed to move past generic club posters and build a visual world of its own that would build hype for weeks on Instagram and TikTok.",
+        "execution": [
+          "A visual language inspired by classic consoles, CRT screens and neon type, brought into a modern nightlife setting. The key info (date, lineup and tickets) reads in under two seconds.",
+          "The campaign works as a system: main posters, teasers with percussive pacing and arcade sound effects, and vertical formats for Stories and Reels with one look from the first announcement to the night itself."
+        ],
+        "deliverables": [
+          "ARCADE event visual identity",
+          "Main digital posters and adaptations",
+          "Video and motion graphics pieces for Reels and Stories"
+        ]
+      },
+      {
+        "id": "creator-pro-assets",
+        "year": "2025",
+        "client": "Anna Language Coaching",
+        "project": "Anna Language Coaching",
+        "category": "Branding",
+        "image": "/projects/cards/creator-pro-assets.jpg",
+        "hero": "/projects/cards/creator-pro-assets.jpg",
+        "share": "/projects/creator-pro-assets/thumb.jpg",
+        "gallery": [
+          "/projects/cards/creator-pro-assets.jpg",
+          "/projects/creator-pro-assets/logo.png",
+          "/projects/creator-pro-assets/anna-logo-system.jpg",
+          "/projects/creator-pro-assets/anna-color-type.jpg",
+          "/projects/creator-pro-assets/anna-social.jpg",
+          "/projects/creator-pro-assets/anna-stationery.jpg",
+          "/projects/creator-pro-assets/anna-web.jpg"
+        ],
+        "sections": [
+          {
+            "title": "Logo",
+            "text": "Symbol and name in the primary version.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/creator-pro-assets/logo.png",
+                "caption": "Primary logo"
+              }
+            ]
+          },
+          {
+            "title": "Identity system",
+            "text": "The system extended from the logo: versions, color, typography and applications across social, stationery and web.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/creator-pro-assets/anna-logo-system.jpg",
+                "caption": "Logo system"
+              },
+              {
+                "src": "/projects/creator-pro-assets/anna-color-type.jpg",
+                "caption": "Color and typography"
+              },
+              {
+                "src": "/projects/creator-pro-assets/anna-social.jpg",
+                "caption": "Social media"
+              },
+              {
+                "src": "/projects/creator-pro-assets/anna-stationery.jpg",
+                "caption": "Stationery"
+              },
+              {
+                "src": "/projects/creator-pro-assets/anna-web.jpg",
+                "caption": "Website"
+              }
+            ]
+          }
+        ],
+        "description": "Logo and identity for a language coach who wanted to stand apart from traditional academies at first glance.",
+        "role": "Brand Identity Designer",
+        "startingPoint": "Anna was launching her own practice as a language coach. She needed a brand of her own, warm and easy to remember, that would not look like an academy.",
+        "execution": [
+          "The symbol joins two ideas in a single read: a line-drawn brain that flows into a speech bubble. Thinking in a language and daring to speak it, which is exactly what a coach brings.",
+          "The name is set in lowercase with a geometric sans with rounded terminals, friendlier than academic. Weights step down from \"anna\" to \"coaching\" so the personal name leads the brand.",
+          "The palette stays in bright violets and pinks, with the lightest tone saved for the bubble. A deliberate break from the institutional blue and red that dominate the sector."
+        ],
+        "deliverables": [
+          "Primary logo and symbol",
+          "Dark and light background versions",
+          "Color palette and type guidelines"
+        ]
+      },
+      {
         "id": "luxe-wear-launch",
         "year": "2025",
         "client": "Fernando Hernandez CEO",
         "project": "Fernando Hernandez CEO",
-        "category": "Social Media Content & Video Editing",
+        "category": "Video Editing & Art Direction",
         "image": "/projects/cards/luxe-wear-launch.jpg",
         "hero": "/projects/cards/luxe-wear-launch.jpg",
         "share": "/projects/luxe-wear-launch/thumb.jpg",
@@ -1029,11 +979,61 @@
         ]
       },
       {
+        "id": "templum-social",
+        "year": "2025",
+        "client": "Templum Real Estate",
+        "project": "Templum Real Estate",
+        "category": "Video Editing",
+        "image": "/projects/cards/templum-social.jpg",
+        "hero": "/projects/cards/templum-social.jpg",
+        "share": "/projects/templum-social/thumb.jpg",
+        "gallery": [
+          "/projects/cards/templum-social.jpg",
+          "/projects/templum-social/piso-valencia.mp4",
+          "/projects/templum-social/duplex-campanar.mp4",
+          "/projects/templum-social/piso-la-petxina.mp4"
+        ],
+        "sections": [
+          {
+            "title": "Walkthroughs",
+            "text": "Each home gets its own video. Tap a phone to hear it.",
+            "layout": "phones",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/templum-social/piso-valencia.mp4",
+                "caption": "Apartment in Valencia"
+              },
+              {
+                "src": "/projects/templum-social/duplex-campanar.mp4",
+                "caption": "Duplex in Campanar"
+              },
+              {
+                "src": "/projects/templum-social/piso-la-petxina.mp4",
+                "caption": "Apartment in La Petxina"
+              }
+            ]
+          }
+        ],
+        "description": "Vertical video walkthroughs that present properties on social media and turn views into viewings.",
+        "role": "Video Editor & Scriptwriter",
+        "startingPoint": "Templum Real Estate showed its properties with photo galleries. It needed video walkthroughs that hold attention on mobile and bring in real viewings.",
+        "execution": [
+          "Each piece is a short guided tour: the shots with the best light and sense of space, cut tight over a voiceover written and recorded to highlight what makes each home stand out.",
+          "Clean music that supports without covering the voice, plus highly legible titles and subtitles so the pitch lands even with the sound off."
+        ],
+        "deliverables": [
+          "Short vertical videos",
+          "Script and voiceover",
+          "Subtitles and adaptation for Reels and TikTok"
+        ]
+      },
+      {
         "id": "puerta-madriz",
         "year": "2025",
         "client": "Puerta Madriz",
         "project": "Puerta Madriz",
-        "category": "Social Media Content",
+        "category": "Posters & Animated Pieces",
         "image": "/projects/cards/puerta-madriz.jpg",
         "hero": "/projects/cards/puerta-madriz.jpg",
         "share": "/projects/puerta-madriz/thumb.jpg",

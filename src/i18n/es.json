@@ -9,7 +9,7 @@
     "Disponibilidad para nuevos proyectos",
     "Respuesta y primera valoración en menos de 24 h"
   ],
-  "trustSectionHeadline": "Identidades visuales, sistemas gráficos y piezas de vídeo desarrolladas para marcas y clientes en España y fuera de ella.",
+  "trustSectionHeadline": "Identidades visuales y motion graphics para marcas y clientes en España y fuera de ella.",
   "trustBrands": [
     "Tabletop Creator",
     "Teros",
@@ -41,13 +41,13 @@
     "allRightsReserved": "Todos los derechos reservados"
   },
   "seo": {
-    "title": "Denis Alexandrescu | Identidad visual y edición de vídeo",
-    "description": "Diseño de identidad de marca y edición de vídeo para empresas, estudios y creadores. Alcance cerrado, plazos fijados por escrito y trato directo. Respuesta en 24 h."
+    "title": "Denis Alexandrescu | Motion graphics e identidad visual",
+    "description": "Motion graphics e identidad visual para empresas, estudios y marcas. Tráileres, vídeos explicativos y sistemas de marca con alcance cerrado, plazos por escrito y trato directo. Respuesta en 24 h."
   },
   "hero": {
     "h1": "Marcas que se reconocen.",
-    "h1Accent": "Vídeos que se ven enteros.",
-    "subheadline": "Construyo marcas desde cero y edito contenido audiovisual recurrente con criterio gráfico. Hablas directamente con quien ejecuta el trabajo, con alcance y fechas de entrega cerradas antes de empezar.",
+    "h1Accent": "Y que se mueven.",
+    "subheadline": "Diseño identidades visuales y las llevo al movimiento: motion graphics para tráileres, tutoriales y lanzamientos con el mismo criterio gráfico que la marca. Hablas directamente con quien hace el trabajo, con alcance y fechas cerradas antes de empezar.",
     "primaryCta": "Cuéntame tu proyecto",
     "secondaryCta": "Ver trabajos seleccionados",
     "microcopyItems": [
@@ -58,12 +58,12 @@
   },
   "caseStudies": {
     "sectionTitle": "Trabajos seleccionados",
-    "sectionSubtitle": "Sistemas de identidad visual, dirección gráfica y producción de vídeo para relojería, inmobiliaria, eventos, gastronomía y marcas personales. Cada encargo resuelto a medida según su contexto comercial.",
-    "viewAllCta": "Ver los 10 proyectos en el archivo"
+    "sectionSubtitle": "Identidad visual y motion graphics para productos digitales, relojería, eventos, gastronomía y ocio. Cada encargo resuelto a medida según su contexto.",
+    "viewAllCta": "Ver todos los proyectos en el archivo"
   },
   "services": {
     "sectionTitle": "Servicios",
-    "sectionSubtitle": "Cuatro líneas de trabajo pensadas para cubrir desde el nacimiento de una marca hasta su publicación continua en vídeo y redes, siempre con alcance delimitado desde el primer día.",
+    "sectionSubtitle": "Cuatro líneas de trabajo para construir una marca, darle movimiento y acompañarla con piezas gráficas, siempre con alcance delimitado desde el primer día.",
     "list": [
       {
         "id": "brand-identity",
@@ -80,15 +80,15 @@
       },
       {
         "id": "video-editing",
-        "title": "2. Edición de vídeo recurrente",
-        "description": "Para creadores, directivos y empresas que publican con regularidad y necesitan delegar la postproducción con garantías de ritmo, limpieza visual y puntualidad.",
+        "title": "2. Motion graphics",
+        "description": "Para productos digitales, marcas y empresas que necesitan explicar, lanzar o presentar algo en movimiento con el mismo cuidado que su identidad.",
         "icon": "Video",
         "deliverables": [
-          "Piezas verticales (Reels, Shorts, TikTok) y formato horizontal para YouTube",
-          "Montaje narrativo con ritmo dinámico, limpieza de audio y música",
-          "Rotulación a medida, grafismos de apoyo y subtítulos cuidados",
-          "Corrección y gradación de color consistente con tu marca",
-          "Trabajo por lotes mensuales con entregas en 5 días laborables"
+          "Tráileres y vídeos de lanzamiento",
+          "Vídeos explicativos y tutoriales animados de producto",
+          "Sistemas de motion reutilizables: rótulos, transiciones y animación de logotipo",
+          "Edición y montaje de vídeo con grafismos integrados",
+          "Versiones horizontal y vertical a partir de la misma pieza"
         ]
       },
       {
@@ -142,14 +142,14 @@
     "badge": "Sobre mí",
     "headline": "Criterio visual, oficio técnico y comunicación sin intermediarios",
     "paragraphs": [
-      "Soy Denis Alexandrescu, diseñador gráfico y editor de vídeo con base en España. Graduado en Comunicación Audiovisual, hago identidad de marca y vídeo para clientes directos y estudios desde 2024.",
+      "Soy Denis Alexandrescu, diseñador gráfico y motion designer con base en España. Graduado en Comunicación Audiovisual, hago identidad visual y motion graphics para clientes directos y estudios desde 2024.",
       "Hablas conmigo, que soy quien decide lo visual y quien entrega el archivo. Sin intermediarios y en la fecha pactada.",
-      "He trabajado para alta relojería, inmobiliarias, congresos, restauración, ocio nocturno y marcas personales. Cada proyecto empieza por el problema real del cliente, nunca por una plantilla."
+      "He trabajado para productos digitales, alta relojería, congresos, restauración, ocio nocturno y marcas personales. Cada proyecto empieza por el problema real del cliente, nunca por una plantilla."
     ],
-    "photoAlt": "Denis Alexandrescu, diseñador gráfico y editor de vídeo",
+    "photoAlt": "Denis Alexandrescu, diseñador gráfico y motion designer",
     "agencyBlock": {
       "title": "Colaboración con agencias, productoras y estudios",
-      "description": "Además de trabajar con clientes finales, me integro puntualmente como refuerzo externo de diseño de identidad, cartelería y edición de vídeo para estudios y agencias que necesitan ampliar capacidad sin perder nivel de acabado. Si encajo en tu flujo de trabajo, escríbeme a",
+      "description": "Además de trabajar con clientes finales, me integro puntualmente como refuerzo externo de identidad visual, motion graphics y cartelería para estudios y agencias que necesitan ampliar capacidad sin perder nivel de acabado. Si encajo en tu flujo de trabajo, escríbeme a",
       "email": "denisalexandrescu8@gmail.com"
     }
   },
@@ -195,7 +195,7 @@
       "projectTypeLabel": "¿Qué necesitas desarrollar?",
       "projectTypeOptions": [
         "Identidad visual completa",
-        "Edición de vídeo recurrente",
+        "Motion graphics",
         "Pieza gráfica o campaña puntual",
         "Dirección de arte / Otro"
       ],
@@ -233,7 +233,7 @@
         "year": "2026",
         "client": "Tabletop Creator",
         "project": "Tabletop Creator",
-        "category": "Edición de vídeo y motion graphics",
+        "category": "Motion graphics y edición de vídeo",
         "image": "/projects/cards/tabletop-creator.jpg",
         "hero": "/projects/tabletop-creator/trailer.mp4",
         "share": "/projects/tabletop-creator/thumb.jpg",
@@ -330,6 +330,75 @@
           "Entrevistas con apertura en frío y clips para redes",
           "Vídeos y estáticos de campaña en todos los formatos",
           "Sistema de miniaturas de YouTube y portadas de Instagram"
+        ]
+      },
+      {
+        "id": "vanguard-campaign",
+        "year": "2026",
+        "client": "L'Heure d'Or",
+        "project": "L'Heure d'Or",
+        "category": "Branding",
+        "image": "/projects/cards/vanguard-campaign.jpg",
+        "hero": "/projects/cards/vanguard-campaign.jpg",
+        "share": "/projects/vanguard-campaign/thumb.jpg",
+        "gallery": [
+          "/projects/cards/vanguard-campaign.jpg",
+          "/projects/vanguard-campaign/logo.png",
+          "/projects/vanguard-campaign/brand-kit.jpg",
+          "/projects/vanguard-campaign/lheure-stationery.jpg",
+          "/projects/vanguard-campaign/lheure-social.jpg",
+          "/projects/vanguard-campaign/lheure-web.jpg"
+        ],
+        "sections": [
+          {
+            "title": "Sistema de marca",
+            "text": "Logotipo principal y las combinaciones de color del manual.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/vanguard-campaign/logo.png",
+                "caption": "Logotipo principal"
+              },
+              {
+                "src": "/projects/vanguard-campaign/brand-kit.jpg",
+                "caption": "Kit de marca"
+              }
+            ]
+          },
+          {
+            "title": "Aplicaciones",
+            "text": "El sistema llevado a los puntos de contacto de la firma: papelería y certificado, redes sociales y web.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/vanguard-campaign/lheure-stationery.jpg",
+                "caption": "Papelería y certificado de autenticidad"
+              },
+              {
+                "src": "/projects/vanguard-campaign/lheure-social.jpg",
+                "caption": "Redes sociales"
+              },
+              {
+                "src": "/projects/vanguard-campaign/lheure-web.jpg",
+                "caption": "Web"
+              }
+            ]
+          }
+        ],
+        "description": "Identidad visual para una firma de compraventa de alta relojería, donde la marca tiene que transmitir confianza antes de cualquier transacción.",
+        "role": "Director creativo y diseñador de marca",
+        "startingPoint": "L'Heure d'Or compra y vende relojes de colección. En operaciones de alto valor un logotipo suelto no basta: la marca debía transmitir solvencia, discreción y oficio desde el primer contacto.",
+        "execution": [
+          "El sistema tiene dos piezas que funcionan juntas o por separado: un monograma coronado, con una H enlazada por una curva continua, y el nombre en una serif de caja alta con mucho contraste entre astas y remates.",
+          "En la relojería de segunda mano la confianza lo es todo. Por eso se asumieron sin complejos los códigos clásicos del sector (corona, oro viejo sobre negro, proporción clásica) para que la marca se perciba consolidada desde el lanzamiento.",
+          "La identidad se cerró en un sistema de combinaciones de color para que mantenga el carácter en cualquier soporte, del impreso a una tinta a la fotografía para coleccionistas."
+        ],
+        "deliverables": [
+          "Manual de identidad de marca",
+          "Logotipo, monograma y variantes de composición",
+          "Sistema cromático y combinaciones de color"
         ]
       },
       {
@@ -440,300 +509,6 @@
         ]
       },
       {
-        "id": "creator-pro-assets",
-        "year": "2025",
-        "client": "Anna Language Coaching",
-        "project": "Anna Language Coaching",
-        "category": "Branding",
-        "image": "/projects/cards/creator-pro-assets.jpg",
-        "hero": "/projects/cards/creator-pro-assets.jpg",
-        "share": "/projects/creator-pro-assets/thumb.jpg",
-        "gallery": [
-          "/projects/cards/creator-pro-assets.jpg",
-          "/projects/creator-pro-assets/logo.png",
-          "/projects/creator-pro-assets/anna-logo-system.jpg",
-          "/projects/creator-pro-assets/anna-color-type.jpg",
-          "/projects/creator-pro-assets/anna-social.jpg",
-          "/projects/creator-pro-assets/anna-stationery.jpg",
-          "/projects/creator-pro-assets/anna-web.jpg"
-        ],
-        "sections": [
-          {
-            "title": "Logotipo",
-            "text": "Símbolo y nombre en su versión principal.",
-            "layout": "wide",
-            "columns": 1,
-            "items": [
-              {
-                "src": "/projects/creator-pro-assets/logo.png",
-                "caption": "Logotipo principal"
-              }
-            ]
-          },
-          {
-            "title": "Desarrollo de identidad",
-            "text": "Extensión del sistema a partir del logotipo: versiones, color, tipografía y aplicaciones en redes, papelería y web.",
-            "layout": "wide",
-            "columns": 1,
-            "items": [
-              {
-                "src": "/projects/creator-pro-assets/anna-logo-system.jpg",
-                "caption": "Sistema de logotipo"
-              },
-              {
-                "src": "/projects/creator-pro-assets/anna-color-type.jpg",
-                "caption": "Color y tipografía"
-              },
-              {
-                "src": "/projects/creator-pro-assets/anna-social.jpg",
-                "caption": "Redes sociales"
-              },
-              {
-                "src": "/projects/creator-pro-assets/anna-stationery.jpg",
-                "caption": "Papelería"
-              },
-              {
-                "src": "/projects/creator-pro-assets/anna-web.jpg",
-                "caption": "Web"
-              }
-            ]
-          }
-        ],
-        "description": "Logotipo e identidad para una coach de idiomas que quería separarse de las academias tradicionales desde el primer vistazo.",
-        "role": "Diseñador de identidad visual",
-        "startingPoint": "Anna lanzaba su actividad independiente como coach de idiomas. Necesitaba una marca propia, cercana y fácil de recordar, que no se pareciera a la de una academia.",
-        "execution": [
-          "El símbolo une dos ideas en una sola lectura: un cerebro dibujado a línea que desemboca en un bocadillo de diálogo. Pensar en un idioma y atreverse a hablarlo, que es justo lo que aporta un coach.",
-          "El nombre se compone en caja baja con una sans geométrica de terminaciones redondeadas, más cercana que académica. Los pesos bajan de «anna» a «coaching» para que el nombre propio lidere la marca.",
-          "La paleta se queda en violetas y rosas luminosos, con el tono más claro reservado al bocadillo. Una salida deliberada del azul y el rojo institucionales que dominan el sector."
-        ],
-        "deliverables": [
-          "Logotipo principal y símbolo",
-          "Versiones para fondo oscuro y claro",
-          "Paleta cromática y pauta tipográfica"
-        ]
-      },
-      {
-        "id": "vanguard-campaign",
-        "year": "2026",
-        "client": "L'Heure d'Or",
-        "project": "L'Heure d'Or",
-        "category": "Branding",
-        "image": "/projects/cards/vanguard-campaign.jpg",
-        "hero": "/projects/cards/vanguard-campaign.jpg",
-        "share": "/projects/vanguard-campaign/thumb.jpg",
-        "gallery": [
-          "/projects/cards/vanguard-campaign.jpg",
-          "/projects/vanguard-campaign/logo.png",
-          "/projects/vanguard-campaign/brand-kit.jpg",
-          "/projects/vanguard-campaign/lheure-stationery.jpg",
-          "/projects/vanguard-campaign/lheure-social.jpg",
-          "/projects/vanguard-campaign/lheure-web.jpg"
-        ],
-        "sections": [
-          {
-            "title": "Sistema de marca",
-            "text": "Logotipo principal y las combinaciones de color del manual.",
-            "layout": "grid",
-            "columns": 2,
-            "items": [
-              {
-                "src": "/projects/vanguard-campaign/logo.png",
-                "caption": "Logotipo principal"
-              },
-              {
-                "src": "/projects/vanguard-campaign/brand-kit.jpg",
-                "caption": "Kit de marca"
-              }
-            ]
-          },
-          {
-            "title": "Aplicaciones",
-            "text": "El sistema llevado a los puntos de contacto de la firma: papelería y certificado, redes sociales y web.",
-            "layout": "wide",
-            "columns": 1,
-            "items": [
-              {
-                "src": "/projects/vanguard-campaign/lheure-stationery.jpg",
-                "caption": "Papelería y certificado de autenticidad"
-              },
-              {
-                "src": "/projects/vanguard-campaign/lheure-social.jpg",
-                "caption": "Redes sociales"
-              },
-              {
-                "src": "/projects/vanguard-campaign/lheure-web.jpg",
-                "caption": "Web"
-              }
-            ]
-          }
-        ],
-        "description": "Identidad visual para una firma de compraventa de alta relojería, donde la marca tiene que transmitir confianza antes de cualquier transacción.",
-        "role": "Director creativo y diseñador de marca",
-        "startingPoint": "L'Heure d'Or compra y vende relojes de colección. En operaciones de alto valor un logotipo suelto no basta: la marca debía transmitir solvencia, discreción y oficio desde el primer contacto.",
-        "execution": [
-          "El sistema tiene dos piezas que funcionan juntas o por separado: un monograma coronado, con una H enlazada por una curva continua, y el nombre en una serif de caja alta con mucho contraste entre astas y remates.",
-          "En la relojería de segunda mano la confianza lo es todo. Por eso se asumieron sin complejos los códigos clásicos del sector (corona, oro viejo sobre negro, proporción clásica) para que la marca se perciba consolidada desde el lanzamiento.",
-          "La identidad se cerró en un sistema de combinaciones de color para que mantenga el carácter en cualquier soporte, del impreso a una tinta a la fotografía para coleccionistas."
-        ],
-        "deliverables": [
-          "Manual de identidad de marca",
-          "Logotipo, monograma y variantes de composición",
-          "Sistema cromático y combinaciones de color"
-        ]
-      },
-      {
-        "id": "templum-social",
-        "year": "2025",
-        "client": "Templum Real Estate",
-        "project": "Templum Real Estate",
-        "category": "Contenido para redes sociales",
-        "image": "/projects/cards/templum-social.jpg",
-        "hero": "/projects/cards/templum-social.jpg",
-        "share": "/projects/templum-social/thumb.jpg",
-        "gallery": [
-          "/projects/cards/templum-social.jpg",
-          "/projects/templum-social/piso-valencia.mp4",
-          "/projects/templum-social/duplex-campanar.mp4",
-          "/projects/templum-social/piso-la-petxina.mp4"
-        ],
-        "sections": [
-          {
-            "title": "Recorridos",
-            "text": "Cada vivienda, su propio vídeo. Toca un móvil para escucharlo.",
-            "layout": "phones",
-            "columns": 3,
-            "items": [
-              {
-                "src": "/projects/templum-social/piso-valencia.mp4",
-                "caption": "Piso en Valencia"
-              },
-              {
-                "src": "/projects/templum-social/duplex-campanar.mp4",
-                "caption": "Dúplex en Campanar"
-              },
-              {
-                "src": "/projects/templum-social/piso-la-petxina.mp4",
-                "caption": "Piso en La Petxina"
-              }
-            ]
-          }
-        ],
-        "description": "Recorridos en vídeo vertical para presentar inmuebles en redes y convertir visualizaciones en visitas.",
-        "role": "Editor de vídeo y guionista",
-        "startingPoint": "Templum Real Estate enseñaba sus propiedades con galerías de fotos. Necesitaba recorridos en vídeo que retuvieran la atención en el móvil y atrajeran visitas de verdad.",
-        "execution": [
-          "Cada pieza es una visita guiada corta: los planos con mejor luz y sensación de amplitud, montados al corte sobre una locución escrita y grabada para destacar los puntos fuertes de cada vivienda.",
-          "Música limpia que acompaña sin tapar la voz, y rótulos y subtítulos muy legibles para que el argumento se entienda aunque el vídeo se vea sin sonido."
-        ],
-        "deliverables": [
-          "Vídeos verticales en formato corto",
-          "Guion y locución en off",
-          "Subtitulado y adaptación para Reels y TikTok"
-        ]
-      },
-      {
-        "id": "arcade-shangoclub",
-        "year": "2026",
-        "client": "ShangoClub",
-        "project": "ARCADE",
-        "category": "Contenido para redes sociales",
-        "image": "/projects/cards/arcade-shangoclub.jpg",
-        "hero": "/projects/cards/arcade-shangoclub.jpg",
-        "share": "/projects/arcade-shangoclub/thumb.jpg",
-        "gallery": [
-          "/projects/cards/arcade-shangoclub.jpg",
-          "/projects/arcade-shangoclub/arcade-logo.png",
-          "/projects/arcade-shangoclub/poster-feed.jpg",
-          "/projects/arcade-shangoclub/poster-story.jpg",
-          "/projects/arcade-shangoclub/arcade-loop.mp4",
-          "/projects/arcade-shangoclub/arcade-teaser.mp4",
-          "/projects/arcade-shangoclub/dj-marta-feed.mp4",
-          "/projects/arcade-shangoclub/arcade-reel.mp4",
-          "/projects/arcade-shangoclub/arcade-story.mp4",
-          "/projects/arcade-shangoclub/dj-marta-story.mp4",
-          "/projects/arcade-shangoclub/arcade-flyer.mp4"
-        ],
-        "sections": [
-          {
-            "title": "Identidad y cartel",
-            "text": "Logotipo del evento y cartel principal en feed y Stories.",
-            "layout": "grid",
-            "columns": 3,
-            "items": [
-              {
-                "src": "/projects/arcade-shangoclub/arcade-logo.png",
-                "caption": "Logotipo ARCADE"
-              },
-              {
-                "src": "/projects/arcade-shangoclub/poster-feed.jpg",
-                "caption": "Cartel para feed"
-              },
-              {
-                "src": "/projects/arcade-shangoclub/poster-story.jpg",
-                "caption": "Cartel para Stories"
-              }
-            ]
-          },
-          {
-            "title": "Teasers",
-            "text": "Piezas de feed para anunciar la noche y a los artistas.",
-            "layout": "grid",
-            "columns": 2,
-            "items": [
-              {
-                "src": "/projects/arcade-shangoclub/arcade-loop.mp4",
-                "caption": "Loop del logotipo"
-              },
-              {
-                "src": "/projects/arcade-shangoclub/arcade-teaser.mp4",
-                "caption": "Teaser principal"
-              },
-              {
-                "src": "/projects/arcade-shangoclub/dj-marta-feed.mp4",
-                "caption": "Presentación de DJ Marta"
-              }
-            ]
-          },
-          {
-            "title": "Reels y Stories",
-            "text": "Formatos verticales para la cuenta atrás. Toca un móvil para escucharlo.",
-            "layout": "phones",
-            "columns": 4,
-            "items": [
-              {
-                "src": "/projects/arcade-shangoclub/arcade-reel.mp4",
-                "caption": "Reel"
-              },
-              {
-                "src": "/projects/arcade-shangoclub/arcade-story.mp4",
-                "caption": "Story del cartel"
-              },
-              {
-                "src": "/projects/arcade-shangoclub/dj-marta-story.mp4",
-                "caption": "Story de DJ Marta"
-              },
-              {
-                "src": "/projects/arcade-shangoclub/arcade-flyer.mp4",
-                "caption": "Flyer animado"
-              }
-            ]
-          }
-        ],
-        "description": "Dirección visual, cartelería y campaña de motion graphics para ARCADE, la noche temática retro de ShangoClub.",
-        "role": "Director creativo y diseñador de motion",
-        "startingPoint": "ShangoClub lanzaba ARCADE, una fiesta de estética retrofuturista. Necesitaba salir de la cartelería genérica de discoteca y crear un universo visual propio que generara expectación durante semanas en Instagram y TikTok.",
-        "execution": [
-          "Un lenguaje visual inspirado en consolas clásicas, pantallas CRT y tipografía de neón, llevado a un terreno nocturno y actual. La información clave (fecha, cartel y entradas) se lee en menos de dos segundos.",
-          "La campaña funciona como un sistema: carteles principales, teasers con ritmo percusivo y efectos de sonido arcade, y formatos verticales para Stories y Reels con la misma estética del primer anuncio a la noche del evento."
-        ],
-        "deliverables": [
-          "Identidad gráfica del evento ARCADE",
-          "Cartelería digital principal y adaptaciones",
-          "Piezas de vídeo y motion graphics para Reels y Stories"
-        ]
-      },
-      {
         "id": "conef-2025",
         "year": "2025",
         "client": "CONEF 2025",
@@ -831,11 +606,186 @@
         ]
       },
       {
+        "id": "arcade-shangoclub",
+        "year": "2026",
+        "client": "ShangoClub",
+        "project": "ARCADE",
+        "category": "Motion graphics y dirección visual",
+        "image": "/projects/cards/arcade-shangoclub.jpg",
+        "hero": "/projects/cards/arcade-shangoclub.jpg",
+        "share": "/projects/arcade-shangoclub/thumb.jpg",
+        "gallery": [
+          "/projects/cards/arcade-shangoclub.jpg",
+          "/projects/arcade-shangoclub/arcade-logo.png",
+          "/projects/arcade-shangoclub/poster-feed.jpg",
+          "/projects/arcade-shangoclub/poster-story.jpg",
+          "/projects/arcade-shangoclub/arcade-loop.mp4",
+          "/projects/arcade-shangoclub/arcade-teaser.mp4",
+          "/projects/arcade-shangoclub/dj-marta-feed.mp4",
+          "/projects/arcade-shangoclub/arcade-reel.mp4",
+          "/projects/arcade-shangoclub/arcade-story.mp4",
+          "/projects/arcade-shangoclub/dj-marta-story.mp4",
+          "/projects/arcade-shangoclub/arcade-flyer.mp4"
+        ],
+        "sections": [
+          {
+            "title": "Identidad y cartel",
+            "text": "Logotipo del evento y cartel principal en feed y Stories.",
+            "layout": "grid",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/arcade-shangoclub/arcade-logo.png",
+                "caption": "Logotipo ARCADE"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/poster-feed.jpg",
+                "caption": "Cartel para feed"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/poster-story.jpg",
+                "caption": "Cartel para Stories"
+              }
+            ]
+          },
+          {
+            "title": "Teasers",
+            "text": "Piezas de feed para anunciar la noche y a los artistas.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/arcade-shangoclub/arcade-loop.mp4",
+                "caption": "Loop del logotipo"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/arcade-teaser.mp4",
+                "caption": "Teaser principal"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/dj-marta-feed.mp4",
+                "caption": "Presentación de DJ Marta"
+              }
+            ]
+          },
+          {
+            "title": "Reels y Stories",
+            "text": "Formatos verticales para la cuenta atrás. Toca un móvil para escucharlo.",
+            "layout": "phones",
+            "columns": 4,
+            "items": [
+              {
+                "src": "/projects/arcade-shangoclub/arcade-reel.mp4",
+                "caption": "Reel"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/arcade-story.mp4",
+                "caption": "Story del cartel"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/dj-marta-story.mp4",
+                "caption": "Story de DJ Marta"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/arcade-flyer.mp4",
+                "caption": "Flyer animado"
+              }
+            ]
+          }
+        ],
+        "description": "Dirección visual, cartelería y campaña de motion graphics para ARCADE, la noche temática retro de ShangoClub.",
+        "role": "Director creativo y diseñador de motion",
+        "startingPoint": "ShangoClub lanzaba ARCADE, una fiesta de estética retrofuturista. Necesitaba salir de la cartelería genérica de discoteca y crear un universo visual propio que generara expectación durante semanas en Instagram y TikTok.",
+        "execution": [
+          "Un lenguaje visual inspirado en consolas clásicas, pantallas CRT y tipografía de neón, llevado a un terreno nocturno y actual. La información clave (fecha, cartel y entradas) se lee en menos de dos segundos.",
+          "La campaña funciona como un sistema: carteles principales, teasers con ritmo percusivo y efectos de sonido arcade, y formatos verticales para Stories y Reels con la misma estética del primer anuncio a la noche del evento."
+        ],
+        "deliverables": [
+          "Identidad gráfica del evento ARCADE",
+          "Cartelería digital principal y adaptaciones",
+          "Piezas de vídeo y motion graphics para Reels y Stories"
+        ]
+      },
+      {
+        "id": "creator-pro-assets",
+        "year": "2025",
+        "client": "Anna Language Coaching",
+        "project": "Anna Language Coaching",
+        "category": "Branding",
+        "image": "/projects/cards/creator-pro-assets.jpg",
+        "hero": "/projects/cards/creator-pro-assets.jpg",
+        "share": "/projects/creator-pro-assets/thumb.jpg",
+        "gallery": [
+          "/projects/cards/creator-pro-assets.jpg",
+          "/projects/creator-pro-assets/logo.png",
+          "/projects/creator-pro-assets/anna-logo-system.jpg",
+          "/projects/creator-pro-assets/anna-color-type.jpg",
+          "/projects/creator-pro-assets/anna-social.jpg",
+          "/projects/creator-pro-assets/anna-stationery.jpg",
+          "/projects/creator-pro-assets/anna-web.jpg"
+        ],
+        "sections": [
+          {
+            "title": "Logotipo",
+            "text": "Símbolo y nombre en su versión principal.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/creator-pro-assets/logo.png",
+                "caption": "Logotipo principal"
+              }
+            ]
+          },
+          {
+            "title": "Desarrollo de identidad",
+            "text": "Extensión del sistema a partir del logotipo: versiones, color, tipografía y aplicaciones en redes, papelería y web.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/creator-pro-assets/anna-logo-system.jpg",
+                "caption": "Sistema de logotipo"
+              },
+              {
+                "src": "/projects/creator-pro-assets/anna-color-type.jpg",
+                "caption": "Color y tipografía"
+              },
+              {
+                "src": "/projects/creator-pro-assets/anna-social.jpg",
+                "caption": "Redes sociales"
+              },
+              {
+                "src": "/projects/creator-pro-assets/anna-stationery.jpg",
+                "caption": "Papelería"
+              },
+              {
+                "src": "/projects/creator-pro-assets/anna-web.jpg",
+                "caption": "Web"
+              }
+            ]
+          }
+        ],
+        "description": "Logotipo e identidad para una coach de idiomas que quería separarse de las academias tradicionales desde el primer vistazo.",
+        "role": "Diseñador de identidad visual",
+        "startingPoint": "Anna lanzaba su actividad independiente como coach de idiomas. Necesitaba una marca propia, cercana y fácil de recordar, que no se pareciera a la de una academia.",
+        "execution": [
+          "El símbolo une dos ideas en una sola lectura: un cerebro dibujado a línea que desemboca en un bocadillo de diálogo. Pensar en un idioma y atreverse a hablarlo, que es justo lo que aporta un coach.",
+          "El nombre se compone en caja baja con una sans geométrica de terminaciones redondeadas, más cercana que académica. Los pesos bajan de «anna» a «coaching» para que el nombre propio lidere la marca.",
+          "La paleta se queda en violetas y rosas luminosos, con el tono más claro reservado al bocadillo. Una salida deliberada del azul y el rojo institucionales que dominan el sector."
+        ],
+        "deliverables": [
+          "Logotipo principal y símbolo",
+          "Versiones para fondo oscuro y claro",
+          "Paleta cromática y pauta tipográfica"
+        ]
+      },
+      {
         "id": "luxe-wear-launch",
         "year": "2025",
         "client": "Fernando Hernandez CEO",
         "project": "Fernando Hernandez CEO",
-        "category": "Contenido para redes sociales y edición de vídeo",
+        "category": "Edición de vídeo y dirección estética",
         "image": "/projects/cards/luxe-wear-launch.jpg",
         "hero": "/projects/cards/luxe-wear-launch.jpg",
         "share": "/projects/luxe-wear-launch/thumb.jpg",
@@ -1029,11 +979,61 @@
         ]
       },
       {
+        "id": "templum-social",
+        "year": "2025",
+        "client": "Templum Real Estate",
+        "project": "Templum Real Estate",
+        "category": "Edición de vídeo",
+        "image": "/projects/cards/templum-social.jpg",
+        "hero": "/projects/cards/templum-social.jpg",
+        "share": "/projects/templum-social/thumb.jpg",
+        "gallery": [
+          "/projects/cards/templum-social.jpg",
+          "/projects/templum-social/piso-valencia.mp4",
+          "/projects/templum-social/duplex-campanar.mp4",
+          "/projects/templum-social/piso-la-petxina.mp4"
+        ],
+        "sections": [
+          {
+            "title": "Recorridos",
+            "text": "Cada vivienda, su propio vídeo. Toca un móvil para escucharlo.",
+            "layout": "phones",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/templum-social/piso-valencia.mp4",
+                "caption": "Piso en Valencia"
+              },
+              {
+                "src": "/projects/templum-social/duplex-campanar.mp4",
+                "caption": "Dúplex en Campanar"
+              },
+              {
+                "src": "/projects/templum-social/piso-la-petxina.mp4",
+                "caption": "Piso en La Petxina"
+              }
+            ]
+          }
+        ],
+        "description": "Recorridos en vídeo vertical para presentar inmuebles en redes y convertir visualizaciones en visitas.",
+        "role": "Editor de vídeo y guionista",
+        "startingPoint": "Templum Real Estate enseñaba sus propiedades con galerías de fotos. Necesitaba recorridos en vídeo que retuvieran la atención en el móvil y atrajeran visitas de verdad.",
+        "execution": [
+          "Cada pieza es una visita guiada corta: los planos con mejor luz y sensación de amplitud, montados al corte sobre una locución escrita y grabada para destacar los puntos fuertes de cada vivienda.",
+          "Música limpia que acompaña sin tapar la voz, y rótulos y subtítulos muy legibles para que el argumento se entienda aunque el vídeo se vea sin sonido."
+        ],
+        "deliverables": [
+          "Vídeos verticales en formato corto",
+          "Guion y locución en off",
+          "Subtitulado y adaptación para Reels y TikTok"
+        ]
+      },
+      {
         "id": "puerta-madriz",
         "year": "2025",
         "client": "Puerta Madriz",
         "project": "Puerta Madriz",
-        "category": "Contenido para redes sociales",
+        "category": "Cartelería y piezas animadas",
         "image": "/projects/cards/puerta-madriz.jpg",
         "hero": "/projects/cards/puerta-madriz.jpg",
         "share": "/projects/puerta-madriz/thumb.jpg",
