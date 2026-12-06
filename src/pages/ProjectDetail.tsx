@@ -83,30 +83,36 @@ function PhoneVideo({ src, label, lang }: { src: string; label: string; lang: st
     <button
       type="button"
       onClick={toggleSound}
-      className={`relative block w-full aspect-[9/19.5] p-[7px] bg-[#16161A] rounded-[2.6rem] ${SQUIRCLE} ring-1 ring-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.7)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold group`}
+      className="relative block w-full aspect-[1076/2231] cursor-pointer drop-shadow-[0_30px_50px_rgba(0,0,0,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-[3rem] group"
       aria-label={
         lang === 'es'
           ? `${label}: ${muted ? 'activar sonido' : 'silenciar'}`
           : `${label}: ${muted ? 'turn sound on' : 'mute'}`
       }
     >
-      <div className={`relative w-full h-full overflow-hidden rounded-[2.2rem] ${SQUIRCLE} bg-black`}>
+      {/* Real iPhone 16 Pro mockup: screen at 33,33 (1009 x 2164, radius 138) of 1076 x 2231 */}
+      <img src="/mockups/iphone-16-pro.png" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full select-none pointer-events-none" />
+      <div
+        className="absolute overflow-hidden bg-black"
+        style={{ left: '3.067%', top: '1.479%', width: '93.773%', height: '96.997%', borderRadius: '13.677% / 6.377%' }}
+      >
         <video
           ref={ref}
           src={src}
           poster={posterFor(src)}
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-contain"
           muted
           loop
           playsInline
           preload="none"
           title={label}
         />
-        <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-[30%] h-[3.2%] rounded-full bg-black" />
-        <div className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-black/65 backdrop-blur-md flex items-center justify-center text-[#F4F4F0] opacity-80 group-hover:opacity-100 transition-opacity">
+        <div className="absolute rounded-full bg-black" style={{ left: '37.661%', top: '1.802%', width: '31.12%', height: '4.251%' }} />
+        <div className="absolute bottom-[4%] right-[6%] w-9 h-9 rounded-full bg-black/65 backdrop-blur-md flex items-center justify-center text-[#F4F4F0] opacity-80 group-hover:opacity-100 transition-opacity">
           {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
         </div>
       </div>
+      <img src="/mockups/iphone-camara.png" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full select-none pointer-events-none" />
     </button>
   );
 }
