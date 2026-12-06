@@ -43,6 +43,16 @@ jobs:
         run: npm run build
         env:
           VITE_BASE_PATH: /
+      - name: Create static pages for client-side routes
+        # GitHub Pages has no SPA fallback: give every route its own .html page
+        # (served at /route without a trailing slash) so direct links and reloads
+        # return 200, and use 404.html for anything else.
+        run: |
+          cp dist/index.html dist/404.html
+          mkdir -p dist/project
+          for route in archive privacy terms $(node -e "console.log(require('./src/i18n/es.json').archive.projects.map(p => 'project/' + p.id).join(' '))"); do
+            cp dist/index.html "dist/$route.html"
+          done
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact
