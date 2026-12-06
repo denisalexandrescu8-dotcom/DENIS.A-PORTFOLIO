@@ -9,6 +9,9 @@ const isVideoMedia = (url: string) =>
   typeof url === 'string' &&
   (url.match(/\.(mp4|webm|ogg|mov)$/i) || url.includes('/preview'));
 
+const isVideoFile = (url: string) =>
+  typeof url === 'string' && /\.(mp4|webm|ogg|mov)$/i.test(url);
+
 export default function ProjectDetail() {
   const { id } = useParams();
   const { content, language } = useLanguage();
@@ -253,6 +256,7 @@ export default function ProjectDetail() {
               <div className="columns-1 md:columns-2 gap-7 space-y-7">
                 {project.gallery.map((mediaSrc, index) => {
                   const isVideo = isVideoMedia(mediaSrc);
+                  const isFile = isVideo && isVideoFile(mediaSrc);
                   const imageIdx = isVideo ? -1 : imageItems.indexOf(mediaSrc);
                   const hasFailed = failedImages[mediaSrc];
 
@@ -264,10 +268,19 @@ export default function ProjectDetail() {
                       viewport={{ once: true, margin: '-60px' }}
                       transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.2) }}
                       className={`relative break-inside-avoid w-full rounded-2xl overflow-hidden ring-1 ring-white/[0.1] bg-[#09090C] flex items-center justify-center group hover:ring-white/30 shadow-[0_24px_70px_rgba(0,0,0,0.6)] transition-all duration-300 ${
-                        isVideo ? 'aspect-video' : ''
+                        isVideo && !isFile ? 'aspect-video' : ''
                       }`}
                     >
-                      {isVideo ? (
+                      {isFile ? (
+                        <video
+                          src={mediaSrc}
+                          className="w-full h-auto block"
+                          controls
+                          playsInline
+                          preload="metadata"
+                          title={`${project.project} video ${index + 1}`}
+                        />
+                      ) : isVideo ? (
                         <div className="w-full h-full aspect-video">
                           <iframe
                             src={mediaSrc}
