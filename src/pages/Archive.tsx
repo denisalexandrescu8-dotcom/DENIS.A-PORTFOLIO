@@ -35,7 +35,7 @@ export default function Archive() {
   const filterTabs: { key: FilterKey; label: string }[] = [
     { key: 'all', label: language === 'es' ? 'Todos' : 'All' },
     { key: 'branding', label: 'Branding' },
-    { key: 'video-social', label: language === 'es' ? 'Vídeo y redes' : 'Video & Social' },
+    { key: 'video-social', label: language === 'es' ? 'Motion y vídeo' : 'Motion & Video' },
   ];
 
   return (
@@ -48,8 +48,8 @@ export default function Archive() {
         }
         description={
           language === 'es'
-            ? 'Explora el archivo completo de proyectos de identidad visual, diseño gráfico y edición de vídeo por Denis Alexandrescu.'
-            : 'Explore the complete archive of visual identity, graphic design, and video editing projects by Denis Alexandrescu.'
+            ? 'Explora el archivo completo de proyectos de identidad visual, motion graphics y diseño gráfico de Denis Alexandrescu.'
+            : 'Explore the complete archive of visual identity, motion graphics, and graphic design projects by Denis Alexandrescu.'
         }
         url="https://denisalexandrescu.com/archive"
       />
