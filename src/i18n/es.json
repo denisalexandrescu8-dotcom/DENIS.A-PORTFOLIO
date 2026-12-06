@@ -56,7 +56,7 @@
   "caseStudies": {
     "sectionTitle": "Trabajos seleccionados",
     "sectionSubtitle": "Sistemas de identidad visual, dirección gráfica y producción de vídeo para relojería, inmobiliaria, eventos, gastronomía y marcas personales. Cada encargo resuelto a medida según su contexto comercial.",
-    "viewAllCta": "Ver los 8 proyectos en el archivo"
+    "viewAllCta": "Ver los 9 proyectos en el archivo"
   },
   "services": {
     "sectionTitle": "Servicios",
@@ -231,6 +231,7 @@
         "project": "Tabletop Creator",
         "category": "Edición de vídeo y motion graphics",
         "image": "/projects/tabletop-creator/cover.jpg",
+        "hero": "/projects/tabletop-creator/trailer.mp4",
         "gallery": [
           "/projects/tabletop-creator/trailer.mp4",
           "/projects/tabletop-creator/tour-app.mp4",
@@ -239,17 +240,83 @@
           "/projects/tabletop-creator/short-card-creation.mp4",
           "/projects/tabletop-creator/reel-halloween-card.mp4",
           "/projects/tabletop-creator/black-friday.mp4",
-          "/projects/tabletop-creator/youtube-thumbnails.jpg",
-          "/projects/tabletop-creator/contest-cover.jpg"
+          "/projects/tabletop-creator/contest-cover.jpg",
+          "/projects/tabletop-creator/youtube-thumbnails.jpg"
+        ],
+        "sections": [
+          {
+            "title": "Producto en pantalla",
+            "text": "Tours de la app y apertura de la serie de entrevistas: todo con la interfaz real.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/tabletop-creator/tour-app.mp4",
+                "caption": "Tour de la app"
+              },
+              {
+                "src": "/projects/tabletop-creator/interviews-cold-open.mp4",
+                "caption": "Apertura en frío de las entrevistas"
+              }
+            ]
+          },
+          {
+            "title": "Tutoriales",
+            "text": "Serie How-Tos para YouTube: una tarea, un vídeo, ritmo de short en formato largo.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/tabletop-creator/howto-color-palette.mp4",
+                "caption": "How-To: paleta de colores"
+              }
+            ]
+          },
+          {
+            "title": "Shorts verticales",
+            "text": "Piezas nativas para Reels, TikTok y Shorts, pensadas para verse sin sonido.",
+            "layout": "phones",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/tabletop-creator/short-card-creation.mp4",
+                "caption": "De la app a la carta impresa"
+              },
+              {
+                "src": "/projects/tabletop-creator/reel-halloween-card.mp4",
+                "caption": "Reel de Halloween"
+              }
+            ]
+          },
+          {
+            "title": "Campañas y canal",
+            "text": "Black Friday, el concurso de creación de juegos y el sistema de miniaturas de YouTube.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/tabletop-creator/black-friday.mp4",
+                "caption": "Campaña de Black Friday"
+              },
+              {
+                "src": "/projects/tabletop-creator/contest-cover.jpg",
+                "caption": "Board Game Creation Contest"
+              },
+              {
+                "src": "/projects/tabletop-creator/youtube-thumbnails.jpg",
+                "caption": "Miniaturas de YouTube"
+              }
+            ]
+          }
         ],
         "description": "Ocho meses como editor de vídeo y diseñador de motion de una app para diseñar juegos de mesa: tráiler, tutoriales, shorts, entrevistas y campañas de temporada.",
         "role": "Editor de vídeo y diseñador de motion",
-        "startingPoint": "Tabletop Creator es una aplicación de escritorio para diseñar y producir los componentes de un juego de mesa. Tenía un producto sólido y una comunidad pequeña, pero casi nada de vídeo: ni tráiler, ni tutoriales, ni presencia constante en YouTube, Instagram o TikTok. El reto era montar un sistema de contenido capaz de publicar cada semana con unas 20 horas de trabajo.",
+        "startingPoint": "Tabletop Creator es una aplicación de escritorio para diseñar y producir los componentes de un juego de mesa. El producto era sólido, pero apenas tenía vídeo y la comunidad era pequeña. El reto: montar un sistema de contenido capaz de publicar cada semana con unas 20 horas de trabajo.",
         "execution": [
-          "Un tráiler en 4K con locución, tours de la app en horizontal y vertical y loops sin sonido para la web, todo construido con capturas reales de la aplicación en lugar de maquetas.",
-          "Tutoriales largos y la serie How-Tos para YouTube, cada uno troceado en shorts verticales. Cada pieza está pensada para retener: gancho en los primeros segundos, un cambio visual cada dos o tres segundos y subtítulos que funcionan sin sonido.",
-          "Una serie de entrevistas a diseñadores de juegos de mesa con apertura en frío, clips verticales para Reels y TikTok y un sistema de miniaturas y portadas que mantiene el feed coherente.",
-          "Campañas de rebajas de verano, otoño y Black Friday y el Board Game Creation Contest, entregadas en todos los formatos que pide cada plataforma, de Pinterest a Steam."
+          "Un tráiler en 4K con locución y tours de la app en horizontal y vertical, construidos con capturas reales de la aplicación en lugar de maquetas.",
+          "Tutoriales largos y la serie How-Tos para YouTube, cada uno troceado en shorts verticales. Gancho en los primeros segundos, un cambio visual cada dos o tres segundos y subtítulos que funcionan sin sonido.",
+          "Una serie de entrevistas a diseñadores de juegos de mesa con apertura en frío, clips verticales para Reels y TikTok y un sistema de miniaturas que mantiene el canal coherente.",
+          "Campañas de rebajas y el Board Game Creation Contest, entregadas en todos los formatos que pide cada plataforma, de Pinterest a Steam."
         ],
         "deliverables": [
           "Tráiler en 4K y tours de la app en 16:9 y 9:16",
@@ -266,17 +333,46 @@
         "client": "Anna Language Coaching",
         "project": "Anna Language Coaching",
         "category": "Branding",
-        "image": "/projects/creator-pro-assets/logo.png",
+        "image": "/projects/creator-pro-assets/cover.jpg",
+        "hero": "/projects/creator-pro-assets/cover.jpg",
         "gallery": [
-          "/projects/creator-pro-assets/logo.png"
+          "/projects/creator-pro-assets/cover.jpg",
+          "/projects/creator-pro-assets/logo.png",
+          "/projects/creator-pro-assets/mockup-cards.jpg"
         ],
-        "description": "Identidad verbal y logotipo para una marca personal especializada en coaching de idiomas.",
+        "sections": [
+          {
+            "title": "Logotipo",
+            "text": "Símbolo y nombre en su versión principal.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/creator-pro-assets/logo.png",
+                "caption": "Logotipo principal"
+              }
+            ]
+          },
+          {
+            "title": "Aplicación",
+            "text": "Maqueta de presentación: la marca aplicada a tarjetas de visita.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/creator-pro-assets/mockup-cards.jpg",
+                "caption": "Maqueta de tarjetas de visita"
+              }
+            ]
+          }
+        ],
+        "description": "Logotipo e identidad para una coach de idiomas que quería separarse de las academias tradicionales desde el primer vistazo.",
         "role": "Diseñador de identidad visual",
-        "startingPoint": "Anna necesitaba una identidad propia para lanzar su actividad independiente como coach de idiomas, diferenciándose desde el primer vistazo de las academias tradicionales.",
+        "startingPoint": "Anna lanzaba su actividad independiente como coach de idiomas. Necesitaba una marca propia, cercana y fácil de recordar, que no se pareciera a la de una academia.",
         "execution": [
-          "El símbolo funde dos conceptos en una sola lectura limpia: un cerebro trazado a línea continua que se transforma en un bocadillo de diálogo macizo. Sintetiza la idea de pensar en un idioma y atreverse a hablarlo, que es exactamente lo que separa el acompañamiento de un coach frente a una academia convencional.",
-          "El logotipo se construye en caja baja con una sans geométrica de trazo redondeado y terminaciones amables para priorizar la cercanía sobre la rigidez académica. Las tres palabras descienden progresivamente de grosor —«anna» con el peso principal y «coaching» en trazo ligero— para que el nombre propio lidere la marca.",
-          "La paleta apuesta por una escala de violetas luminosos sobre negro profundo, reservando el tono más claro para el bocadillo de diálogo como foco de atención. Una decisión deliberada para romper con el azul y rojo institucional que satura todo el sector de la enseñanza de idiomas."
+          "El símbolo une dos ideas en una sola lectura: un cerebro dibujado a línea que desemboca en un bocadillo de diálogo. Pensar en un idioma y atreverse a hablarlo, que es justo lo que aporta un coach.",
+          "El nombre se compone en caja baja con una sans geométrica de terminaciones redondeadas, más cercana que académica. Los pesos bajan de «anna» a «coaching» para que el nombre propio lidere la marca.",
+          "La paleta se queda en violetas y rosas luminosos, con el tono más claro reservado al bocadillo. Una salida deliberada del azul y el rojo institucionales que dominan el sector."
         ],
         "deliverables": [
           "Logotipo principal y símbolo",
@@ -290,18 +386,51 @@
         "client": "L'Heure d'Or",
         "project": "L'Heure d'Or",
         "category": "Branding",
-        "image": "/projects/vanguard-campaign/logo.png",
+        "image": "/projects/vanguard-campaign/cover.jpg",
+        "hero": "/projects/vanguard-campaign/cover.jpg",
         "gallery": [
+          "/projects/vanguard-campaign/cover.jpg",
           "/projects/vanguard-campaign/logo.png",
-          "/projects/vanguard-campaign/brand-kit.jpg"
+          "/projects/vanguard-campaign/brand-kit.jpg",
+          "/projects/vanguard-campaign/mockup-cards.jpg"
         ],
-        "description": "Sistema de identidad visual completo para una firma especializada en compraventa de alta relojería.",
+        "sections": [
+          {
+            "title": "Sistema de marca",
+            "text": "Logotipo principal y las cuatro combinaciones de color del manual.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/vanguard-campaign/logo.png",
+                "caption": "Logotipo principal"
+              },
+              {
+                "src": "/projects/vanguard-campaign/brand-kit.jpg",
+                "caption": "Kit de marca"
+              }
+            ]
+          },
+          {
+            "title": "Aplicación",
+            "text": "Maqueta de presentación: dos de las combinaciones aplicadas a tarjetas.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/vanguard-campaign/mockup-cards.jpg",
+                "caption": "Maqueta de tarjetas"
+              }
+            ]
+          }
+        ],
+        "description": "Identidad visual para una firma de compraventa de alta relojería, donde la marca tiene que transmitir confianza antes de cualquier transacción.",
         "role": "Director creativo y diseñador de marca",
-        "startingPoint": "L'Heure d'Or opera en la compraventa de relojes de colección. En transacciones de alto valor, la marca no podía conformarse con un logotipo suelto: necesitaba una identidad que transmitiera solvencia, discreción y oficio desde el primer contacto.",
+        "startingPoint": "L'Heure d'Or compra y vende relojes de colección. En operaciones de alto valor un logotipo suelto no basta: la marca debía transmitir solvencia, discreción y oficio desde el primer contacto.",
         "execution": [
-          "El sistema se articula en dos piezas autónomas y complementarias: un monograma coronado donde la letra H se enlaza mediante una curva continua que equilibra el conjunto, y una denominación en serif de caja alta con fuerte contraste entre astas gruesas y remates finos.",
-          "En el mercado de relojería de segunda mano, la confianza es el activo principal. Por eso se asumieron sin complejos los códigos clásicos de la alta relojería —motivo de corona, oro viejo sobre negro obsidiana y proporción clásica—, logrando una marca que se percibe consolidada y con patrimonio propio desde su lanzamiento.",
-          "Para garantizar su uso real en cualquier soporte, la identidad se cerró en cuatro matrices de color —oro sobre negro, negro sobre blanco, blanco sobre gris piedra y oro sobre bronce—. Así la marca mantiene el mismo carácter tanto en un sello lacrado o una tarjeta impresa a una tinta como en fotografía digital para coleccionistas."
+          "El sistema tiene dos piezas que funcionan juntas o por separado: un monograma coronado, con una H enlazada por una curva continua, y el nombre en una serif de caja alta con mucho contraste entre astas y remates.",
+          "En la relojería de segunda mano la confianza lo es todo. Por eso se asumieron sin complejos los códigos clásicos del sector (corona, oro viejo sobre negro, proporción clásica) para que la marca se perciba consolidada desde el lanzamiento.",
+          "La identidad se cerró en cuatro combinaciones de color para que mantenga el carácter en cualquier soporte, del impreso a una tinta a la fotografía para coleccionistas."
         ],
         "deliverables": [
           "Manual de identidad de marca",
@@ -315,22 +444,46 @@
         "client": "Templum Real Estate",
         "project": "Templum Real Estate",
         "category": "Contenido para redes sociales",
-        "image": "/projects/templum-social/piso-valencia.jpg",
+        "image": "/projects/templum-social/cover.jpg",
+        "hero": "/projects/templum-social/cover.jpg",
         "gallery": [
+          "/projects/templum-social/cover.jpg",
           "/projects/templum-social/piso-valencia.mp4",
           "/projects/templum-social/duplex-campanar.mp4",
           "/projects/templum-social/piso-la-petxina.mp4"
         ],
-        "description": "Producción y edición de piezas de vídeo vertical para presentar inmuebles en redes sociales.",
+        "sections": [
+          {
+            "title": "Recorridos",
+            "text": "Tres viviendas, tres vídeos. Toca un móvil para escucharlo.",
+            "layout": "phones",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/templum-social/piso-valencia.mp4",
+                "caption": "Piso en Valencia"
+              },
+              {
+                "src": "/projects/templum-social/duplex-campanar.mp4",
+                "caption": "Dúplex en Campanar"
+              },
+              {
+                "src": "/projects/templum-social/piso-la-petxina.mp4",
+                "caption": "Piso en La Petxina"
+              }
+            ]
+          }
+        ],
+        "description": "Recorridos en vídeo vertical para presentar inmuebles en redes y convertir visualizaciones en visitas.",
         "role": "Editor de vídeo y guionista",
-        "startingPoint": "Templum Real Estate necesitaba transformar la forma en que mostraba sus propiedades en redes sociales, pasando de galerías estáticas a recorridos en vídeo capaces de retener la atención y cualificar visitas reales.",
+        "startingPoint": "Templum Real Estate enseñaba sus propiedades con galerías de fotos. Necesitaba recorridos en vídeo que retuvieran la atención en el móvil y atrajeran visitas de verdad.",
         "execution": [
-          "Cada pieza se estructuró como una visita guiada concisa: seleccionamos los planos arquitectónicos con mejor entrada de luz y amplitud espacial, montados al corte sobre una locución con guion escrito y grabado específicamente para destacar los puntos fuertes de cada vivienda.",
-          "El ritmo del montaje se apoya en una base musical limpia que acompaña el recorrido sin invadir la voz, incorporando rotulación y subtítulos de alta legibilidad para garantizar que el argumento comercial se entienda incluso cuando el usuario reproduce el vídeo sin sonido en móvil."
+          "Cada pieza es una visita guiada corta: los planos con mejor luz y sensación de amplitud, montados al corte sobre una locución escrita y grabada para destacar los puntos fuertes de cada vivienda.",
+          "Música limpia que acompaña sin tapar la voz, y rótulos y subtítulos muy legibles para que el argumento se entienda aunque el vídeo se vea sin sonido."
         ],
         "deliverables": [
           "Lote de 3 vídeos verticales en formato corto",
-          "Guionización y locución en off",
+          "Guion y locución en off",
           "Subtitulado y adaptación para Reels y TikTok"
         ]
       },
@@ -338,10 +491,12 @@
         "id": "arcade-shangoclub",
         "year": "2026",
         "client": "ShangoClub",
-        "project": "Arcade — ShangoClub",
-        "category": "Contenido de Redes Sociales",
-        "image": "/projects/arcade-shangoclub/arcade-logo.png",
+        "project": "ARCADE",
+        "category": "Contenido para redes sociales",
+        "image": "/projects/arcade-shangoclub/cover.jpg",
+        "hero": "/projects/arcade-shangoclub/cover.jpg",
         "gallery": [
+          "/projects/arcade-shangoclub/cover.jpg",
           "/projects/arcade-shangoclub/arcade-logo.png",
           "/projects/arcade-shangoclub/poster-feed.jpg",
           "/projects/arcade-shangoclub/poster-story.jpg",
@@ -353,12 +508,78 @@
           "/projects/arcade-shangoclub/dj-marta-story.mp4",
           "/projects/arcade-shangoclub/arcade-flyer.mp4"
         ],
-        "description": "Dirección visual, cartelería y campaña de motion graphics para la noche temática inmersiva ARCADE de ShangoClub.",
+        "sections": [
+          {
+            "title": "Identidad y cartel",
+            "text": "Logotipo del evento y cartel principal en feed y Stories.",
+            "layout": "grid",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/arcade-shangoclub/arcade-logo.png",
+                "caption": "Logotipo ARCADE"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/poster-feed.jpg",
+                "caption": "Cartel para feed"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/poster-story.jpg",
+                "caption": "Cartel para Stories"
+              }
+            ]
+          },
+          {
+            "title": "Teasers",
+            "text": "Piezas de feed para anunciar la noche y a los artistas.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/arcade-shangoclub/arcade-loop.mp4",
+                "caption": "Loop del logotipo"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/arcade-teaser.mp4",
+                "caption": "Teaser principal"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/dj-marta-feed.mp4",
+                "caption": "Presentación de DJ Marta"
+              }
+            ]
+          },
+          {
+            "title": "Reels y Stories",
+            "text": "Formatos verticales para la cuenta atrás. Toca un móvil para escucharlo.",
+            "layout": "phones",
+            "columns": 4,
+            "items": [
+              {
+                "src": "/projects/arcade-shangoclub/arcade-reel.mp4",
+                "caption": "Reel"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/arcade-story.mp4",
+                "caption": "Story del cartel"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/dj-marta-story.mp4",
+                "caption": "Story de DJ Marta"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/arcade-flyer.mp4",
+                "caption": "Flyer animado"
+              }
+            ]
+          }
+        ],
+        "description": "Dirección visual, cartelería y campaña de motion graphics para ARCADE, la noche temática retro de ShangoClub.",
         "role": "Director creativo y diseñador de motion",
-        "startingPoint": "ShangoClub lanzaba ARCADE, una producción temática de estética retro-futurista que necesitaba desmarcarse de la cartelería genérica de discoteca y construir un universo visual propio capaz de generar expectación durante semanas en Instagram y TikTok.",
+        "startingPoint": "ShangoClub lanzaba ARCADE, una fiesta de estética retrofuturista. Necesitaba salir de la cartelería genérica de discoteca y crear un universo visual propio que generara expectación durante semanas en Instagram y TikTok.",
         "execution": [
-          "Desarrollamos un lenguaje visual inspirado en interfaces de consolas clásicas, pantallas CRT y tipografía modular de alto contraste, llevándolo a un terreno contemporáneo y nocturno donde toda la información clave (fecha, cartel y venta de entradas) se lee en menos de dos segundos.",
-          "La campaña se desplegó como un sistema coordinado de piezas estáticas y animadas: carteles principales, teasers en vídeo con ritmo percusivo, efectos de sonido arcade y formatos verticales para Stories y Reels que mantuvieron una estética unificada desde el primer anuncio hasta la noche del evento."
+          "Un lenguaje visual inspirado en consolas clásicas, pantallas CRT y tipografía de neón, llevado a un terreno nocturno y actual. La información clave (fecha, cartel y entradas) se lee en menos de dos segundos.",
+          "La campaña funciona como un sistema: carteles principales, teasers con ritmo percusivo y efectos de sonido arcade, y formatos verticales para Stories y Reels con la misma estética del primer anuncio a la noche del evento."
         ],
         "deliverables": [
           "Identidad gráfica del evento ARCADE",
@@ -370,22 +591,75 @@
         "id": "conef-2025",
         "year": "2025",
         "client": "CONEF 2025",
-        "project": "CONEF 2025 — Identidad de Marca",
+        "project": "CONEF 2025",
         "category": "Branding",
         "image": "/projects/conef-2025/event-stage.jpg",
+        "hero": "/projects/conef-2025/event-stage.jpg",
         "gallery": [
           "/projects/conef-2025/event-stage.jpg",
           "/projects/conef-2025/logo.png",
           "/projects/conef-2025/skyline-lockup.png",
           "/projects/conef-2025/event-photocall.jpg",
-          "/projects/conef-2025/event-registration.jpg"
+          "/projects/conef-2025/event-registration.jpg",
+          "/projects/conef-2025/identity-board.jpg",
+          "/projects/conef-2025/badge-mockup.jpg"
         ],
-        "description": "Creación integral de la identidad visual, manual de marca y aplicaciones para el evento CONEF 2025.",
+        "sections": [
+          {
+            "title": "Identidad",
+            "text": "Símbolo y versión horizontal con el perfil de Alcalá de Henares.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/conef-2025/logo.png",
+                "caption": "Símbolo"
+              },
+              {
+                "src": "/projects/conef-2025/skyline-lockup.png",
+                "caption": "Versión horizontal"
+              }
+            ]
+          },
+          {
+            "title": "En el evento",
+            "text": "Fotografías del congreso: photocall y zona de acreditación.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/conef-2025/event-photocall.jpg",
+                "caption": "Photocall"
+              },
+              {
+                "src": "/projects/conef-2025/event-registration.jpg",
+                "caption": "Acreditación"
+              }
+            ]
+          },
+          {
+            "title": "Presentación",
+            "text": "Lámina de identidad y maqueta de acreditación creadas para esta presentación.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/conef-2025/identity-board.jpg",
+                "caption": "Lámina de identidad"
+              },
+              {
+                "src": "/projects/conef-2025/badge-mockup.jpg",
+                "caption": "Maqueta de acreditación"
+              }
+            ]
+          }
+        ],
+        "description": "Identidad visual, manual de marca y aplicaciones para el congreso CONEF 2025, del logotipo al escenario.",
         "role": "Director creativo y diseñador de identidad",
-        "startingPoint": "La edición 2025 de CONEF requería una identidad visual construida desde cero que funcionara con rigor institucional ante ponentes, patrocinadores y asistentes, y que al mismo tiempo resolviera decenas de piezas físicas y digitales sin perder coherencia.",
+        "startingPoint": "CONEF 2025 necesitaba una identidad creada desde cero: seria ante ponentes y patrocinadores, cercana para los asistentes y capaz de resolver muchas piezas físicas y digitales sin perder coherencia.",
         "execution": [
-          "Diseñamos un sistema gráfico basado en geometría limpia, jerarquía tipográfica clara y una paleta sobria de alto contraste pensada para funcionar tanto en pantallas de auditorio como en impresión de gran formato.",
-          "Para facilitar el trabajo de organización y proveedores de imprenta, se redactó una guía completa de identidad con retículas, márgenes de seguridad, usos incorrectos y plantillas listas para aplicar en acreditaciones, papelería, escenarios, photocalls y comunicación digital."
+          "Un sistema basado en geometría limpia, jerarquía tipográfica clara y una paleta azul de alto contraste, pensada para funcionar igual en la pantalla del auditorio que en impresión de gran formato.",
+          "Para la organización y las imprentas se preparó una guía de identidad con retículas, márgenes de seguridad, usos incorrectos y plantillas para acreditaciones, papelería, escenarios, photocalls y comunicación digital."
         ],
         "deliverables": [
           "Guía completa de identidad de marca",
@@ -398,10 +672,12 @@
         "id": "luxe-wear-launch",
         "year": "2025",
         "client": "Fernando Hernandez CEO",
-        "project": "Fernando Hernandez CEO — Contenido Digital",
-        "category": "Contenido de Redes Sociales, Edición de Video",
-        "image": "/projects/luxe-wear-launch/bmw-collection.jpg",
+        "project": "Fernando Hernandez CEO",
+        "category": "Contenido para redes sociales y edición de vídeo",
+        "image": "/projects/luxe-wear-launch/cover.jpg",
+        "hero": "/projects/luxe-wear-launch/cover.jpg",
         "gallery": [
+          "/projects/luxe-wear-launch/cover.jpg",
           "/projects/luxe-wear-launch/bmw-collection.mp4",
           "/projects/luxe-wear-launch/reel-videobook.mp4",
           "/projects/luxe-wear-launch/thumbnail-1.jpg",
@@ -414,41 +690,155 @@
           "/projects/luxe-wear-launch/thumbnail-8.jpg",
           "/projects/luxe-wear-launch/thumbnail-9.jpg"
         ],
-        "description": "Edición audiovisual, dirección estética y sistema de miniaturas para los canales oficiales de marca personal de Fernando Hernandez CEO.",
+        "sections": [
+          {
+            "title": "Vídeo",
+            "text": "Un episodio para YouTube y un reel vertical.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/luxe-wear-launch/bmw-collection.mp4",
+                "caption": "Episodio: colección BMW Serie 7"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/reel-videobook.mp4",
+                "caption": "Reel"
+              }
+            ]
+          },
+          {
+            "title": "Miniaturas",
+            "text": "Nueve miniaturas del canal con la misma línea gráfica.",
+            "layout": "grid",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-1.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-2.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-3.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-4.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-5.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-6.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-7.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-8.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-9.jpg"
+              }
+            ]
+          }
+        ],
+        "description": "Edición de vídeo, dirección estética y sistema de miniaturas para los canales de marca personal de Fernando Hernandez.",
         "role": "Director creativo, editor de vídeo y diseñador gráfico",
-        "startingPoint": "Para consolidar una marca personal de perfil directivo en vídeo y redes, el contenido no solo debía aportar valor verbal: tenía que verse y sonar con acabado cinematográfico y mantener una línea gráfica reconocible en cada publicación y miniatura.",
+        "startingPoint": "Una marca personal de perfil directivo no se sostiene solo con el mensaje: el contenido tenía que verse y sonar con acabado cinematográfico y mantener una línea gráfica reconocible en cada vídeo y miniatura.",
         "execution": [
-          "En la edición de vídeo trabajamos un corte ágil pero sobrio, apoyado en diseño de sonido sutil, corrección y gradación de color cálida y grafismos limpios que refuerzan las ideas clave del discurso sin saturar la pantalla con efectos infantiles.",
-          "En paralelo, desarrollamos una línea de piezas gráficas y miniaturas con composición editorial, contraste fotográfico cuidado y tipografía contundente, logrando que todo el ecosistema digital del canal proyecte autoridad y coherencia visual."
+          "En la edición, un corte ágil pero sobrio, con diseño de sonido sutil, gradación de color cálida y grafismos limpios que refuerzan las ideas clave sin llenar la pantalla de efectos.",
+          "En paralelo, un sistema de miniaturas con composición editorial, fotografía con mucho contraste y titulares contundentes, para que todo el canal proyecte autoridad y se reconozca de un vistazo."
         ],
         "deliverables": [
           "Edición de vídeo y montaje narrativo",
           "Diseño de sonido y gradación de color",
-          "Sistema de miniaturas (Thumbnails) y piezas gráficas para redes"
+          "Sistema de miniaturas y piezas gráficas para redes"
         ]
       },
       {
         "id": "techflow-web",
         "year": "2025",
         "client": "BBT Otra",
-        "project": "BBT Otra — Branding Gastronómico",
+        "project": "BBT Otra",
         "category": "Branding",
-        "image": "/projects/techflow-web/logo.jpg",
+        "image": "/projects/techflow-web/cover.jpg",
+        "hero": "/projects/techflow-web/cover.jpg",
         "gallery": [
+          "/projects/techflow-web/cover.jpg",
           "/projects/techflow-web/logo.jpg",
-          "/projects/techflow-web/palette.jpg",
+          "/projects/techflow-web/identity-board.jpg",
           "/projects/techflow-web/sign-top-1.jpg",
           "/projects/techflow-web/sign-top-2.jpg",
           "/projects/techflow-web/window-sign.jpg",
+          "/projects/techflow-web/menu-flatlay.jpg",
           "/projects/techflow-web/menu-1.jpg",
           "/projects/techflow-web/menu-2.jpg"
         ],
-        "description": "Identidad visual, cartas, rotulación y dirección gráfica para el restaurante BBT Otra.",
+        "sections": [
+          {
+            "title": "Identidad",
+            "text": "Logotipo y paleta.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/techflow-web/logo.jpg",
+                "caption": "Logotipo"
+              },
+              {
+                "src": "/projects/techflow-web/identity-board.jpg",
+                "caption": "Lámina de identidad"
+              }
+            ]
+          },
+          {
+            "title": "Rotulación",
+            "text": "Rótulos superiores y cristalera.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/techflow-web/sign-top-1.jpg",
+                "caption": "Rótulo superior"
+              },
+              {
+                "src": "/projects/techflow-web/sign-top-2.jpg",
+                "caption": "Rótulo superior"
+              },
+              {
+                "src": "/projects/techflow-web/window-sign.jpg",
+                "caption": "Cristalera"
+              }
+            ]
+          },
+          {
+            "title": "Carta",
+            "text": "La carta completa, en sus dos caras.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/techflow-web/menu-flatlay.jpg",
+                "caption": "Carta (presentación)"
+              },
+              {
+                "src": "/projects/techflow-web/menu-1.jpg",
+                "caption": "Cara exterior"
+              },
+              {
+                "src": "/projects/techflow-web/menu-2.jpg",
+                "caption": "Cara interior"
+              }
+            ]
+          }
+        ],
+        "description": "Identidad visual, cartas y rotulación para el restaurante BBT Otra, de la fachada a la mesa.",
         "role": "Diseñador de marca y director de arte",
-        "startingPoint": "En restauración, la marca se toca y se vive dentro del local. BBT Otra necesitaba una identidad con personalidad propia que trasladara el carácter de su propuesta gastronómica tanto a la fachada y las cartas físicas como a su presencia en redes.",
+        "startingPoint": "En un restaurante la marca se vive dentro del local. BBT Otra necesitaba una identidad con personalidad que llegara a la fachada, a las cartas y a sus redes.",
         "execution": [
-          "Construimos un sistema visual expresivo y directo, con una selección tipográfica de fuerte presencia en titulares y una maquetación de cartas y menús pensada para que el comensal lea con comodidad y perciba cuidado en cada detalle.",
-          "La identidad se extendió a todos los puntos de contacto del restaurante: rotulación exterior e interior, cartelería promocional, soportes de mesa y piezas audiovisuales cortas para trasladar el ambiente del local al entorno digital."
+          "Un sistema directo y con carácter: una serif clásica en negro para el nombre, una caligrafía roja para «Otra» y una paleta corta de negro, crema y rojo.",
+          "La identidad se extendió a los puntos de contacto del restaurante: rótulos de fachada, cristalera, cartas con una maquetación cómoda de leer, cartelería y piezas cortas para redes."
         ],
         "deliverables": [
           "Identidad visual del restaurante",
@@ -460,27 +850,66 @@
         "id": "puerta-madriz",
         "year": "2025",
         "client": "Puerta Madriz",
-        "project": "Puerta Madriz — Campañas y Redes",
-        "category": "Contenido de Redes Sociales",
-        "image": "/projects/puerta-madriz/poster-1.jpg",
+        "project": "Puerta Madriz",
+        "category": "Contenido para redes sociales",
+        "image": "/projects/puerta-madriz/cover.jpg",
+        "hero": "/projects/puerta-madriz/cover.jpg",
         "gallery": [
+          "/projects/puerta-madriz/cover.jpg",
           "/projects/puerta-madriz/poster-1.jpg",
-          "/projects/puerta-madriz/bottles-animation.mp4",
           "/projects/puerta-madriz/poster-2.jpg",
           "/projects/puerta-madriz/poster-3.jpg",
           "/projects/puerta-madriz/poster-4.jpg",
-          "/projects/puerta-madriz/poster-5.jpg"
+          "/projects/puerta-madriz/poster-5.jpg",
+          "/projects/puerta-madriz/bottles-animation.mp4"
         ],
-        "description": "Diseño de cartelería semanal, piezas animadas y estrategia visual en redes sociales para la sala Puerta Madriz.",
+        "sections": [
+          {
+            "title": "Cartelería semanal",
+            "text": "Cinco semanas, cinco fiestas, una misma sala.",
+            "layout": "grid",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/puerta-madriz/poster-1.jpg"
+              },
+              {
+                "src": "/projects/puerta-madriz/poster-2.jpg"
+              },
+              {
+                "src": "/projects/puerta-madriz/poster-3.jpg"
+              },
+              {
+                "src": "/projects/puerta-madriz/poster-4.jpg"
+              },
+              {
+                "src": "/projects/puerta-madriz/poster-5.jpg"
+              }
+            ]
+          },
+          {
+            "title": "Animación",
+            "text": "Pieza animada para Stories. Toca el móvil para escucharla.",
+            "layout": "phones",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/puerta-madriz/bottles-animation.mp4",
+                "caption": "Animación de botellas"
+              }
+            ]
+          }
+        ],
+        "description": "Cartelería semanal y piezas animadas para las redes de la sala Puerta Madriz.",
         "role": "Diseñador gráfico y creador de contenido",
-        "startingPoint": "En el sector del ocio nocturno, el ritmo de publicación semanal suele hacer que las marcas pierdan consistencia y caigan en carteles improvisados. Puerta Madriz necesitaba mantener un flujo constante de piezas llamativas sin perder identidad como sala.",
+        "startingPoint": "En el ocio nocturno, publicar cada semana suele acabar en carteles improvisados. Puerta Madriz necesitaba un flujo constante de piezas llamativas sin perder su identidad como sala.",
         "execution": [
-          "Definimos una estructura gráfica versátil que permite anunciar cada sesión, artista invitado o fiesta especial con un impacto visual inmediato en el feed y en Stories, manteniendo siempre los códigos de color, composición y sello de la sala.",
-          "Combinamos cartelería estática de alto contraste con adaptaciones en vídeo para Instagram Stories y Reels, logrando una comunicación ágil, ordenada y reconocible semana tras semana."
+          "Una estructura gráfica flexible para anunciar cada sesión, artista o fiesta especial con impacto inmediato en feed y Stories, manteniendo siempre el color, la composición y el sello de la sala.",
+          "Cartelería estática de alto contraste combinada con adaptaciones en vídeo para Stories y Reels: una comunicación ágil y reconocible semana tras semana."
         ],
         "deliverables": [
           "Cartelería para sesiones y eventos especiales",
-          "Piezas gráficas y animadas para Instagram Feed y Stories",
+          "Piezas gráficas y animadas para feed y Stories",
           "Línea visual continua para redes sociales"
         ]
       }

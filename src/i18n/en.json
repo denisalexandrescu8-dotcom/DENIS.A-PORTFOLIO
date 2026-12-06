@@ -56,7 +56,7 @@
   "caseStudies": {
     "sectionTitle": "Selected Work",
     "sectionSubtitle": "Visual identity systems, art direction, and video production across watch trading, real estate, major events, hospitality, and personal brands. Every brief solved with custom graphic criteria.",
-    "viewAllCta": "Explore all 8 projects in the archive"
+    "viewAllCta": "Explore all 9 projects in the archive"
   },
   "services": {
     "sectionTitle": "Services",
@@ -140,7 +140,7 @@
     "headline": "Visual Discernment, Technical Craft, and Direct Communication",
     "paragraphs": [
       "I'm Denis Alexandrescu, a graphic designer and audiovisual editor based in Spain. Holding a degree in Audiovisual Communication, I have worked independently with direct clients and creative studios since 2024.",
-      "My approach is straightforward: when you commission design or video editing, you want to speak directly with the person making the visual decisions and building the files—not an account manager. I don't sell vague buzzwords; I deliver aesthetic rigor, technical order, and on-time execution.",
+      "My approach is straightforward: when you commission design or video editing, you want to speak directly with the person making the visual decisions and building the files, not an account manager. I don't sell vague buzzwords; I deliver aesthetic rigor, technical order, and on-time execution.",
       "I have developed work across industries with vastly different visual codes: from luxury watch trading, real estate, and national conferences to hospitality, nightlife, and executive personal brands. That range requires me to approach every project from the client's actual business context, never recycling templates or forcing a prefabricated look."
     ],
     "agencyBlock": {
@@ -231,6 +231,7 @@
         "project": "Tabletop Creator",
         "category": "Video Editing & Motion Graphics",
         "image": "/projects/tabletop-creator/cover.jpg",
+        "hero": "/projects/tabletop-creator/trailer.mp4",
         "gallery": [
           "/projects/tabletop-creator/trailer.mp4",
           "/projects/tabletop-creator/tour-app.mp4",
@@ -239,17 +240,83 @@
           "/projects/tabletop-creator/short-card-creation.mp4",
           "/projects/tabletop-creator/reel-halloween-card.mp4",
           "/projects/tabletop-creator/black-friday.mp4",
-          "/projects/tabletop-creator/youtube-thumbnails.jpg",
-          "/projects/tabletop-creator/contest-cover.jpg"
+          "/projects/tabletop-creator/contest-cover.jpg",
+          "/projects/tabletop-creator/youtube-thumbnails.jpg"
+        ],
+        "sections": [
+          {
+            "title": "The product on screen",
+            "text": "App tours and the interview series opener, all built from the real interface.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/tabletop-creator/tour-app.mp4",
+                "caption": "App tour"
+              },
+              {
+                "src": "/projects/tabletop-creator/interviews-cold-open.mp4",
+                "caption": "Interview cold open"
+              }
+            ]
+          },
+          {
+            "title": "Tutorials",
+            "text": "How-Tos series for YouTube: one task per video, with short-form pacing in long form.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/tabletop-creator/howto-color-palette.mp4",
+                "caption": "How-To: color palette"
+              }
+            ]
+          },
+          {
+            "title": "Vertical shorts",
+            "text": "Native pieces for Reels, TikTok and Shorts, made to work with the sound off.",
+            "layout": "phones",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/tabletop-creator/short-card-creation.mp4",
+                "caption": "From the app to the printed card"
+              },
+              {
+                "src": "/projects/tabletop-creator/reel-halloween-card.mp4",
+                "caption": "Halloween reel"
+              }
+            ]
+          },
+          {
+            "title": "Campaigns and channel",
+            "text": "Black Friday, the game creation contest and the YouTube thumbnail system.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/tabletop-creator/black-friday.mp4",
+                "caption": "Black Friday campaign"
+              },
+              {
+                "src": "/projects/tabletop-creator/contest-cover.jpg",
+                "caption": "Board Game Creation Contest"
+              },
+              {
+                "src": "/projects/tabletop-creator/youtube-thumbnails.jpg",
+                "caption": "YouTube thumbnails"
+              }
+            ]
+          }
         ],
         "description": "Eight months as the video editor and motion designer of a board game design app: trailer, tutorials, shorts, interviews and seasonal campaigns.",
         "role": "Video Editor & Motion Designer",
-        "startingPoint": "Tabletop Creator is a desktop app for designing and producing board game components. It had a solid product and a small community, but almost no video: no trailer, no tutorials and no steady presence on YouTube, Instagram or TikTok. The challenge was to build a content system that could publish every week on around 20 hours of work.",
+        "startingPoint": "Tabletop Creator is a desktop app for designing and producing board game components. The product was solid, but it had very little video and a small community. The challenge: build a content system that could publish every week on around 20 hours of work.",
         "execution": [
-          "A 4K trailer with voiceover, horizontal and vertical app tours and silent loops for the website, all built from real captures of the app instead of mockups.",
-          "Long-form tutorials and the How-Tos series for YouTube, each one cut into vertical shorts. Every piece is built for retention: a hook in the first seconds, a visual change every two or three seconds and captions that work on mute.",
-          "An interview series with board game designers, with a cold open, vertical clips for Reels and TikTok and a thumbnail and cover system that keeps the feed consistent.",
-          "Summer, Autumn and Black Friday sale campaigns and the Board Game Creation Contest, delivered in every format each platform asks for, from Pinterest to Steam."
+          "A 4K trailer with voiceover and horizontal and vertical app tours, built from real captures of the app instead of mockups.",
+          "Long-form tutorials and the How-Tos series for YouTube, each one cut into vertical shorts. A hook in the first seconds, a visual change every two or three seconds and captions that work on mute.",
+          "An interview series with board game designers, with a cold open, vertical clips for Reels and TikTok and a thumbnail system that keeps the channel consistent.",
+          "Sale campaigns and the Board Game Creation Contest, delivered in every format each platform asks for, from Pinterest to Steam."
         ],
         "deliverables": [
           "4K trailer and app tours in 16:9 and 9:16",
@@ -266,22 +333,51 @@
         "client": "Anna Language Coaching",
         "project": "Anna Language Coaching",
         "category": "Branding",
-        "image": "/projects/creator-pro-assets/logo.png",
+        "image": "/projects/creator-pro-assets/cover.jpg",
+        "hero": "/projects/creator-pro-assets/cover.jpg",
         "gallery": [
-          "/projects/creator-pro-assets/logo.png"
+          "/projects/creator-pro-assets/cover.jpg",
+          "/projects/creator-pro-assets/logo.png",
+          "/projects/creator-pro-assets/mockup-cards.jpg"
         ],
-        "description": "Visual identity and logotype for a personal brand specialized in language coaching.",
+        "sections": [
+          {
+            "title": "Logo",
+            "text": "Symbol and name in the primary version.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/creator-pro-assets/logo.png",
+                "caption": "Primary logo"
+              }
+            ]
+          },
+          {
+            "title": "In use",
+            "text": "Presentation mockup: the brand applied to business cards.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/creator-pro-assets/mockup-cards.jpg",
+                "caption": "Business card mockup"
+              }
+            ]
+          }
+        ],
+        "description": "Logo and identity for a language coach who wanted to stand apart from traditional academies at first glance.",
         "role": "Brand Identity Designer",
-        "startingPoint": "Anna needed a distinct visual identity to launch her independent practice as a language coach, standing apart from traditional language academies at first glance.",
+        "startingPoint": "Anna was launching her own practice as a language coach. She needed a brand of her own, warm and easy to remember, that would not look like an academy.",
         "execution": [
-          "The symbol merges two ideas into a single mark: a continuous-line brain transitioning into a solid speech balloon. It captures the shift from thinking in a language to speaking it confidently—the exact difference between personal coaching and conventional classroom instruction.",
-          "The wordmark is set in lowercase using a rounded geometric sans to emphasize approachability over academic stiffness. The three words step down progressively in stroke weight—\"anna\" carrying the boldest presence and \"coaching\" rendered in a light hairline—so her personal name leads the brand.",
-          "The color system pairs luminous violet tones against deep black, reserving the brightest shade for the speech balloon as the immediate focal point. A deliberate break from the institutional blues and reds that dominate language education."
+          "The symbol joins two ideas in a single read: a line-drawn brain that flows into a speech bubble. Thinking in a language and daring to speak it, which is exactly what a coach brings.",
+          "The name is set in lowercase with a geometric sans with rounded terminals, friendlier than academic. Weights step down from \"anna\" to \"coaching\" so the personal name leads the brand.",
+          "The palette stays in bright violets and pinks, with the lightest tone saved for the bubble. A deliberate break from the institutional blue and red that dominate the sector."
         ],
         "deliverables": [
-          "Primary logotype and symbol",
-          "Dark and light surface variations",
-          "Color palette and typography specifications"
+          "Primary logo and symbol",
+          "Dark and light background versions",
+          "Color palette and type guidelines"
         ]
       },
       {
@@ -290,23 +386,56 @@
         "client": "L'Heure d'Or",
         "project": "L'Heure d'Or",
         "category": "Branding",
-        "image": "/projects/vanguard-campaign/logo.png",
+        "image": "/projects/vanguard-campaign/cover.jpg",
+        "hero": "/projects/vanguard-campaign/cover.jpg",
         "gallery": [
+          "/projects/vanguard-campaign/cover.jpg",
           "/projects/vanguard-campaign/logo.png",
-          "/projects/vanguard-campaign/brand-kit.jpg"
+          "/projects/vanguard-campaign/brand-kit.jpg",
+          "/projects/vanguard-campaign/mockup-cards.jpg"
         ],
-        "description": "Complete brand identity system for a fine watch trading business.",
+        "sections": [
+          {
+            "title": "Brand system",
+            "text": "Primary logo and the four color combinations from the guidelines.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/vanguard-campaign/logo.png",
+                "caption": "Primary logo"
+              },
+              {
+                "src": "/projects/vanguard-campaign/brand-kit.jpg",
+                "caption": "Brand kit"
+              }
+            ]
+          },
+          {
+            "title": "In use",
+            "text": "Presentation mockup: two of the combinations applied to cards.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/vanguard-campaign/mockup-cards.jpg",
+                "caption": "Card mockup"
+              }
+            ]
+          }
+        ],
+        "description": "Visual identity for a luxury watch trading firm, where the brand has to build trust before any deal happens.",
         "role": "Creative Director & Brand Designer",
-        "startingPoint": "L'Heure d'Or operates in high-value watch trading. When clients entrust or acquire collectible timepieces, a standalone logo is never enough—the business needed a complete identity system that projected heritage, discretion, and financial solidity from first contact.",
+        "startingPoint": "L'Heure d'Or buys and sells collectible watches. In high-value deals a standalone logo is not enough: the brand had to convey solvency, discretion and craft from the very first contact.",
         "execution": [
-          "The brand is built around two pieces that work both together and independently: a crowned monogram where the letter H locks into a continuous enclosing curve, and an uppercase high-contrast serif wordmark with sharp bracketed terminals.",
-          "In secondary luxury watch trading, trust is the primary currency. Classic horological codes—the crown motif, antique gold on obsidian black, and traditional proportions—were embraced unapologetically so the brand reads as established rather than newly minted.",
-          "To guarantee versatility across physical and digital touchpoints, the system was developed in four color matrices: gold on black, black on white, white on stone grey, and gold on bronze—ensuring crisp reproduction across wax seals, single-ink print cards, and macro watch photography."
+          "The system has two parts that work together or apart: a crowned monogram, with an H linked by one continuous curve, and the name in an uppercase serif with strong contrast between stems and serifs.",
+          "In pre-owned watches, trust is everything. So the classic codes of fine watchmaking (crown, old gold on black, classic proportions) were embraced openly, making the brand feel established from day one.",
+          "The identity was locked into four color combinations so it keeps its character on any surface, from one-color print to photography for collectors."
         ],
         "deliverables": [
-          "Brand identity guidelines manual",
-          "Logotype, crowned monogram, and lockup variants",
-          "Four-way color matrix system"
+          "Brand identity guidelines",
+          "Logo, monogram and layout variants",
+          "Color system in four combinations"
         ]
       },
       {
@@ -315,33 +444,59 @@
         "client": "Templum Real Estate",
         "project": "Templum Real Estate",
         "category": "Social Media Content",
-        "image": "/projects/templum-social/piso-valencia.jpg",
+        "image": "/projects/templum-social/cover.jpg",
+        "hero": "/projects/templum-social/cover.jpg",
         "gallery": [
+          "/projects/templum-social/cover.jpg",
           "/projects/templum-social/piso-valencia.mp4",
           "/projects/templum-social/duplex-campanar.mp4",
           "/projects/templum-social/piso-la-petxina.mp4"
         ],
-        "description": "Short-form vertical video production and editing to showcase real estate listings on social media.",
+        "sections": [
+          {
+            "title": "Walkthroughs",
+            "text": "Three homes, three videos. Tap a phone to hear it.",
+            "layout": "phones",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/templum-social/piso-valencia.mp4",
+                "caption": "Apartment in Valencia"
+              },
+              {
+                "src": "/projects/templum-social/duplex-campanar.mp4",
+                "caption": "Duplex in Campanar"
+              },
+              {
+                "src": "/projects/templum-social/piso-la-petxina.mp4",
+                "caption": "Apartment in La Petxina"
+              }
+            ]
+          }
+        ],
+        "description": "Vertical video walkthroughs that present properties on social media and turn views into viewings.",
         "role": "Video Editor & Scriptwriter",
-        "startingPoint": "Templum Real Estate wanted to elevate how its properties were presented on social channels, moving beyond static photo carousels to paced video walkthroughs capable of holding attention and driving qualified inquiries.",
+        "startingPoint": "Templum Real Estate showed its properties with photo galleries. It needed video walkthroughs that hold attention on mobile and bring in real viewings.",
         "execution": [
-          "Each video was crafted as a concise guided tour: selecting architectural angles that best convey natural light and spatial flow, cut to a custom-written and recorded voiceover highlighting the property's strongest selling points.",
-          "Edit pacing is anchored by clean musical rhythm that supports the narration without overpowering it, paired with high-contrast subtitles so the sales narrative lands clearly even when viewed on mute."
+          "Each piece is a short guided tour: the shots with the best light and sense of space, cut tight over a voiceover written and recorded to highlight what makes each home stand out.",
+          "Clean music that supports without covering the voice, plus highly legible titles and subtitles so the pitch lands even with the sound off."
         ],
         "deliverables": [
-          "Batch of 3 short-form vertical property videos",
-          "Scriptwriting and custom voiceover recording",
-          "On-screen captioning optimized for Reels and TikTok"
+          "Batch of 3 short vertical videos",
+          "Script and voiceover",
+          "Subtitles and adaptation for Reels and TikTok"
         ]
       },
       {
         "id": "arcade-shangoclub",
         "year": "2026",
         "client": "ShangoClub",
-        "project": "Arcade — ShangoClub",
+        "project": "ARCADE",
         "category": "Social Media Content",
-        "image": "/projects/arcade-shangoclub/arcade-logo.png",
+        "image": "/projects/arcade-shangoclub/cover.jpg",
+        "hero": "/projects/arcade-shangoclub/cover.jpg",
         "gallery": [
+          "/projects/arcade-shangoclub/cover.jpg",
           "/projects/arcade-shangoclub/arcade-logo.png",
           "/projects/arcade-shangoclub/poster-feed.jpg",
           "/projects/arcade-shangoclub/poster-story.jpg",
@@ -353,55 +508,176 @@
           "/projects/arcade-shangoclub/dj-marta-story.mp4",
           "/projects/arcade-shangoclub/arcade-flyer.mp4"
         ],
-        "description": "Visual direction, poster design, and motion graphics campaign for ShangoClub's immersive ARCADE themed event.",
+        "sections": [
+          {
+            "title": "Identity and poster",
+            "text": "Event logo and main poster for feed and Stories.",
+            "layout": "grid",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/arcade-shangoclub/arcade-logo.png",
+                "caption": "ARCADE logo"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/poster-feed.jpg",
+                "caption": "Feed poster"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/poster-story.jpg",
+                "caption": "Stories poster"
+              }
+            ]
+          },
+          {
+            "title": "Teasers",
+            "text": "Feed pieces announcing the night and the artists.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/arcade-shangoclub/arcade-loop.mp4",
+                "caption": "Logo loop"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/arcade-teaser.mp4",
+                "caption": "Main teaser"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/dj-marta-feed.mp4",
+                "caption": "DJ Marta announcement"
+              }
+            ]
+          },
+          {
+            "title": "Reels and Stories",
+            "text": "Vertical formats for the countdown. Tap a phone to hear it.",
+            "layout": "phones",
+            "columns": 4,
+            "items": [
+              {
+                "src": "/projects/arcade-shangoclub/arcade-reel.mp4",
+                "caption": "Reel"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/arcade-story.mp4",
+                "caption": "Poster story"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/dj-marta-story.mp4",
+                "caption": "DJ Marta story"
+              },
+              {
+                "src": "/projects/arcade-shangoclub/arcade-flyer.mp4",
+                "caption": "Animated flyer"
+              }
+            ]
+          }
+        ],
+        "description": "Visual direction, posters and a motion graphics campaign for ARCADE, ShangoClub's retro themed night.",
         "role": "Creative Director & Motion Designer",
-        "startingPoint": "ShangoClub was launching ARCADE, an immersive retro-futuristic themed night that needed to break away from generic club flyers and build a recognizable visual universe capable of sustaining hype across Instagram and TikTok for weeks.",
+        "startingPoint": "ShangoClub was launching ARCADE, a party with a retro-futuristic look. It needed to move past generic club posters and build a visual world of its own that would build hype for weeks on Instagram and TikTok.",
         "execution": [
-          "We developed a graphic system inspired by classic arcade cabinets, CRT scanlines, and high-contrast modular typography—engineered so critical event details (date, lineup, and ticket callouts) read in under two seconds on a mobile feed.",
-          "The campaign rolled out as a coordinated suite of static posters and kinetic motion pieces: percussive video teasers, custom arcade sound design, and vertical Reels and Stories formats that kept a unified look from announcement through event night."
+          "A visual language inspired by classic consoles, CRT screens and neon type, brought into a modern nightlife setting. The key info (date, lineup and tickets) reads in under two seconds.",
+          "The campaign works as a system: main posters, teasers with percussive pacing and arcade sound effects, and vertical formats for Stories and Reels with one look from the first announcement to the night itself."
         ],
         "deliverables": [
           "ARCADE event visual identity",
-          "Key digital poster suite and format adaptations",
-          "7 motion graphics and vertical video teasers for Reels & Stories"
+          "Main digital posters and adaptations",
+          "7 video and motion graphics pieces for Reels and Stories"
         ]
       },
       {
         "id": "conef-2025",
         "year": "2025",
         "client": "CONEF 2025",
-        "project": "CONEF 2025 — Brand Identity",
+        "project": "CONEF 2025",
         "category": "Branding",
         "image": "/projects/conef-2025/event-stage.jpg",
+        "hero": "/projects/conef-2025/event-stage.jpg",
         "gallery": [
           "/projects/conef-2025/event-stage.jpg",
           "/projects/conef-2025/logo.png",
           "/projects/conef-2025/skyline-lockup.png",
           "/projects/conef-2025/event-photocall.jpg",
-          "/projects/conef-2025/event-registration.jpg"
+          "/projects/conef-2025/event-registration.jpg",
+          "/projects/conef-2025/identity-board.jpg",
+          "/projects/conef-2025/badge-mockup.jpg"
         ],
-        "description": "End-to-end visual identity, style manual, and environmental stage applications for CONEF 2025.",
+        "sections": [
+          {
+            "title": "Identity",
+            "text": "Symbol and horizontal lockup with the Alcalá de Henares skyline.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/conef-2025/logo.png",
+                "caption": "Symbol"
+              },
+              {
+                "src": "/projects/conef-2025/skyline-lockup.png",
+                "caption": "Horizontal lockup"
+              }
+            ]
+          },
+          {
+            "title": "At the event",
+            "text": "Photos from the congress: photocall and registration area.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/conef-2025/event-photocall.jpg",
+                "caption": "Photocall"
+              },
+              {
+                "src": "/projects/conef-2025/event-registration.jpg",
+                "caption": "Registration"
+              }
+            ]
+          },
+          {
+            "title": "Presentation",
+            "text": "Identity board and badge mockup made for this presentation.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/conef-2025/identity-board.jpg",
+                "caption": "Identity board"
+              },
+              {
+                "src": "/projects/conef-2025/badge-mockup.jpg",
+                "caption": "Badge mockup"
+              }
+            ]
+          }
+        ],
+        "description": "Visual identity, brand guidelines and applications for the CONEF 2025 congress, from the logo to the stage.",
         "role": "Creative Director & Identity Designer",
-        "startingPoint": "The 2025 edition of CONEF required a ground-up brand identity capable of projecting institutional authority to speakers, sponsors, and attendees while scaling seamlessly across dozens of physical and digital touchpoints.",
+        "startingPoint": "CONEF 2025 needed an identity built from scratch: serious for speakers and sponsors, approachable for attendees, and able to cover many print and digital pieces without losing consistency.",
         "execution": [
-          "We designed a visual architecture rooted in clean geometry, strict typographic hierarchy, and a high-contrast palette engineered to perform equally well on auditorium LED screens and large-format print signage.",
-          "To keep internal teams and print vendors aligned, we produced a comprehensive brand manual specifying construction grids, clear-space rules, color profiles, and turnkey layouts for badges, corporate stationery, stage backdrops, and photocalls."
+          "A system built on clean geometry, clear type hierarchy and a high-contrast blue palette, designed to work just as well on the auditorium screen as in large-format print.",
+          "For the organizers and printers, an identity guide was prepared with grids, safe margins, incorrect uses and templates for badges, stationery, stages, photocalls and digital communication."
         ],
         "deliverables": [
-          "Complete Brand Identity Guidelines",
-          "Style Manual & Graphic Standards",
-          "Corporate Stationery, Badges & Wayfinding",
-          "Stage Backdrop and Photocall Applications"
+          "Complete brand identity guide",
+          "Style manual and graphic standards",
+          "Stationery, badges and signage",
+          "Stage and photocall applications"
         ]
       },
       {
         "id": "luxe-wear-launch",
         "year": "2025",
         "client": "Fernando Hernandez CEO",
-        "project": "Fernando Hernandez CEO — Digital Content",
-        "category": "Social Media Content, Video Editing",
-        "image": "/projects/luxe-wear-launch/bmw-collection.jpg",
+        "project": "Fernando Hernandez CEO",
+        "category": "Social Media Content & Video Editing",
+        "image": "/projects/luxe-wear-launch/cover.jpg",
+        "hero": "/projects/luxe-wear-launch/cover.jpg",
         "gallery": [
+          "/projects/luxe-wear-launch/cover.jpg",
           "/projects/luxe-wear-launch/bmw-collection.mp4",
           "/projects/luxe-wear-launch/reel-videobook.mp4",
           "/projects/luxe-wear-launch/thumbnail-1.jpg",
@@ -414,74 +690,227 @@
           "/projects/luxe-wear-launch/thumbnail-8.jpg",
           "/projects/luxe-wear-launch/thumbnail-9.jpg"
         ],
-        "description": "Audiovisual post-production, visual direction, and thumbnail system for the official channels of Fernando Hernandez CEO.",
+        "sections": [
+          {
+            "title": "Video",
+            "text": "A YouTube episode and a vertical reel.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/luxe-wear-launch/bmw-collection.mp4",
+                "caption": "Episode: BMW 7 Series collection"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/reel-videobook.mp4",
+                "caption": "Reel"
+              }
+            ]
+          },
+          {
+            "title": "Thumbnails",
+            "text": "Nine channel thumbnails sharing one visual line.",
+            "layout": "grid",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-1.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-2.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-3.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-4.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-5.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-6.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-7.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-8.jpg"
+              },
+              {
+                "src": "/projects/luxe-wear-launch/thumbnail-9.jpg"
+              }
+            ]
+          }
+        ],
+        "description": "Video editing, visual direction and a thumbnail system for Fernando Hernandez's personal brand channels.",
         "role": "Creative Director, Video Editor & Graphic Designer",
-        "startingPoint": "To position an executive personal brand across video and social platforms, strong spoken insights weren't enough—every piece needed cinematic audio-visual finish and an unmistakable graphic signature across thumbnails and feeds.",
+        "startingPoint": "An executive personal brand cannot rely on the message alone: the content had to look and sound cinematic and keep a recognizable visual line across every video and thumbnail.",
         "execution": [
-          "On the video side, we established a sharp, restrained editing style supported by subtle sound design, warm color grading, and clean on-screen graphics that reinforce key business takeaways without noisy gimmicks.",
-          "Alongside the video pipeline, we built a cohesive thumbnail and social graphic system featuring editorial typography, balanced portrait lighting, and structured layouts that make the channel immediately recognizable."
+          "In the edit, a quick but restrained cut, with subtle sound design, a warm color grade and clean graphics that reinforce the key ideas without filling the screen with effects.",
+          "Alongside it, a thumbnail system with editorial composition, high-contrast photography and bold headlines, so the whole channel projects authority and is recognizable at a glance."
         ],
         "deliverables": [
-          "Narrative Video Editing & Pacing",
-          "Sound Design & Color Grading",
-          "YouTube Thumbnail System & Social Graphics"
+          "Video editing and narrative cut",
+          "Sound design and color grading",
+          "Thumbnail system and social graphics"
         ]
       },
       {
         "id": "techflow-web",
         "year": "2025",
         "client": "BBT Otra",
-        "project": "BBT Otra — Restaurant Branding",
+        "project": "BBT Otra",
         "category": "Branding",
-        "image": "/projects/techflow-web/logo.jpg",
+        "image": "/projects/techflow-web/cover.jpg",
+        "hero": "/projects/techflow-web/cover.jpg",
         "gallery": [
+          "/projects/techflow-web/cover.jpg",
           "/projects/techflow-web/logo.jpg",
-          "/projects/techflow-web/palette.jpg",
+          "/projects/techflow-web/identity-board.jpg",
           "/projects/techflow-web/sign-top-1.jpg",
           "/projects/techflow-web/sign-top-2.jpg",
           "/projects/techflow-web/window-sign.jpg",
+          "/projects/techflow-web/menu-flatlay.jpg",
           "/projects/techflow-web/menu-1.jpg",
           "/projects/techflow-web/menu-2.jpg"
         ],
-        "description": "Complete brand identity, menu design, signage, and visual direction for BBT Otra restaurant.",
+        "sections": [
+          {
+            "title": "Identity",
+            "text": "Logo and palette.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/techflow-web/logo.jpg",
+                "caption": "Logo"
+              },
+              {
+                "src": "/projects/techflow-web/identity-board.jpg",
+                "caption": "Identity board"
+              }
+            ]
+          },
+          {
+            "title": "Signage",
+            "text": "Top signs and window graphic.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/techflow-web/sign-top-1.jpg",
+                "caption": "Top sign"
+              },
+              {
+                "src": "/projects/techflow-web/sign-top-2.jpg",
+                "caption": "Top sign"
+              },
+              {
+                "src": "/projects/techflow-web/window-sign.jpg",
+                "caption": "Window graphic"
+              }
+            ]
+          },
+          {
+            "title": "Menu",
+            "text": "The full menu, both sides.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/techflow-web/menu-flatlay.jpg",
+                "caption": "Menu (presentation)"
+              },
+              {
+                "src": "/projects/techflow-web/menu-1.jpg",
+                "caption": "Outside"
+              },
+              {
+                "src": "/projects/techflow-web/menu-2.jpg",
+                "caption": "Inside"
+              }
+            ]
+          }
+        ],
+        "description": "Visual identity, menus and signage for BBT Otra restaurant, from the storefront to the table.",
         "role": "Brand Designer & Art Director",
-        "startingPoint": "In hospitality, a brand is experienced physically inside the room. BBT Otra needed a visual identity with character that translated its culinary concept across exterior signage, printed menus, and digital channels.",
+        "startingPoint": "In a restaurant, the brand lives inside the venue. BBT Otra needed an identity with personality that would carry through the storefront, the menus and its social media.",
         "execution": [
-          "We crafted a bold, expressive graphic identity anchored by characterful display typography and a structured menu layout engineered for effortless reading and strong table presence.",
-          "The identity system was rolled out across every physical and digital touchpoint: venue signage, promotional posters, tabletop collateral, and short-form video pieces capturing the restaurant's atmosphere."
+          "A direct system with character: a classic black serif for the name, red script for \"Otra\" and a short palette of black, cream and red.",
+          "The identity was extended to every touchpoint: storefront signs, window graphics, menus laid out for easy reading, posters and short pieces for social media."
         ],
         "deliverables": [
-          "Restaurant Visual Identity System",
-          "Menu, Poster & Tabletop Collateral Design",
-          "Venue Signage & Digital Promotional Assets"
+          "Restaurant visual identity",
+          "Menu and poster design",
+          "Signage and print and digital promotional material"
         ]
       },
       {
         "id": "puerta-madriz",
         "year": "2025",
         "client": "Puerta Madriz",
-        "project": "Puerta Madriz — Club Campaigns & Social",
+        "project": "Puerta Madriz",
         "category": "Social Media Content",
-        "image": "/projects/puerta-madriz/poster-1.jpg",
+        "image": "/projects/puerta-madriz/cover.jpg",
+        "hero": "/projects/puerta-madriz/cover.jpg",
         "gallery": [
+          "/projects/puerta-madriz/cover.jpg",
           "/projects/puerta-madriz/poster-1.jpg",
-          "/projects/puerta-madriz/bottles-animation.mp4",
           "/projects/puerta-madriz/poster-2.jpg",
           "/projects/puerta-madriz/poster-3.jpg",
           "/projects/puerta-madriz/poster-4.jpg",
-          "/projects/puerta-madriz/poster-5.jpg"
+          "/projects/puerta-madriz/poster-5.jpg",
+          "/projects/puerta-madriz/bottles-animation.mp4"
         ],
-        "description": "Weekly event poster systems, motion assets, and social media visual strategy for Puerta Madriz nightclub.",
+        "sections": [
+          {
+            "title": "Weekly posters",
+            "text": "Five weeks, five parties, one venue.",
+            "layout": "grid",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/puerta-madriz/poster-1.jpg"
+              },
+              {
+                "src": "/projects/puerta-madriz/poster-2.jpg"
+              },
+              {
+                "src": "/projects/puerta-madriz/poster-3.jpg"
+              },
+              {
+                "src": "/projects/puerta-madriz/poster-4.jpg"
+              },
+              {
+                "src": "/projects/puerta-madriz/poster-5.jpg"
+              }
+            ]
+          },
+          {
+            "title": "Animation",
+            "text": "Animated piece for Stories. Tap the phone to hear it.",
+            "layout": "phones",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/puerta-madriz/bottles-animation.mp4",
+                "caption": "Bottle animation"
+              }
+            ]
+          }
+        ],
+        "description": "Weekly posters and animated pieces for Puerta Madriz club's social media.",
         "role": "Graphic Designer & Content Creator",
-        "startingPoint": "In nightlife, the pressure of weekly event promotion often causes venues to lose visual consistency and fall back on improvised flyers. Puerta Madriz needed a high-output graphic system that stayed sharp and recognizable week after week.",
+        "startingPoint": "In nightlife, posting every week usually ends in improvised posters. Puerta Madriz needed a steady flow of eye-catching pieces without losing its identity as a venue.",
         "execution": [
-          "We established a modular poster framework capable of showcasing guest artists, themed nights, and ticket releases with immediate feed-stopping contrast while preserving the venue's core visual signature.",
-          "Static event posters were paired with animated vertical adaptations for Instagram Stories and Reels, maintaining a fast, cohesive, and unmistakable visual rhythm across every weekend cycle."
+          "A flexible layout system to announce every session, guest artist or special party with instant impact in the feed and Stories, always keeping the venue's colors, composition and stamp.",
+          "High-contrast static posters combined with video adaptations for Stories and Reels: fast, recognizable communication week after week."
         ],
         "deliverables": [
-          "Event & Guest Session Poster Suite",
-          "Static & Motion Assets for Instagram Feed & Stories",
-          "Ongoing Social Media Visual Direction"
+          "Posters for sessions and special events",
+          "Static and animated pieces for feed and Stories",
+          "Consistent visual line for social media"
         ]
       }
     ]
