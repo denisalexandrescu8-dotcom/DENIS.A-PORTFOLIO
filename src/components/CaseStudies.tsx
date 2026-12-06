@@ -91,7 +91,7 @@ const ProjectCard: React.FC<{
           ) : (
             <img
               src={displayUrl}
-              alt={`${project.title} — ${project.category}`}
+              alt={`${project.title}, ${project.category}`}
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
               loading="lazy"
               referrerPolicy="no-referrer"

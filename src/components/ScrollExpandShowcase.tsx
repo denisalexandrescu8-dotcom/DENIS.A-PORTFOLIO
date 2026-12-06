@@ -77,7 +77,7 @@ export default function ScrollExpandShowcase() {
                 ) : (
                   <img
                     src={activeProject.image}
-                    alt={`${activeProject.project} — ${activeProject.category}`}
+                    alt={`${activeProject.project}, ${activeProject.category}`}
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     referrerPolicy="no-referrer"
                     onError={() =>
