@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '../components/SEO';
+import { cardWebpSrcSet } from '../lib/utils';
 
 const isVideoMedia = (url: string) =>
   typeof url === 'string' &&
@@ -168,13 +169,16 @@ function MediaFrame({
           : `Expand image ${imageIndex + 1} of ${imageTotal}: ${label}`
       }
     >
-      <img
-        src={src}
-        alt={label}
-        className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.015]"
-        loading="lazy"
-        onError={() => setFailed(true)}
-      />
+      <picture className="contents">
+        <source type="image/webp" srcSet={cardWebpSrcSet(src)} sizes="(min-width: 1280px) 1200px, 100vw" />
+        <img
+          src={src}
+          alt={label}
+          className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.015]"
+          loading="lazy"
+          onError={() => setFailed(true)}
+        />
+      </picture>
       <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
         <div className="px-4 py-2 rounded-full bg-black/80 backdrop-blur-md text-xs font-mono text-[#F4F4F0] flex items-center gap-2">
           <Maximize2 size={13} />
@@ -443,10 +447,9 @@ export default function ProjectDetail() {
                 <h2 className="text-xs font-mono uppercase tracking-[0.2em] text-premium-gold font-medium shrink-0">
                   {language === 'es' ? 'Entregables' : 'Deliverables'}
                 </h2>
-                <ul className="flex flex-wrap items-center gap-y-2 gap-x-5 text-sm text-white/85">
+                <ul className="flex flex-wrap items-center gap-y-2 gap-x-7 text-sm text-white/85">
                   {project.deliverables.map((item, i) => (
                     <li key={i} className="flex items-center gap-5">
-                      {i > 0 && <span aria-hidden="true" className="h-3.5 w-px bg-white/20" />}
                       <span>{item}</span>
                     </li>
                   ))}
@@ -660,11 +663,9 @@ export default function ProjectDetail() {
                     <div className="text-2xl sm:text-3xl font-display font-semibold text-[#F4F4F0] group-hover:text-white transition-colors truncate">
                       {nextProject.project}
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-white/60 mt-1.5">
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm text-white/60 mt-1.5">
                       <span>{nextProject.client}</span>
-                      <span aria-hidden="true" className="h-3 w-px bg-white/20" />
                       <span>{nextProject.category}</span>
-                      <span aria-hidden="true" className="h-3 w-px bg-white/20" />
                       <span className="font-mono tabular-nums">{nextProject.year}</span>
                     </div>
                   </div>

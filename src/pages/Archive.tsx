@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '../components/SEO';
+import { cardWebpSrcSet } from '../lib/utils';
 
 type FilterKey = 'all' | 'branding' | 'video-social';
 
@@ -123,12 +124,15 @@ export default function Archive() {
                   className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-2xl"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden rounded-2xl [corner-shape:squircle] bg-[#09090C] ring-1 ring-white/[0.1] group-hover:ring-white/30 transition-all duration-300">
-                    <img
-                      src={project.image}
-                      alt={`${project.project}, ${project.category}`}
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
-                      loading="lazy"
-                    />
+                    <picture className="contents">
+                      <source type="image/webp" srcSet={cardWebpSrcSet(project.image)} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+                      <img
+                        src={project.image}
+                        alt={`${project.project}, ${project.category}`}
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                        loading="lazy"
+                      />
+                    </picture>
                     {/v[ií]deo|motion/i.test(project.category) && (
                       <div className="absolute top-3 right-3 flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-[#F4F4F0] bg-black/70 backdrop-blur-md px-3 py-1 rounded-full">
                         <Play size={10} className="fill-current" />
