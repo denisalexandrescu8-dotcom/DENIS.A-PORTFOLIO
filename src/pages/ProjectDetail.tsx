@@ -12,6 +12,13 @@ const isVideoMedia = (url: string) =>
 const isVideoFile = (url: string) =>
   typeof url === 'string' && /\.(mp4|webm|ogg|mov)$/i.test(url);
 
+// Self-hosted videos ship with a poster frame next to them (same name, .jpg).
+const posterFor = (url: string) => url.replace(/\.(mp4|webm|ogg|mov)$/i, '.jpg');
+// Files named "*-loop.mp4" are short silent loops: they play on their own.
+const isLoopFile = (url: string) => /-loop\.(mp4|webm)$/i.test(url);
+const absoluteUrl = (url: string) =>
+  url.startsWith('/') ? `https://denisalexandrescu.com${url}` : url;
+
 export default function ProjectDetail() {
   const { id } = useParams();
   const { content, language } = useLanguage();
@@ -92,7 +99,7 @@ export default function ProjectDetail() {
       language === 'es'
         ? `${project.project}: ${project.category} para ${project.client}`
         : `${project.project}: ${project.category} for ${project.client}`,
-    image: project.image,
+    image: absoluteUrl(project.image),
     creator: {
       '@type': 'Person',
       name: 'Denis Alexandrescu',
@@ -114,7 +121,7 @@ export default function ProjectDetail() {
             ? `${project.description} Proyecto de ${project.category} por Denis Alexandrescu.`
             : `${project.description} ${project.category} project by Denis Alexandrescu.`
         }
-        image={project.image}
+        image={absoluteUrl(project.image)}
         url={`https://denisalexandrescu.com/project/${project.id}`}
         type="article"
         jsonLd={projectJsonLd}
@@ -272,14 +279,28 @@ export default function ProjectDetail() {
                       }`}
                     >
                       {isFile ? (
-                        <video
-                          src={mediaSrc}
-                          className="w-full h-auto block"
-                          controls
-                          playsInline
-                          preload="metadata"
-                          title={`${project.project} video ${index + 1}`}
-                        />
+                        isLoopFile(mediaSrc) ? (
+                          <video
+                            src={mediaSrc}
+                            poster={posterFor(mediaSrc)}
+                            className="w-full h-auto block"
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            title={`${project.project} video ${index + 1}`}
+                          />
+                        ) : (
+                          <video
+                            src={mediaSrc}
+                            poster={posterFor(mediaSrc)}
+                            className="w-full h-auto block"
+                            controls
+                            playsInline
+                            preload="none"
+                            title={`${project.project} video ${index + 1}`}
+                          />
+                        )
                       ) : isVideo ? (
                         <div className="w-full h-full aspect-video">
                           <iframe
