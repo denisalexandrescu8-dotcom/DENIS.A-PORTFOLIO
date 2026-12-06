@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, X, Maximize2, ChevronLeft, ChevronRight, Play } from 'lucide-react';
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, X, Maximize2, ChevronLeft, ChevronRight, Play, Volume2, VolumeX } from 'lucide-react';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '../components/SEO';
@@ -19,11 +19,175 @@ const isLoopFile = (url: string) => /-loop\.(mp4|webm)$/i.test(url);
 const absoluteUrl = (url: string) =>
   url.startsWith('/') ? `https://denisalexandrescu.com${url}` : url;
 
+// Superellipse corners where the browser supports them, regular radius elsewhere.
+const SQUIRCLE = '[corner-shape:squircle]';
+
+type SectionItem = { src: string; caption?: string };
+type Section = {
+  title: string;
+  text?: string;
+  layout: 'wide' | 'grid' | 'phones';
+  columns?: number;
+  items: SectionItem[];
+};
+
+// Only one phone plays with sound at a time.
+const UNMUTE_EVENT = 'project-phone-unmute';
+
+function PhoneVideo({ src, label, lang }: { src: string; label: string; lang: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+          video.muted = true;
+          setMuted(true);
+        }
+      },
+      { threshold: 0.5 }
+    );
+    observer.observe(video);
+    const onOtherUnmute = (e: Event) => {
+      if ((e as CustomEvent).detail !== src) {
+        video.muted = true;
+        setMuted(true);
+      }
+    };
+    window.addEventListener(UNMUTE_EVENT, onOtherUnmute);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener(UNMUTE_EVENT, onOtherUnmute);
+    };
+  }, [src]);
+
+  const toggleSound = () => {
+    const video = ref.current;
+    if (!video) return;
+    const next = !video.muted;
+    video.muted = next;
+    setMuted(next);
+    if (!next) {
+      window.dispatchEvent(new CustomEvent(UNMUTE_EVENT, { detail: src }));
+      video.play().catch(() => {});
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={toggleSound}
+      className={`relative block w-full aspect-[9/19.5] p-[7px] bg-[#16161A] rounded-[2.6rem] ${SQUIRCLE} ring-1 ring-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.7)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold group`}
+      aria-label={
+        lang === 'es'
+          ? `${label}: ${muted ? 'activar sonido' : 'silenciar'}`
+          : `${label}: ${muted ? 'turn sound on' : 'mute'}`
+      }
+    >
+      <div className={`relative w-full h-full overflow-hidden rounded-[2.2rem] ${SQUIRCLE} bg-black`}>
+        <video
+          ref={ref}
+          src={src}
+          poster={posterFor(src)}
+          className="absolute inset-0 w-full h-full object-cover"
+          muted
+          loop
+          playsInline
+          preload="none"
+          title={label}
+        />
+        <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-[30%] h-[3.2%] rounded-full bg-black" />
+        <div className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-black/65 backdrop-blur-md flex items-center justify-center text-[#F4F4F0] opacity-80 group-hover:opacity-100 transition-opacity">
+          {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+        </div>
+      </div>
+    </button>
+  );
+}
+
+function MediaFrame({
+  src,
+  label,
+  lang,
+  onOpen,
+  imageIndex,
+  imageTotal,
+  className = '',
+}: {
+  src: string;
+  label: string;
+  lang: string;
+  onOpen: () => void;
+  imageIndex: number;
+  imageTotal: number;
+  className?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  const frame = `relative w-full overflow-hidden rounded-2xl ${SQUIRCLE} ring-1 ring-white/[0.1] bg-[#09090C] shadow-[0_24px_70px_rgba(0,0,0,0.55)] ${className}`;
+
+  if (isVideoFile(src)) {
+    return (
+      <div className={frame}>
+        {isLoopFile(src) ? (
+          <video src={src} poster={posterFor(src)} className="w-full h-auto block" autoPlay muted loop playsInline title={label} />
+        ) : (
+          <video src={src} poster={posterFor(src)} className="w-full h-auto block" controls playsInline preload="none" title={label} />
+        )}
+      </div>
+    );
+  }
+
+  if (failed) {
+    return (
+      <div className={`${frame} aspect-[4/3] flex items-center justify-center text-xs font-mono text-white/40 p-6`}>
+        {label}
+      </div>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className={`${frame} block cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold`}
+      aria-label={
+        lang === 'es'
+          ? `Ampliar imagen ${imageIndex + 1} de ${imageTotal}: ${label}`
+          : `Expand image ${imageIndex + 1} of ${imageTotal}: ${label}`
+      }
+    >
+      <img
+        src={src}
+        alt={label}
+        className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.015]"
+        loading="lazy"
+        onError={() => setFailed(true)}
+      />
+      <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+        <div className="px-4 py-2 rounded-full bg-black/80 backdrop-blur-md text-xs font-mono text-[#F4F4F0] flex items-center gap-2">
+          <Maximize2 size={13} />
+          <span>{lang === 'es' ? 'Ampliar' : 'Expand'}</span>
+        </div>
+      </div>
+    </button>
+  );
+}
+
+function Caption({ text }: { text?: string }) {
+  if (!text) return null;
+  return <p className="mt-3 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-white/50">{text}</p>;
+}
+
 export default function ProjectDetail() {
   const { id } = useParams();
   const { content, language } = useLanguage();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const projects = content.archive.projects;
   const projectIndex = projects.findIndex((p) => p.id === id);
@@ -33,10 +197,22 @@ export default function ProjectDetail() {
       ? projects[(projectIndex + 1) % projects.length]
       : null;
 
+  const projectAny = project as any;
+  const hero: string | undefined = projectAny?.hero;
+  const sections: Section[] = Array.isArray(projectAny?.sections) ? projectAny.sections : [];
+
+  // Every still image on the page, in reading order, for the lightbox.
   const imageItems = useMemo(() => {
-    if (!project?.gallery) return [];
-    return project.gallery.filter((src) => !isVideoMedia(src));
-  }, [project]);
+    if (!project) return [];
+    const list: string[] = [];
+    const add = (src?: string) => {
+      if (src && !isVideoMedia(src) && !list.includes(src)) list.push(src);
+    };
+    add(hero);
+    if (sections.length > 0) sections.forEach((s) => s.items.forEach((i) => add(i.src)));
+    else project.gallery?.forEach((src) => add(src));
+    return list;
+  }, [project, hero, sections]);
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
@@ -71,14 +247,12 @@ export default function ProjectDetail() {
 
   useEffect(() => {
     setLightboxIndex(null);
-    setFailedImages({});
   }, [id]);
 
   if (!project) {
     return <Navigate to="/archive" replace />;
   }
 
-  const projectAny = project as any;
   const startingPoint = projectAny.startingPoint;
   const execution = projectAny.execution;
   const hasNarrative = Boolean(startingPoint || execution);
@@ -91,6 +265,8 @@ export default function ProjectDetail() {
         : nextProject.gallery?.find((src) => !isVideoMedia(src)) || null)
     : null;
 
+  const shareImage = !isVideoMedia(project.image) ? project.image : hero && !isVideoMedia(hero) ? hero : project.image;
+
   const projectJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
@@ -99,7 +275,7 @@ export default function ProjectDetail() {
       language === 'es'
         ? `${project.project}: ${project.category} para ${project.client}`
         : `${project.project}: ${project.category} for ${project.client}`,
-    image: absoluteUrl(project.image),
+    image: absoluteUrl(shareImage),
     creator: {
       '@type': 'Person',
       name: 'Denis Alexandrescu',
@@ -110,7 +286,17 @@ export default function ProjectDetail() {
     description: project.description,
   };
 
+  const openImage = (src: string) => {
+    const idx = imageItems.indexOf(src);
+    if (idx >= 0) setLightboxIndex(idx);
+  };
+
   const activeLightboxSrc = lightboxIndex !== null ? imageItems[lightboxIndex] : null;
+  const label = (caption: string | undefined, n: number) =>
+    caption ? `${project.project}: ${caption}` : `${project.project} (${n})`;
+
+  const gridCols = (cols = 2) =>
+    cols >= 3 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1 md:grid-cols-2';
 
   return (
     <>
@@ -121,7 +307,7 @@ export default function ProjectDetail() {
             ? `${project.description} Proyecto de ${project.category} por Denis Alexandrescu.`
             : `${project.description} ${project.category} project by Denis Alexandrescu.`
         }
-        image={absoluteUrl(project.image)}
+        image={absoluteUrl(shareImage)}
         url={`https://denisalexandrescu.com/project/${project.id}`}
         type="article"
         jsonLd={projectJsonLd}
@@ -140,9 +326,12 @@ export default function ProjectDetail() {
             </Link>
           </div>
 
-          {/* Project Title & Bajada */}
-          <div className="max-w-4xl mb-12">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-semibold mb-5 leading-[1.03] text-[#F4F4F0]">
+          {/* Title */}
+          <div className="max-w-4xl mb-10 sm:mb-12">
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-white/50 mb-4">
+              {project.client}, {project.year}
+            </div>
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-display font-semibold mb-5 leading-[1.02] text-[#F4F4F0]">
               {project.project}
             </h1>
             <p className="text-lg sm:text-xl text-white/75 font-light leading-relaxed max-w-3xl">
@@ -150,61 +339,67 @@ export default function ProjectDetail() {
             </p>
           </div>
 
-          {/* Open 4-Column Architectural Metadata Strip (Zero Closed Boxes) */}
+          {/* Hero */}
+          {hero && (
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="mb-14 sm:mb-16"
+            >
+              <MediaFrame
+                src={hero}
+                label={label(undefined, 0)}
+                lang={language}
+                onOpen={() => openImage(hero)}
+                imageIndex={imageItems.indexOf(hero)}
+                imageTotal={imageItems.length}
+                className="rounded-3xl"
+              />
+            </motion.div>
+          )}
+
+          {/* Metadata strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 py-7 border-y border-white/[0.12] mb-16">
             <div>
               <div className="text-[11px] font-mono uppercase tracking-wider text-white/45 mb-1.5">
                 {language === 'es' ? 'Año' : 'Year'}
               </div>
-              <div className="text-sm sm:text-base font-mono text-[#F4F4F0] tabular-nums">
-                {project.year}
-              </div>
+              <div className="text-sm sm:text-base font-mono text-[#F4F4F0] tabular-nums">{project.year}</div>
             </div>
             <div>
               <div className="text-[11px] font-mono uppercase tracking-wider text-white/45 mb-1.5">
                 {language === 'es' ? 'Categoría' : 'Category'}
               </div>
-              <div className="text-sm sm:text-base text-[#F4F4F0]">
-                {project.category}
-              </div>
+              <div className="text-sm sm:text-base text-[#F4F4F0]">{project.category}</div>
             </div>
             <div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-white/45 mb-1.5">
-                {content.ui.client}
-              </div>
-              <div className="text-sm sm:text-base text-[#F4F4F0]">
-                {project.client}
-              </div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-white/45 mb-1.5">{content.ui.client}</div>
+              <div className="text-sm sm:text-base text-[#F4F4F0]">{project.client}</div>
             </div>
             <div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-white/45 mb-1.5">
-                {content.ui.role}
-              </div>
-              <div className="text-sm sm:text-base text-[#F4F4F0]">
-                {project.role}
-              </div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-white/45 mb-1.5">{content.ui.role}</div>
+              <div className="text-sm sm:text-base text-[#F4F4F0]">{project.role}</div>
             </div>
           </div>
 
-          {/* Open Editorial Case Study Narrative + Unboxed Sticky Deliverables */}
+          {/* Narrative + deliverables */}
           {hasNarrative ? (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 mb-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 mb-24">
               <div className="lg:col-span-8 space-y-10">
                 {startingPoint && (
                   <div className="space-y-3">
                     <h2 className="text-xs font-mono uppercase tracking-[0.2em] text-premium-gold font-medium">
-                      {language === 'es' ? 'EL PUNTO DE PARTIDA' : 'THE STARTING POINT'}
+                      {language === 'es' ? 'El punto de partida' : 'The starting point'}
                     </h2>
-                    <p className="text-white/85 leading-relaxed text-base md:text-lg font-light max-w-[65ch]">
-                      {startingPoint}
-                    </p>
+                    <p className="text-white/85 leading-relaxed text-base md:text-lg font-light max-w-[65ch]">{startingPoint}</p>
                   </div>
                 )}
 
                 {execution && (
                   <div className="space-y-3">
                     <h2 className="text-xs font-mono uppercase tracking-[0.2em] text-premium-gold font-medium">
-                      {language === 'es' ? 'CRITERIO Y EJECUCIÓN' : 'CRITERIA AND EXECUTION'}
+                      {language === 'es' ? 'Criterio y ejecución' : 'Criteria and execution'}
                     </h2>
                     <div className="space-y-5 text-white/85 leading-relaxed text-base md:text-lg font-light max-w-[65ch]">
                       {Array.isArray(execution) ? (
@@ -221,14 +416,11 @@ export default function ProjectDetail() {
                 {project.deliverables && project.deliverables.length > 0 && (
                   <div className="pt-6 border-t border-[#F4F4F0]/50 lg:sticky lg:top-28 space-y-5">
                     <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-premium-gold font-medium">
-                      {language === 'es' ? 'ENTREGABLES' : 'DELIVERABLES'}
+                      {language === 'es' ? 'Entregables' : 'Deliverables'}
                     </h3>
                     <ul className="space-y-3">
                       {project.deliverables.map((item, i) => (
-                        <li
-                          key={i}
-                          className="flex items-start gap-3 text-sm sm:text-[15px] text-white/90 font-light"
-                        >
+                        <li key={i} className="flex items-start gap-3 text-sm sm:text-[15px] text-white/90 font-light">
                           <span aria-hidden="true" className="w-3 h-px bg-premium-gold/75 shrink-0 mt-2.5" />
                           <span>{item}</span>
                         </li>
@@ -243,7 +435,7 @@ export default function ProjectDetail() {
             project.deliverables.length > 0 && (
               <div className="mb-16 pb-8 border-b border-white/10 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
                 <h2 className="text-xs font-mono uppercase tracking-[0.2em] text-premium-gold font-medium shrink-0">
-                  {language === 'es' ? 'ENTREGABLES' : 'DELIVERABLES'}
+                  {language === 'es' ? 'Entregables' : 'Deliverables'}
                 </h2>
                 <ul className="flex flex-wrap items-center gap-y-2 gap-x-5 text-sm text-white/85">
                   {project.deliverables.map((item, i) => (
@@ -257,102 +449,111 @@ export default function ProjectDetail() {
             )
           )}
 
-          {/* Gallery Section with Sculptural Soft Corners */}
-          {project.gallery && project.gallery.length > 0 && (
-            <div className="mb-24">
-              <div className="columns-1 md:columns-2 gap-7 space-y-7">
-                {project.gallery.map((mediaSrc, index) => {
-                  const isVideo = isVideoMedia(mediaSrc);
-                  const isFile = isVideo && isVideoFile(mediaSrc);
-                  const imageIdx = isVideo ? -1 : imageItems.indexOf(mediaSrc);
-                  const hasFailed = failedImages[mediaSrc];
+          {/* Sections */}
+          {sections.length > 0 ? (
+            <div className="space-y-24 sm:space-y-28 mb-28">
+              {sections.map((section, sIdx) => (
+                <motion.section
+                  key={sIdx}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-80px' }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-16 mb-8 sm:mb-10 pt-7 border-t border-white/[0.12]">
+                    <div className="lg:col-span-5 flex items-baseline gap-4">
+                      <span className="text-xs font-mono text-white/40 tabular-nums">
+                        {String(sIdx + 1).padStart(2, '0')}
+                      </span>
+                      <h2 className="text-2xl sm:text-3xl font-display font-semibold text-[#F4F4F0]">{section.title}</h2>
+                    </div>
+                    {section.text && (
+                      <p className="lg:col-span-7 text-white/70 font-light text-base sm:text-lg leading-relaxed max-w-[60ch]">
+                        {section.text}
+                      </p>
+                    )}
+                  </div>
 
-                  return (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, y: 14 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: '-60px' }}
-                      transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.2) }}
-                      className={`relative break-inside-avoid w-full rounded-2xl overflow-hidden ring-1 ring-white/[0.1] bg-[#09090C] flex items-center justify-center group hover:ring-white/30 shadow-[0_24px_70px_rgba(0,0,0,0.6)] transition-all duration-300 ${
-                        isVideo && !isFile ? 'aspect-video' : ''
-                      }`}
-                    >
-                      {isFile ? (
-                        isLoopFile(mediaSrc) ? (
-                          <video
-                            src={mediaSrc}
-                            poster={posterFor(mediaSrc)}
-                            className="w-full h-auto block"
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            title={`${project.project} video ${index + 1}`}
+                  {section.layout === 'phones' ? (
+                    <div className="-mx-5 sm:mx-0 px-5 sm:px-0 overflow-x-auto sm:overflow-visible snap-x snap-mandatory [scrollbar-width:none]">
+                      <div className="flex sm:justify-center gap-5 sm:gap-8 lg:gap-10 w-max sm:w-auto">
+                        {section.items.map((item, i) => (
+                          <figure key={item.src} className="snap-center shrink-0 w-[62vw] max-w-[260px] sm:w-[220px] lg:w-[250px]">
+                            {isVideoFile(item.src) ? (
+                              <PhoneVideo src={item.src} label={label(item.caption, i + 1)} lang={language} />
+                            ) : (
+                              <MediaFrame
+                                src={item.src}
+                                label={label(item.caption, i + 1)}
+                                lang={language}
+                                onOpen={() => openImage(item.src)}
+                                imageIndex={imageItems.indexOf(item.src)}
+                                imageTotal={imageItems.length}
+                              />
+                            )}
+                            <figcaption>
+                              <Caption text={item.caption} />
+                            </figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className={section.layout === 'wide' ? 'space-y-10' : `grid ${gridCols(section.columns)} gap-6 sm:gap-7 items-start`}>
+                      {section.items.map((item, i) => (
+                        <figure key={item.src}>
+                          <MediaFrame
+                            src={item.src}
+                            label={label(item.caption, i + 1)}
+                            lang={language}
+                            onOpen={() => openImage(item.src)}
+                            imageIndex={imageItems.indexOf(item.src)}
+                            imageTotal={imageItems.length}
                           />
-                        ) : (
-                          <video
-                            src={mediaSrc}
-                            poster={posterFor(mediaSrc)}
-                            className="w-full h-auto block"
-                            controls
-                            playsInline
-                            preload="none"
-                            title={`${project.project} video ${index + 1}`}
-                          />
-                        )
-                      ) : isVideo ? (
-                        <div className="w-full h-full aspect-video">
-                          <iframe
-                            src={mediaSrc}
-                            className="w-full h-full border-0"
-                            allow="autoplay; fullscreen; picture-in-picture"
-                            allowFullScreen
-                            loading="lazy"
-                            title={`${project.project} video ${index + 1}`}
-                          />
-                        </div>
-                      ) : hasFailed ? (
-                        <div className="w-full aspect-[4/3] bg-[#0B0B0D] flex items-center justify-center text-xs font-mono text-white/40 p-6">
-                          {project.project}
-                        </div>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => imageIdx >= 0 && setLightboxIndex(imageIdx)}
-                          className="relative w-full block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
-                          aria-label={
-                            language === 'es'
-                              ? `Ampliar imagen ${imageIdx + 1} de ${imageItems.length}`
-                              : `Expand image ${imageIdx + 1} of ${imageItems.length}`
-                          }
-                        >
-                          <img
-                            src={mediaSrc}
-                            alt={`${project.project} — ${project.category} (${index + 1})`}
-                            className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                            loading="lazy"
-                            referrerPolicy="no-referrer"
-                            onError={() =>
-                              setFailedImages((prev) => ({ ...prev, [mediaSrc]: true }))
-                            }
-                          />
-                          <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                            <div className="px-4 py-2 rounded-full bg-black/80 backdrop-blur-md text-xs font-mono text-[#F4F4F0] flex items-center gap-2">
-                              <Maximize2 size={13} />
-                              <span>{language === 'es' ? 'Ampliar' : 'Expand'}</span>
-                            </div>
-                          </div>
-                        </button>
-                      )}
-                    </motion.div>
-                  );
-                })}
-              </div>
+                          <figcaption>
+                            <Caption text={item.caption} />
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  )}
+                </motion.section>
+              ))}
             </div>
+          ) : (
+            project.gallery &&
+            project.gallery.length > 0 && (
+              <div className="mb-24 columns-1 md:columns-2 gap-7 space-y-7">
+                {project.gallery.map((mediaSrc, index) =>
+                  isVideoMedia(mediaSrc) && !isVideoFile(mediaSrc) ? (
+                    <div key={index} className={`break-inside-avoid aspect-video rounded-2xl ${SQUIRCLE} overflow-hidden ring-1 ring-white/[0.1]`}>
+                      <iframe
+                        src={mediaSrc}
+                        className="w-full h-full border-0"
+                        allow="fullscreen; picture-in-picture"
+                        allowFullScreen
+                        loading="lazy"
+                        title={`${project.project} video ${index + 1}`}
+                      />
+                    </div>
+                  ) : (
+                    <div key={index} className="break-inside-avoid">
+                      <MediaFrame
+                        src={mediaSrc}
+                        label={label(undefined, index + 1)}
+                        lang={language}
+                        onOpen={() => openImage(mediaSrc)}
+                        imageIndex={imageItems.indexOf(mediaSrc)}
+                        imageTotal={imageItems.length}
+                      />
+                    </div>
+                  )
+                )}
+              </div>
+            )
           )}
 
-          {/* Fullscreen Lightbox Modal */}
+          {/* Lightbox */}
           <AnimatePresence>
             {activeLightboxSrc && lightboxIndex !== null && (
               <motion.div
@@ -413,21 +614,20 @@ export default function ProjectDetail() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.16 }}
-                  className="max-w-5xl max-h-[85vh] flex items-center justify-center px-10 sm:px-16"
+                  className="max-w-6xl max-h-[85vh] flex items-center justify-center px-10 sm:px-16"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <img
                     src={activeLightboxSrc}
                     alt={`${project.project} (${lightboxIndex + 1}/${imageItems.length})`}
-                    className="max-w-full max-h-[82vh] object-contain rounded-xl ring-1 ring-white/15"
-                    referrerPolicy="no-referrer"
+                    className={`max-w-full max-h-[82vh] object-contain rounded-xl ${SQUIRCLE} ring-1 ring-white/15`}
                   />
                 </motion.div>
               </motion.div>
             )}
           </AnimatePresence>
 
-          {/* Open Editorial Next Project Continuity Banner (Zero Box Wrapper) */}
+          {/* Next project */}
           {nextProject && (
             <div className="mb-16 pt-10 border-t border-white/[0.12]">
               <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-white/50 mb-5">
@@ -438,14 +638,13 @@ export default function ProjectDetail() {
                 className="group flex flex-col sm:flex-row sm:items-center justify-between gap-6 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-xl"
               >
                 <div className="flex items-center gap-6 min-w-0">
-                  <div className="w-28 h-18 sm:w-36 sm:h-22 rounded-xl overflow-hidden ring-1 ring-white/15 bg-[#0B0B0D] shrink-0 flex items-center justify-center">
+                  <div className={`w-28 h-18 sm:w-36 sm:h-22 rounded-xl ${SQUIRCLE} overflow-hidden ring-1 ring-white/15 bg-[#0B0B0D] shrink-0 flex items-center justify-center`}>
                     {nextProjectThumb ? (
                       <img
                         src={nextProjectThumb}
                         alt={nextProject.project}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
-                        referrerPolicy="no-referrer"
                       />
                     ) : (
                       <Play size={16} className="text-premium-gold fill-current" />
@@ -467,24 +666,19 @@ export default function ProjectDetail() {
 
                 <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white/75 group-hover:text-[#F4F4F0] transition-colors shrink-0">
                   <span>{language === 'es' ? 'Ver proyecto' : 'View Project'}</span>
-                  <ArrowUpRight
-                    size={17}
-                    className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                  />
+                  <ArrowUpRight size={17} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </span>
               </Link>
             </div>
           )}
 
-          {/* Contextual Closing CTA */}
+          {/* Closing CTA */}
           <div className="pt-12 border-t border-white/[0.12] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-xl">
               <h3 className="text-2xl md:text-3xl font-display font-semibold text-[#F4F4F0] mb-2">
                 {content.projectDetailClosing.title}
               </h3>
-              <p className="text-white/75 font-light text-base">
-                {content.projectDetailClosing.subtitle}
-              </p>
+              <p className="text-white/75 font-light text-base">{content.projectDetailClosing.subtitle}</p>
             </div>
             <div className="flex flex-wrap items-center gap-5">
               <Link
