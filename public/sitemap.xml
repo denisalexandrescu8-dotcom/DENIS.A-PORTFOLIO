@@ -16,6 +16,12 @@
 
   <!-- Project Case Studies -->
   <url>
+    <loc>https://denisalexandrescu.com/project/tabletop-creator</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://denisalexandrescu.com/project/arcade-shangoclub</loc>
     <lastmod>2026-04-26</lastmod>
     <changefreq>monthly</changefreq>
