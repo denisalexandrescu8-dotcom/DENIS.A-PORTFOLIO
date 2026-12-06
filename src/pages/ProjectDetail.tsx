@@ -691,7 +691,7 @@ export default function ProjectDetail() {
               <Link
                 to="/#contact"
                 state={{ preselectedServiceIndex: contextualServiceIndex }}
-                className="group inline-flex items-center justify-center gap-2 h-12 px-7 bg-premium-gold text-[#050505] hover:bg-[#D8FF70] transition-all rounded-full font-display font-semibold text-sm tracking-tight shadow-[0_12px_40px_rgba(200,255,62,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+                className="group inline-flex items-center justify-center gap-2 h-12 px-7 bg-premium-gold text-[#050505] hover:bg-[#76A8FF] transition-all rounded-full font-display font-semibold text-sm tracking-tight shadow-[0_12px_40px_rgba(76,141,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
               >
                 <span>{content.projectDetailClosing.primaryCta}</span>
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
