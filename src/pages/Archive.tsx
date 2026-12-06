@@ -1,9 +1,8 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { ProjectShowcase } from '../components/ui/project-showcase';
 import SEO from '../components/SEO';
 
 type FilterKey = 'all' | 'branding' | 'video-social';
@@ -111,7 +110,54 @@ export default function Archive() {
             })}
           </div>
 
-          <ProjectShowcase projects={filteredProjects} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+            {filteredProjects.map((project, index) => (
+              <motion.article
+                key={`${activeFilter}-${project.id}`}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.3), ease: [0.16, 1, 0.3, 1] }}
+              >
+                <Link
+                  to={`/project/${project.id}`}
+                  className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-2xl"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl [corner-shape:squircle] bg-[#09090C] ring-1 ring-white/[0.1] group-hover:ring-white/30 transition-all duration-300">
+                    <img
+                      src={project.image}
+                      alt={`${project.project}, ${project.category}`}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                      loading="lazy"
+                    />
+                    {/v[ií]deo|motion/i.test(project.category) && (
+                      <div className="absolute top-3 right-3 flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-[#F4F4F0] bg-black/70 backdrop-blur-md px-3 py-1 rounded-full">
+                        <Play size={10} className="fill-current" />
+                        <span>Video</span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="pt-4 flex items-baseline justify-between gap-4">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <h2 className="text-lg sm:text-xl font-display font-semibold text-[#F4F4F0] truncate">
+                          {project.project}
+                        </h2>
+                        <ArrowUpRight
+                          size={16}
+                          className="text-[#F4F4F0] opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
+                        />
+                      </div>
+                      <p className="mt-1 text-sm text-white/65 font-light truncate">
+                        {project.client !== project.project ? `${project.client}, ` : ''}
+                        {project.category}
+                      </p>
+                    </div>
+                    <span className="text-xs font-mono text-white/60 tabular-nums shrink-0">{project.year}</span>
+                  </div>
+                </Link>
+              </motion.article>
+            ))}
+          </div>
         </div>
       </section>
     </>

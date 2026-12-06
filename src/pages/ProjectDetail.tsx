@@ -151,7 +151,7 @@ function MediaFrame({
 
   if (failed) {
     return (
-      <div className={`${frame} aspect-[4/3] flex items-center justify-center text-xs font-mono text-white/40 p-6`}>
+      <div className={`${frame} aspect-[4/3] flex items-center justify-center text-xs font-mono text-white/60 p-6`}>
         {label}
       </div>
     );
@@ -187,7 +187,7 @@ function MediaFrame({
 
 function Caption({ text }: { text?: string }) {
   if (!text) return null;
-  return <p className="mt-3 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-white/50">{text}</p>;
+  return <p className="mt-3 text-xs sm:text-xs font-mono uppercase tracking-wider text-white/60">{text}</p>;
 }
 
 export default function ProjectDetail() {
@@ -271,12 +271,12 @@ export default function ProjectDetail() {
         : nextProject.gallery?.find((src) => !isVideoMedia(src)) || null)
     : null;
 
-  const shareImage = !isVideoMedia(project.image) ? project.image : hero && !isVideoMedia(hero) ? hero : project.image;
+  const shareImage = project.share ? project.share : !isVideoMedia(project.image) ? project.image : hero && !isVideoMedia(hero) ? hero : project.image;
 
   const projectJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
-    name: `${project.project} - ${project.client}`,
+    name: project.client !== project.project ? `${project.project}, ${project.client}` : project.project,
     headline:
       language === 'es'
         ? `${project.project}: ${project.category} para ${project.client}`
@@ -307,7 +307,7 @@ export default function ProjectDetail() {
   return (
     <>
       <SEO
-        title={`${project.project} (${project.client}) | Denis Alexandrescu`}
+        title={`${project.project}${project.client !== project.project ? ` (${project.client})` : ''} | Denis Alexandrescu`}
         description={
           language === 'es'
             ? `${project.description} Proyecto de ${project.category} por Denis Alexandrescu.`
@@ -334,8 +334,8 @@ export default function ProjectDetail() {
 
           {/* Title */}
           <div className="max-w-4xl mb-10 sm:mb-12">
-            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-white/50 mb-4">
-              {project.client}, {project.year}
+            <div className="text-xs font-mono uppercase tracking-[0.2em] text-white/60 mb-4">
+              {project.client !== project.project ? project.client : project.category}, {project.year}
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-display font-semibold mb-5 leading-[1.02] text-[#F4F4F0]">
               {project.project}
@@ -368,23 +368,23 @@ export default function ProjectDetail() {
           {/* Metadata strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 py-7 border-y border-white/[0.12] mb-16">
             <div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-white/45 mb-1.5">
+              <div className="text-xs font-mono uppercase tracking-wider text-white/60 mb-1.5">
                 {language === 'es' ? 'Año' : 'Year'}
               </div>
               <div className="text-sm sm:text-base font-mono text-[#F4F4F0] tabular-nums">{project.year}</div>
             </div>
             <div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-white/45 mb-1.5">
+              <div className="text-xs font-mono uppercase tracking-wider text-white/60 mb-1.5">
                 {language === 'es' ? 'Categoría' : 'Category'}
               </div>
               <div className="text-sm sm:text-base text-[#F4F4F0]">{project.category}</div>
             </div>
             <div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-white/45 mb-1.5">{content.ui.client}</div>
+              <div className="text-xs font-mono uppercase tracking-wider text-white/60 mb-1.5">{content.ui.client}</div>
               <div className="text-sm sm:text-base text-[#F4F4F0]">{project.client}</div>
             </div>
             <div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-white/45 mb-1.5">{content.ui.role}</div>
+              <div className="text-xs font-mono uppercase tracking-wider text-white/60 mb-1.5">{content.ui.role}</div>
               <div className="text-sm sm:text-base text-[#F4F4F0]">{project.role}</div>
             </div>
           </div>
@@ -468,7 +468,7 @@ export default function ProjectDetail() {
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-16 mb-8 sm:mb-10 pt-7 border-t border-white/[0.12]">
                     <div className="lg:col-span-5 flex items-baseline gap-4">
-                      <span className="text-xs font-mono text-white/40 tabular-nums">
+                      <span className="text-xs font-mono text-white/60 tabular-nums">
                         {String(sIdx + 1).padStart(2, '0')}
                       </span>
                       <h2 className="text-2xl sm:text-3xl font-display font-semibold text-[#F4F4F0]">{section.title}</h2>
@@ -636,7 +636,7 @@ export default function ProjectDetail() {
           {/* Next project */}
           {nextProject && (
             <div className="mb-16 pt-10 border-t border-white/[0.12]">
-              <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-white/50 mb-5">
+              <div className="text-xs font-mono uppercase tracking-[0.2em] text-white/60 mb-5">
                 {language === 'es' ? 'Siguiente proyecto' : 'Next Project'}
               </div>
               <Link
