@@ -230,7 +230,7 @@
         "client": "Tabletop Creator",
         "project": "Tabletop Creator",
         "category": "Edición de vídeo y motion graphics",
-        "image": "/projects/tabletop-creator/cover.jpg",
+        "image": "/projects/tabletop-creator/thumb.jpg",
         "hero": "/projects/tabletop-creator/trailer.mp4",
         "gallery": [
           "/projects/tabletop-creator/trailer.mp4",
@@ -333,12 +333,16 @@
         "client": "Anna Language Coaching",
         "project": "Anna Language Coaching",
         "category": "Branding",
-        "image": "/projects/creator-pro-assets/cover.jpg",
-        "hero": "/projects/creator-pro-assets/cover.jpg",
+        "image": "/projects/creator-pro-assets/thumb.jpg",
+        "hero": "/projects/creator-pro-assets/thumb.jpg",
         "gallery": [
-          "/projects/creator-pro-assets/cover.jpg",
+          "/projects/creator-pro-assets/thumb.jpg",
           "/projects/creator-pro-assets/logo.png",
-          "/projects/creator-pro-assets/mockup-cards.jpg"
+          "/projects/creator-pro-assets/anna-logo-system.jpg",
+          "/projects/creator-pro-assets/anna-color-type.jpg",
+          "/projects/creator-pro-assets/anna-social.jpg",
+          "/projects/creator-pro-assets/anna-stationery.jpg",
+          "/projects/creator-pro-assets/anna-web.jpg"
         ],
         "sections": [
           {
@@ -354,14 +358,30 @@
             ]
           },
           {
-            "title": "Aplicación",
-            "text": "Maqueta de presentación: la marca aplicada a tarjetas de visita.",
+            "title": "Desarrollo de identidad",
+            "text": "Extensión del sistema a partir del logotipo: versiones, color, tipografía y aplicaciones en redes, papelería y web.",
             "layout": "wide",
             "columns": 1,
             "items": [
               {
-                "src": "/projects/creator-pro-assets/mockup-cards.jpg",
-                "caption": "Maqueta de tarjetas de visita"
+                "src": "/projects/creator-pro-assets/anna-logo-system.jpg",
+                "caption": "Sistema de logotipo"
+              },
+              {
+                "src": "/projects/creator-pro-assets/anna-color-type.jpg",
+                "caption": "Color y tipografía"
+              },
+              {
+                "src": "/projects/creator-pro-assets/anna-social.jpg",
+                "caption": "Redes sociales"
+              },
+              {
+                "src": "/projects/creator-pro-assets/anna-stationery.jpg",
+                "caption": "Papelería"
+              },
+              {
+                "src": "/projects/creator-pro-assets/anna-web.jpg",
+                "caption": "Web"
               }
             ]
           }
@@ -386,13 +406,15 @@
         "client": "L'Heure d'Or",
         "project": "L'Heure d'Or",
         "category": "Branding",
-        "image": "/projects/vanguard-campaign/cover.jpg",
-        "hero": "/projects/vanguard-campaign/cover.jpg",
+        "image": "/projects/vanguard-campaign/thumb.jpg",
+        "hero": "/projects/vanguard-campaign/thumb.jpg",
         "gallery": [
-          "/projects/vanguard-campaign/cover.jpg",
+          "/projects/vanguard-campaign/thumb.jpg",
           "/projects/vanguard-campaign/logo.png",
           "/projects/vanguard-campaign/brand-kit.jpg",
-          "/projects/vanguard-campaign/mockup-cards.jpg"
+          "/projects/vanguard-campaign/lheure-stationery.jpg",
+          "/projects/vanguard-campaign/lheure-social.jpg",
+          "/projects/vanguard-campaign/lheure-web.jpg"
         ],
         "sections": [
           {
@@ -412,14 +434,22 @@
             ]
           },
           {
-            "title": "Aplicación",
-            "text": "Maqueta de presentación: dos de las combinaciones aplicadas a tarjetas.",
+            "title": "Aplicaciones",
+            "text": "El sistema llevado a los puntos de contacto de la firma: papelería y certificado, redes sociales y web.",
             "layout": "wide",
             "columns": 1,
             "items": [
               {
-                "src": "/projects/vanguard-campaign/mockup-cards.jpg",
-                "caption": "Maqueta de tarjetas"
+                "src": "/projects/vanguard-campaign/lheure-stationery.jpg",
+                "caption": "Papelería y certificado de autenticidad"
+              },
+              {
+                "src": "/projects/vanguard-campaign/lheure-social.jpg",
+                "caption": "Redes sociales"
+              },
+              {
+                "src": "/projects/vanguard-campaign/lheure-web.jpg",
+                "caption": "Web"
               }
             ]
           }
@@ -444,10 +474,10 @@
         "client": "Templum Real Estate",
         "project": "Templum Real Estate",
         "category": "Contenido para redes sociales",
-        "image": "/projects/templum-social/cover.jpg",
-        "hero": "/projects/templum-social/cover.jpg",
+        "image": "/projects/templum-social/thumb.jpg",
+        "hero": "/projects/templum-social/thumb.jpg",
         "gallery": [
-          "/projects/templum-social/cover.jpg",
+          "/projects/templum-social/thumb.jpg",
           "/projects/templum-social/piso-valencia.mp4",
           "/projects/templum-social/duplex-campanar.mp4",
           "/projects/templum-social/piso-la-petxina.mp4"
@@ -493,10 +523,10 @@
         "client": "ShangoClub",
         "project": "ARCADE",
         "category": "Contenido para redes sociales",
-        "image": "/projects/arcade-shangoclub/cover.jpg",
-        "hero": "/projects/arcade-shangoclub/cover.jpg",
+        "image": "/projects/arcade-shangoclub/thumb.jpg",
+        "hero": "/projects/arcade-shangoclub/thumb.jpg",
         "gallery": [
-          "/projects/arcade-shangoclub/cover.jpg",
+          "/projects/arcade-shangoclub/thumb.jpg",
           "/projects/arcade-shangoclub/arcade-logo.png",
           "/projects/arcade-shangoclub/poster-feed.jpg",
           "/projects/arcade-shangoclub/poster-story.jpg",
@@ -593,16 +623,19 @@
         "client": "CONEF 2025",
         "project": "CONEF 2025",
         "category": "Branding",
-        "image": "/projects/conef-2025/event-stage.jpg",
-        "hero": "/projects/conef-2025/event-stage.jpg",
+        "image": "/projects/conef-2025/thumb.jpg",
+        "hero": "/projects/conef-2025/thumb.jpg",
         "gallery": [
-          "/projects/conef-2025/event-stage.jpg",
+          "/projects/conef-2025/thumb.jpg",
           "/projects/conef-2025/logo.png",
           "/projects/conef-2025/skyline-lockup.png",
-          "/projects/conef-2025/event-photocall.jpg",
+          "/projects/conef-2025/event-stage.jpg",
           "/projects/conef-2025/event-registration.jpg",
-          "/projects/conef-2025/identity-board.jpg",
-          "/projects/conef-2025/badge-mockup.jpg"
+          "/projects/conef-2025/event-photocall.jpg",
+          "/projects/conef-2025/conef-social.jpg",
+          "/projects/conef-2025/conef-print.jpg",
+          "/projects/conef-2025/badge-mockup.jpg",
+          "/projects/conef-2025/identity-board.jpg"
         ],
         "sections": [
           {
@@ -623,33 +656,45 @@
           },
           {
             "title": "En el evento",
-            "text": "Fotografías del congreso: photocall y zona de acreditación.",
+            "text": "Fotografías del congreso: auditorio, zona de acreditación y photocall.",
             "layout": "grid",
-            "columns": 2,
+            "columns": 3,
             "items": [
               {
-                "src": "/projects/conef-2025/event-photocall.jpg",
-                "caption": "Photocall"
+                "src": "/projects/conef-2025/event-stage.jpg",
+                "caption": "Auditorio"
               },
               {
                 "src": "/projects/conef-2025/event-registration.jpg",
                 "caption": "Acreditación"
+              },
+              {
+                "src": "/projects/conef-2025/event-photocall.jpg",
+                "caption": "Photocall"
               }
             ]
           },
           {
-            "title": "Presentación",
-            "text": "Lámina de identidad y maqueta de acreditación creadas para esta presentación.",
-            "layout": "grid",
-            "columns": 2,
+            "title": "Aplicaciones",
+            "text": "El sistema en redes sociales, programa, roll-up, bolsa y acreditaciones.",
+            "layout": "wide",
+            "columns": 1,
             "items": [
               {
-                "src": "/projects/conef-2025/identity-board.jpg",
-                "caption": "Lámina de identidad"
+                "src": "/projects/conef-2025/conef-social.jpg",
+                "caption": "Redes sociales"
+              },
+              {
+                "src": "/projects/conef-2025/conef-print.jpg",
+                "caption": "Roll-up, programa y bolsa"
               },
               {
                 "src": "/projects/conef-2025/badge-mockup.jpg",
-                "caption": "Maqueta de acreditación"
+                "caption": "Acreditaciones"
+              },
+              {
+                "src": "/projects/conef-2025/identity-board.jpg",
+                "caption": "Lámina de identidad"
               }
             ]
           }
@@ -674,10 +719,10 @@
         "client": "Fernando Hernandez CEO",
         "project": "Fernando Hernandez CEO",
         "category": "Contenido para redes sociales y edición de vídeo",
-        "image": "/projects/luxe-wear-launch/cover.jpg",
-        "hero": "/projects/luxe-wear-launch/cover.jpg",
+        "image": "/projects/luxe-wear-launch/thumb.jpg",
+        "hero": "/projects/luxe-wear-launch/thumb.jpg",
         "gallery": [
-          "/projects/luxe-wear-launch/cover.jpg",
+          "/projects/luxe-wear-launch/thumb.jpg",
           "/projects/luxe-wear-launch/bmw-collection.mp4",
           "/projects/luxe-wear-launch/reel-videobook.mp4",
           "/projects/luxe-wear-launch/thumbnail-1.jpg",
@@ -762,10 +807,10 @@
         "client": "BBT Otra",
         "project": "BBT Otra",
         "category": "Branding",
-        "image": "/projects/techflow-web/cover.jpg",
-        "hero": "/projects/techflow-web/cover.jpg",
+        "image": "/projects/techflow-web/thumb.jpg",
+        "hero": "/projects/techflow-web/thumb.jpg",
         "gallery": [
-          "/projects/techflow-web/cover.jpg",
+          "/projects/techflow-web/thumb.jpg",
           "/projects/techflow-web/logo.jpg",
           "/projects/techflow-web/identity-board.jpg",
           "/projects/techflow-web/sign-top-1.jpg",
@@ -773,7 +818,9 @@
           "/projects/techflow-web/window-sign.jpg",
           "/projects/techflow-web/menu-flatlay.jpg",
           "/projects/techflow-web/menu-1.jpg",
-          "/projects/techflow-web/menu-2.jpg"
+          "/projects/techflow-web/menu-2.jpg",
+          "/projects/techflow-web/bbt-social.jpg",
+          "/projects/techflow-web/bbt-merch.jpg"
         ],
         "sections": [
           {
@@ -831,6 +878,22 @@
                 "caption": "Cara interior"
               }
             ]
+          },
+          {
+            "title": "Redes y local",
+            "text": "La identidad en el día a día del restaurante: publicaciones para Instagram y piezas para la barra y la mesa.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/techflow-web/bbt-social.jpg",
+                "caption": "Redes sociales"
+              },
+              {
+                "src": "/projects/techflow-web/bbt-merch.jpg",
+                "caption": "Vaso, servilleta, posavasos y expositor de mesa"
+              }
+            ]
           }
         ],
         "description": "Identidad visual, cartas y rotulación para el restaurante BBT Otra, de la fachada a la mesa.",
@@ -852,10 +915,10 @@
         "client": "Puerta Madriz",
         "project": "Puerta Madriz",
         "category": "Contenido para redes sociales",
-        "image": "/projects/puerta-madriz/cover.jpg",
-        "hero": "/projects/puerta-madriz/cover.jpg",
+        "image": "/projects/puerta-madriz/thumb.jpg",
+        "hero": "/projects/puerta-madriz/thumb.jpg",
         "gallery": [
-          "/projects/puerta-madriz/cover.jpg",
+          "/projects/puerta-madriz/thumb.jpg",
           "/projects/puerta-madriz/poster-1.jpg",
           "/projects/puerta-madriz/poster-2.jpg",
           "/projects/puerta-madriz/poster-3.jpg",
