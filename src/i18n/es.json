@@ -244,6 +244,8 @@
           "/projects/tabletop-creator/howto-color-palette.mp4",
           "/projects/tabletop-creator/short-card-creation.mp4",
           "/projects/tabletop-creator/reel-halloween-card.mp4",
+          "/projects/tabletop-creator/summer-sale.mp4",
+          "/projects/tabletop-creator/autumn-sale.mp4",
           "/projects/tabletop-creator/black-friday.mp4",
           "/projects/tabletop-creator/contest-cover.jpg",
           "/projects/tabletop-creator/youtube-thumbnails.jpg"
@@ -294,15 +296,43 @@
             ]
           },
           {
-            "title": "Campañas y canal",
-            "text": "Black Friday, el concurso de creación de juegos y el sistema de miniaturas de YouTube.",
+            "title": "Épocas promocionales",
+            "text": "Una identidad distinta para cada campaña de rebajas, del vídeo al último banner de Steam: verano, otoño y Black Friday.",
+            "layout": "grid",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/tabletop-creator/summer-sale.mp4",
+                "caption": "Summer Sale: vídeo para YouTube"
+              },
+              {
+                "src": "/projects/tabletop-creator/autumn-sale.mp4",
+                "caption": "Autumn Sale: vídeo horizontal"
+              },
+              {
+                "src": "/projects/tabletop-creator/black-friday.mp4",
+                "caption": "Black Friday: módulos animados"
+              },
+              {
+                "src": "/projects/tabletop-creator/summer-sale-post.jpg",
+                "caption": "Summer Sale: post"
+              },
+              {
+                "src": "/projects/tabletop-creator/autumn-sale-post.jpg",
+                "caption": "Autumn Sale: post"
+              },
+              {
+                "src": "/projects/tabletop-creator/black-friday-post.jpg",
+                "caption": "Black Friday: carrusel"
+              }
+            ]
+          },
+          {
+            "title": "Canal y comunidad",
+            "text": "El Board Game Creation Contest y el sistema de miniaturas de YouTube.",
             "layout": "grid",
             "columns": 2,
             "items": [
-              {
-                "src": "/projects/tabletop-creator/black-friday.mp4",
-                "caption": "Campaña de Black Friday"
-              },
               {
                 "src": "/projects/tabletop-creator/contest-cover.jpg",
                 "caption": "Board Game Creation Contest"

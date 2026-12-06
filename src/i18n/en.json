@@ -244,6 +244,8 @@
           "/projects/tabletop-creator/howto-color-palette.mp4",
           "/projects/tabletop-creator/short-card-creation.mp4",
           "/projects/tabletop-creator/reel-halloween-card.mp4",
+          "/projects/tabletop-creator/summer-sale.mp4",
+          "/projects/tabletop-creator/autumn-sale.mp4",
           "/projects/tabletop-creator/black-friday.mp4",
           "/projects/tabletop-creator/contest-cover.jpg",
           "/projects/tabletop-creator/youtube-thumbnails.jpg"
@@ -294,15 +296,43 @@
             ]
           },
           {
-            "title": "Campaigns and channel",
-            "text": "Black Friday, the game creation contest and the YouTube thumbnail system.",
+            "title": "Seasonal campaigns",
+            "text": "A different identity for every sale, from the video down to the last Steam banner: summer, autumn and Black Friday.",
+            "layout": "grid",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/tabletop-creator/summer-sale.mp4",
+                "caption": "Summer Sale: YouTube video"
+              },
+              {
+                "src": "/projects/tabletop-creator/autumn-sale.mp4",
+                "caption": "Autumn Sale: horizontal video"
+              },
+              {
+                "src": "/projects/tabletop-creator/black-friday.mp4",
+                "caption": "Black Friday: animated modules"
+              },
+              {
+                "src": "/projects/tabletop-creator/summer-sale-post.jpg",
+                "caption": "Summer Sale: post"
+              },
+              {
+                "src": "/projects/tabletop-creator/autumn-sale-post.jpg",
+                "caption": "Autumn Sale: post"
+              },
+              {
+                "src": "/projects/tabletop-creator/black-friday-post.jpg",
+                "caption": "Black Friday: carousel"
+              }
+            ]
+          },
+          {
+            "title": "Channel and community",
+            "text": "The Board Game Creation Contest and the YouTube thumbnail system.",
             "layout": "grid",
             "columns": 2,
             "items": [
-              {
-                "src": "/projects/tabletop-creator/black-friday.mp4",
-                "caption": "Black Friday campaign"
-              },
               {
                 "src": "/projects/tabletop-creator/contest-cover.jpg",
                 "caption": "Board Game Creation Contest"
