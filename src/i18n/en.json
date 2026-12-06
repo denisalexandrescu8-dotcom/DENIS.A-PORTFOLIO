@@ -225,6 +225,43 @@
     "subtitle": "Complete index of visual identities, graphic campaigns, and video productions crafted for clients.",
     "projects": [
       {
+        "id": "tabletop-creator",
+        "year": "2026",
+        "client": "Tabletop Creator",
+        "project": "Tabletop Creator",
+        "category": "Video Editing & Motion Graphics",
+        "image": "/projects/tabletop-creator/cover.jpg",
+        "gallery": [
+          "/projects/tabletop-creator/trailer.mp4",
+          "/projects/tabletop-creator/tour-app.mp4",
+          "/projects/tabletop-creator/interviews-cold-open.mp4",
+          "/projects/tabletop-creator/howto-color-palette.mp4",
+          "/projects/tabletop-creator/short-card-creation.mp4",
+          "/projects/tabletop-creator/reel-halloween-card.mp4",
+          "/projects/tabletop-creator/interview-clip-gael.mp4",
+          "/projects/tabletop-creator/black-friday.mp4",
+          "/projects/tabletop-creator/youtube-thumbnails.jpg",
+          "/projects/tabletop-creator/contest-cover.jpg"
+        ],
+        "description": "Eight months as the video editor and motion designer of a board game design app: trailer, tutorials, shorts, interviews and seasonal campaigns.",
+        "role": "Video Editor & Motion Designer",
+        "startingPoint": "Tabletop Creator is a desktop app for designing and producing board game components. It had a solid product and a small community, but almost no video: no trailer, no tutorials and no steady presence on YouTube, Instagram or TikTok. The challenge was to build a content system that could publish every week on around 20 hours of work.",
+        "execution": [
+          "A 4K trailer with voiceover, horizontal and vertical app tours and silent loops for the website, all built from real captures of the app instead of mockups.",
+          "Long-form tutorials and the How-Tos series for YouTube, each one cut into vertical shorts. Every piece is built for retention: a hook in the first seconds, a visual change every two or three seconds and captions that work on mute.",
+          "An interview series with board game designers, with a cold open, vertical clips for Reels and TikTok and a thumbnail and cover system that keeps the feed consistent.",
+          "Summer, Autumn and Black Friday sale campaigns and the Board Game Creation Contest, delivered in every format each platform asks for, from Pinterest to Steam."
+        ],
+        "deliverables": [
+          "4K trailer and app tours in 16:9 and 9:16",
+          "Tutorials and How-Tos series for YouTube",
+          "Vertical shorts and reels for Instagram and TikTok",
+          "Interviews with cold open and social clips",
+          "Campaign videos and statics in every format",
+          "YouTube thumbnail and Instagram cover system"
+        ]
+      },
+      {
         "id": "creator-pro-assets",
         "year": "2025",
         "client": "Anna Language Coaching",

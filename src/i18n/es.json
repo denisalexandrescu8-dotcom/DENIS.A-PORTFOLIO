@@ -225,6 +225,43 @@
     "subtitle": "Catálogo completo de identidades visuales, campañas gráficas y producciones de vídeo realizadas para clientes.",
     "projects": [
       {
+        "id": "tabletop-creator",
+        "year": "2026",
+        "client": "Tabletop Creator",
+        "project": "Tabletop Creator",
+        "category": "Edición de vídeo y motion graphics",
+        "image": "/projects/tabletop-creator/cover.jpg",
+        "gallery": [
+          "/projects/tabletop-creator/trailer.mp4",
+          "/projects/tabletop-creator/tour-app.mp4",
+          "/projects/tabletop-creator/interviews-cold-open.mp4",
+          "/projects/tabletop-creator/howto-color-palette.mp4",
+          "/projects/tabletop-creator/short-card-creation.mp4",
+          "/projects/tabletop-creator/reel-halloween-card.mp4",
+          "/projects/tabletop-creator/interview-clip-gael.mp4",
+          "/projects/tabletop-creator/black-friday.mp4",
+          "/projects/tabletop-creator/youtube-thumbnails.jpg",
+          "/projects/tabletop-creator/contest-cover.jpg"
+        ],
+        "description": "Ocho meses como editor de vídeo y diseñador de motion de una app para diseñar juegos de mesa: tráiler, tutoriales, shorts, entrevistas y campañas de temporada.",
+        "role": "Editor de vídeo y diseñador de motion",
+        "startingPoint": "Tabletop Creator es una aplicación de escritorio para diseñar y producir los componentes de un juego de mesa. Tenía un producto sólido y una comunidad pequeña, pero casi nada de vídeo: ni tráiler, ni tutoriales, ni presencia constante en YouTube, Instagram o TikTok. El reto era montar un sistema de contenido capaz de publicar cada semana con unas 20 horas de trabajo.",
+        "execution": [
+          "Un tráiler en 4K con locución, tours de la app en horizontal y vertical y loops sin sonido para la web, todo construido con capturas reales de la aplicación en lugar de maquetas.",
+          "Tutoriales largos y la serie How-Tos para YouTube, cada uno troceado en shorts verticales. Cada pieza está pensada para retener: gancho en los primeros segundos, un cambio visual cada dos o tres segundos y subtítulos que funcionan sin sonido.",
+          "Una serie de entrevistas a diseñadores de juegos de mesa con apertura en frío, clips verticales para Reels y TikTok y un sistema de miniaturas y portadas que mantiene el feed coherente.",
+          "Campañas de rebajas de verano, otoño y Black Friday y el Board Game Creation Contest, entregadas en todos los formatos que pide cada plataforma, de Pinterest a Steam."
+        ],
+        "deliverables": [
+          "Tráiler en 4K y tours de la app en 16:9 y 9:16",
+          "Tutoriales y serie How-Tos para YouTube",
+          "Shorts y reels verticales para Instagram y TikTok",
+          "Entrevistas con apertura en frío y clips para redes",
+          "Vídeos y estáticos de campaña en todos los formatos",
+          "Sistema de miniaturas de YouTube y portadas de Instagram"
+        ]
+      },
+      {
         "id": "creator-pro-assets",
         "year": "2025",
         "client": "Anna Language Coaching",
