@@ -61,7 +61,7 @@ export default function Hero() {
                 onClick={() =>
                   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 }
-                className="group inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] px-7 bg-premium-gold text-[#050505] hover:bg-[#D8FF70] transition-all duration-200 rounded-full font-display font-semibold text-sm tracking-tight whitespace-nowrap shrink-0 cursor-pointer shadow-[0_12px_40px_rgba(200,255,62,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+                className="group inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] px-7 bg-premium-gold text-[#050505] hover:bg-[#76A8FF] transition-all duration-200 rounded-full font-display font-semibold text-sm tracking-tight whitespace-nowrap shrink-0 cursor-pointer shadow-[0_12px_40px_rgba(76,141,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
               >
                 <span>{content.hero.primaryCta}</span>
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />

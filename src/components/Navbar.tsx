@@ -125,7 +125,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => handleScroll('contact')}
-            className="group inline-flex items-center gap-1.5 h-10 px-5 bg-premium-gold text-[#050505] hover:bg-[#D8FF70] transition-all rounded-full text-xs font-display font-semibold tracking-tight whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+            className="group inline-flex items-center gap-1.5 h-10 px-5 bg-premium-gold text-[#050505] hover:bg-[#76A8FF] transition-all rounded-full text-xs font-display font-semibold tracking-tight whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
           >
             <span>{content.ui.contact}</span>
             <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -197,7 +197,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => handleScroll('contact')}
-                className="w-full min-h-[48px] bg-premium-gold text-[#050505] hover:bg-[#D8FF70] transition-colors rounded-full font-display font-semibold text-sm tracking-tight cursor-pointer"
+                className="w-full min-h-[48px] bg-premium-gold text-[#050505] hover:bg-[#76A8FF] transition-colors rounded-full font-display font-semibold text-sm tracking-tight cursor-pointer"
               >
                 {content.ui.contact}
               </button>
