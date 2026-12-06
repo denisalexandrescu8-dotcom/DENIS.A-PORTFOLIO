@@ -13,7 +13,7 @@ interface SEOProps {
 export default function SEO({
   title,
   description,
-  image = "https://lh3.googleusercontent.com/d/1zi-oBDk1WAng22OjJt89mlLCt3odwkEC",
+  image = "https://denisalexandrescu.com/og-image.jpg",
   url = "https://denisalexandrescu.com",
   type = "website",
   jsonLd,

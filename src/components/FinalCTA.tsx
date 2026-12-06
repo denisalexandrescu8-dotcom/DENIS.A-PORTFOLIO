@@ -48,8 +48,8 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
   const mailtoUrl = useMemo(() => {
     const subject = encodeURIComponent(
       language === 'en'
-        ? `New Project Inquiry: ${name} — ${selectedProjectType}`
-        : `Nuevo proyecto: ${name} — ${selectedProjectType}`
+        ? `New project from ${name} (${selectedProjectType})`
+        : `Nuevo proyecto de ${name} (${selectedProjectType})`
     );
     const body = encodeURIComponent(formattedBriefText);
     return `mailto:${content.global.email}?subject=${subject}&body=${body}`;
@@ -194,12 +194,11 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
                 </a>
               </div>
 
-              <div className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-4 border-t border-white/10">
+              <div className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 border-t border-white/10">
                 <div className="flex items-center gap-3 text-xs font-mono text-white/65">
                   <span>{language === 'es' ? 'Copiar resumen del encargo:' : 'Copy project summary:'}</span>
                   <CopyToClipboard text={formattedBriefText} />
                 </div>
-                <span aria-hidden="true" className="hidden sm:inline-block h-3.5 w-px bg-white/20" />
                 <button
                   type="button"
                   onClick={resetForm}

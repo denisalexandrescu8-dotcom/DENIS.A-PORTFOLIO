@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } fr
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { cardWebpSrcSet } from '../lib/utils';
 
 const SHOWCASE_IDS = ['tabletop-creator', 'creator-pro-assets', 'teros-motion', 'vanguard-campaign'];
 
@@ -75,15 +76,18 @@ export default function ScrollExpandShowcase() {
                     </span>
                   </div>
                 ) : (
-                  <img
-                    src={activeProject.image}
-                    alt={`${activeProject.project}, ${activeProject.category}`}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    referrerPolicy="no-referrer"
-                    onError={() =>
-                      setFailedIds((prev) => ({ ...prev, [activeProject.id]: true }))
-                    }
-                  />
+                  <picture className="contents">
+                    <source type="image/webp" srcSet={cardWebpSrcSet(activeProject.image)} sizes="100vw" />
+                    <img
+                      src={activeProject.image}
+                      alt={`${activeProject.project}, ${activeProject.category}`}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      referrerPolicy="no-referrer"
+                      onError={() =>
+                        setFailedIds((prev) => ({ ...prev, [activeProject.id]: true }))
+                      }
+                    />
+                  </picture>
                 )}
               </motion.div>
             </AnimatePresence>
@@ -97,15 +101,13 @@ export default function ScrollExpandShowcase() {
             {/* Floating Editorial Overlay Inside the Cinema Frame */}
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 lg:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="max-w-2xl">
-                <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-white/75 mb-2">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-mono text-white/75 mb-2">
                   <span className="text-[#F4F4F0] tabular-nums">
                     {String(activeIndex + 1).padStart(2, '0')} / {String(showcaseProjects.length).padStart(2, '0')}
                   </span>
-                  <span aria-hidden="true" className="h-3 w-px bg-white/30" />
                   {activeProject.client !== activeProject.project && (
                     <>
                       <span>{activeProject.client}</span>
-                      <span aria-hidden="true" className="h-3 w-px bg-white/30" />
                     </>
                   )}
                   <span className="text-white/90">{activeProject.category}</span>

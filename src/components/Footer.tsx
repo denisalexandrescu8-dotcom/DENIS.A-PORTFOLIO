@@ -17,11 +17,10 @@ export default function Footer() {
           <div>
             © 2026 Denis Alexandrescu. {content.footer.rights}
           </div>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-6">
             <Link to="/privacy" className="hover:text-[#F4F4F0] transition-colors">
               {content.ui.privacyPolicy}
             </Link>
-            <span aria-hidden="true" className="h-3 w-px bg-white/20" />
             <Link to="/terms" className="hover:text-[#F4F4F0] transition-colors">
               {content.ui.termsOfService}
             </Link>

@@ -22,13 +22,9 @@ export default function TrustBar() {
             >
               {brands.map((brand, i) => (
                 <div key={`${trackIndex}-${i}`} className="flex items-center shrink-0">
-                  <span className="px-8 sm:px-12 text-lg sm:text-xl md:text-2xl font-display font-medium tracking-[-0.025em] text-white/60 hover:text-[#F4F4F0] transition-colors duration-200 whitespace-nowrap select-none">
+                  <span className="px-10 sm:px-14 text-lg sm:text-xl md:text-2xl font-display font-medium tracking-[-0.025em] text-white/60 hover:text-[#F4F4F0] transition-colors duration-200 whitespace-nowrap select-none">
                     {brand}
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className="h-3.5 w-px bg-white/15 shrink-0 select-none"
-                  />
                 </div>
               ))}
             </div>

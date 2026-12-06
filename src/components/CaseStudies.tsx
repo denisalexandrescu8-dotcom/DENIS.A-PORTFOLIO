@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowUpRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { cardWebpSrcSet } from '../lib/utils';
 
 type HomeFilterKey = 'all' | 'branding' | 'video-social';
 
@@ -98,14 +99,17 @@ const ProjectCard: React.FC<{
               />
             )
           ) : (
-            <img
-              src={displayUrl}
-              alt={`${project.title}, ${project.category}`}
-              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              onError={() => setImgFailed(true)}
-            />
+            <picture className="contents">
+              <source type="image/webp" srcSet={cardWebpSrcSet(displayUrl)} sizes="(min-width: 1024px) 60vw, 100vw" />
+              <img
+                src={displayUrl}
+                alt={`${project.title}, ${project.category}`}
+                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                onError={() => setImgFailed(true)}
+              />
+            </picture>
           )}
 
           {/* Subtle Corner Video Indicator */}
@@ -117,7 +121,7 @@ const ProjectCard: React.FC<{
           )}
         </div>
 
-        {/* Open Editorial Caption Below Artwork — Zero Box Borders */}
+        {/* Open Editorial Caption Below Artwork */}
         <div className="pt-5 flex items-baseline justify-between gap-4">
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
@@ -129,11 +133,10 @@ const ProjectCard: React.FC<{
                 className="text-[#F4F4F0] opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-200 shrink-0"
               />
             </div>
-            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-white/60 font-light">
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm text-white/60 font-light">
               {project.client !== project.title && (
                 <>
                   <span>{project.client}</span>
-                  <span aria-hidden="true" className="h-3 w-px bg-white/20" />
                 </>
               )}
               <span className="text-white/80">{project.category}</span>
@@ -224,8 +227,6 @@ export default function CaseStudies() {
                 );
               })}
             </div>
-
-            <span aria-hidden="true" className="hidden sm:inline-block h-4 w-px bg-white/15" />
 
             <Link
               to="/archive"

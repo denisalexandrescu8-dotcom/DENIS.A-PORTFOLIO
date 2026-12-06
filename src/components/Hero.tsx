@@ -18,13 +18,10 @@ export default function Hero() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-7 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs font-mono tracking-wider uppercase text-white/55"
+              className="mb-7 flex flex-wrap items-center gap-x-7 gap-y-1.5 text-xs font-mono tracking-wider uppercase text-white/55"
             >
               {bannerItems.map((item, idx) => (
                 <React.Fragment key={idx}>
-                  {idx > 0 && (
-                    <span aria-hidden="true" className="h-3 w-px bg-white/20 shrink-0" />
-                  )}
                   <span className={idx === 0 ? 'text-[#F4F4F0]' : ''}>{item}</span>
                 </React.Fragment>
               ))}
@@ -80,19 +77,16 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Bottom Microcopy Strip — Open Typography with Vertical Hairlines */}
+          {/* Bottom Microcopy Strip */}
           {microcopyItems.length > 0 && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.45, delay: 0.18 }}
-              className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-white/60 tracking-wide"
+              className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2 text-xs font-mono text-white/60 tracking-wide"
             >
               {microcopyItems.map((item, idx) => (
                 <React.Fragment key={idx}>
-                  {idx > 0 && (
-                    <span aria-hidden="true" className="hidden sm:inline-block h-3 w-px bg-white/20" />
-                  )}
                   <span>{item}</span>
                 </React.Fragment>
               ))}
