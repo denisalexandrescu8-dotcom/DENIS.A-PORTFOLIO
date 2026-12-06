@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import Navbar from './components/Navbar';
@@ -13,16 +14,16 @@ import BackToTop from './components/BackToTop';
 import { GradientBackground } from './components/ui/paper-design-shader-background';
 
 import Home from './pages/Home';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsOfService from './pages/TermsOfService';
-import Archive from './pages/Archive';
-import ProjectDetail from './pages/ProjectDetail';
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsOfService = lazy(() => import('./pages/TermsOfService'));
+const Archive = lazy(() => import('./pages/Archive'));
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 
 function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={location.pathname}
         initial={{ opacity: 0, y: 6 }}
@@ -30,6 +31,7 @@ function AnimatedRoutes() {
         exit={{ opacity: 0, y: -6 }}
         transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
       >
+        <Suspense fallback={<div className="min-h-screen" />}>
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
@@ -37,6 +39,7 @@ function AnimatedRoutes() {
           <Route path="/archive" element={<Archive />} />
           <Route path="/project/:id" element={<ProjectDetail />} />
         </Routes>
+        </Suspense>
       </motion.div>
     </AnimatePresence>
   );
