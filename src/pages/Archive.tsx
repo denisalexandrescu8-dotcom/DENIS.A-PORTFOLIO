@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '../components/SEO';
 import { cardWebpSrcSet } from '../lib/utils';
+import { PROJECT_PREVIEWS } from '../lib/previews';
 
 type FilterKey = 'all' | 'branding' | 'video-social';
 
@@ -121,6 +122,11 @@ export default function Archive() {
               >
                 <Link
                   to={`/project/${project.id}`}
+                  onMouseEnter={(e) => e.currentTarget.querySelector('video')?.play().catch(() => {})}
+                  onMouseLeave={(e) => {
+                    const v = e.currentTarget.querySelector('video');
+                    if (v) { v.pause(); v.currentTime = 0; }
+                  }}
                   className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-2xl"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden rounded-2xl [corner-shape:squircle] bg-[#09090C] ring-1 ring-white/[0.1] group-hover:ring-white/30 transition-all duration-300">
@@ -133,6 +139,17 @@ export default function Archive() {
                         loading="lazy"
                       />
                     </picture>
+                    {PROJECT_PREVIEWS[project.id] && (
+                      <video
+                        src={PROJECT_PREVIEWS[project.id]}
+                        muted
+                        loop
+                        playsInline
+                        preload="none"
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                      />
+                    )}
                     {/v[ií]deo|motion/i.test(project.category) && (
                       <div className="absolute top-3 right-3 flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-[#F4F4F0] bg-black/70 backdrop-blur-md px-3 py-1 rounded-full">
                         <Play size={10} className="fill-current" />
