@@ -114,22 +114,32 @@ export default function Hero() {
         >
           {HERO_REEL.map((clip, i) => (
             <Link
-              key={clip.src}
+              key={clip.src ?? clip.poster}
               to={`/project/${clip.id}`}
               aria-label={projectName(clip.id)}
               className={`group relative shrink-0 w-[42%] sm:w-[30%] md:w-auto aspect-[4/5] overflow-hidden rounded-2xl [corner-shape:squircle] bg-[#0B0B0D] ring-1 ring-white/10 hover:ring-white/35 transition-all duration-300 snap-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold ${i % 2 === 1 ? 'md:translate-y-6' : ''}`}
             >
-              <video
-                src={clip.src}
-                poster={clip.poster}
-                autoPlay={!reduceMotion}
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-hidden="true"
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
+              {clip.src ? (
+                <video
+                  src={clip.src}
+                  poster={clip.poster}
+                  autoPlay={!reduceMotion}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-hidden="true"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+              ) : (
+                <img
+                  src={clip.poster}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+              )}
               <span className="absolute inset-x-0 bottom-0 p-3 pt-10 bg-gradient-to-t from-black/80 to-transparent text-xs font-mono text-[#F4F4F0]/90 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                 {projectName(clip.id)}
               </span>

@@ -15,7 +15,7 @@ const isVideoUrl = (url: string) =>
 
 // Curated order: the home already opens with the showcase (Tabletop Creator, Anna, Teros, L'Heure d'Or),
 // so the selected work shows the rest and the whole portfolio is on the home page once, with no repeats.
-const FEATURED_IDS = ['conef-2025', 'luxe-wear-launch', 'arcade-shangoclub', 'techflow-web', 'templum-social', 'puerta-madriz'];
+const FEATURED_IDS = ['arcade-shangoclub', 'conef-2025', 'luxe-wear-launch', 'techflow-web', 'puerta-madriz'];
 const FEATURED_LAYOUT = ['hero-wide', 'asymmetric-left', 'asymmetric-right', 'narrow-left', 'wide-right', 'hero-wide'] as const;
 
 const isBrandingCategory = (category: string) => category.toLowerCase().includes('branding');
@@ -200,7 +200,7 @@ export default function CaseStudies() {
   const filterTabs: { key: HomeFilterKey; label: string }[] = [
     { key: 'all', label: language === 'es' ? 'Todos' : 'All' },
     { key: 'branding', label: 'Branding' },
-    { key: 'video-social', label: language === 'es' ? 'Vídeo y redes' : 'Video & Social' },
+    { key: 'video-social', label: language === 'es' ? 'Motion y vídeo' : 'Motion & Video' },
   ];
 
   return (
