@@ -56,7 +56,7 @@
   "caseStudies": {
     "sectionTitle": "Selected Work",
     "sectionSubtitle": "Visual identity systems, art direction, and video production across watch trading, real estate, major events, hospitality, and personal brands. Every brief solved with custom graphic criteria.",
-    "viewAllCta": "Explore all 9 projects in the archive"
+    "viewAllCta": "Explore all 10 projects in the archive"
   },
   "services": {
     "sectionTitle": "Services",
@@ -328,6 +328,112 @@
         ]
       },
       {
+        "id": "teros-motion",
+        "year": "2026",
+        "client": "Teros",
+        "project": "Teros",
+        "category": "Motion graphics",
+        "image": "/projects/teros-motion/thumb.jpg",
+        "hero": "/projects/teros-motion/thumb.jpg",
+        "gallery": [
+          "/projects/teros-motion/thumb.jpg",
+          "/projects/teros-motion/iria-assistant-loop.mp4",
+          "/projects/teros-motion/voice-note-intro-loop.mp4",
+          "/projects/teros-motion/voice-note-create-loop.mp4",
+          "/projects/teros-motion/voice-note-connect-loop.mp4",
+          "/projects/teros-motion/voice-note-fix-loop.mp4",
+          "/projects/teros-motion/hook-overdue-loop.mp4",
+          "/projects/teros-motion/agent-card-loop.mp4",
+          "/projects/teros-motion/delegation-flow-loop.mp4",
+          "/projects/teros-motion/summary-counters-loop.mp4",
+          "/projects/teros-motion/reorder-amounts-loop.mp4",
+          "/projects/teros-motion/weekly-schedule-loop.mp4"
+        ],
+        "sections": [
+          {
+            "title": "The assistant",
+            "text": "Introducing Iria, the assistant who coordinates the agents.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/teros-motion/iria-assistant-loop.mp4",
+                "caption": "Iria, personal assistant"
+              }
+            ]
+          },
+          {
+            "title": "Voice notes",
+            "text": "Every voice note shows up as a capsule that transcribes while you speak.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/teros-motion/voice-note-intro-loop.mp4",
+                "caption": "Introduction"
+              },
+              {
+                "src": "/projects/teros-motion/voice-note-create-loop.mp4",
+                "caption": "Creating an agent"
+              },
+              {
+                "src": "/projects/teros-motion/voice-note-connect-loop.mp4",
+                "caption": "Connecting a sheet"
+              },
+              {
+                "src": "/projects/teros-motion/voice-note-fix-loop.mp4",
+                "caption": "Fixing the order"
+              }
+            ]
+          },
+          {
+            "title": "Agents and results",
+            "text": "What each agent does and what it delivers, told with cards, flows and figures.",
+            "layout": "grid",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/teros-motion/hook-overdue-loop.mp4",
+                "caption": "Overdue payments"
+              },
+              {
+                "src": "/projects/teros-motion/agent-card-loop.mp4",
+                "caption": "Agent card"
+              },
+              {
+                "src": "/projects/teros-motion/delegation-flow-loop.mp4",
+                "caption": "Delegation flow"
+              },
+              {
+                "src": "/projects/teros-motion/summary-counters-loop.mp4",
+                "caption": "Summary"
+              },
+              {
+                "src": "/projects/teros-motion/reorder-amounts-loop.mp4",
+                "caption": "Sorted by amount"
+              },
+              {
+                "src": "/projects/teros-motion/weekly-schedule-loop.mp4",
+                "caption": "Scheduled task"
+              }
+            ]
+          }
+        ],
+        "description": "A motion graphics system for the tutorials of Teros, an AI agents platform you run with voice notes.",
+        "role": "Motion Designer",
+        "startingPoint": "In Teros almost everything happens out of sight: you talk to an assistant, she hands out the work and an agent gets it done behind the scenes. In a screen recording none of that comes across. It needed graphics that make the invisible visible without covering the app.",
+        "execution": [
+          "First, a motion manual built on Teros colors, its violet and its light background, with Instrument Serif for figures, Inter for reading and a monospace for labels. Clear rules: connections get drawn, half the screen is never left empty and the real app always wins over the graphic.",
+          "Then the pieces: the voice note transcribed live, each agent card with what it will do, the delegation flow from assistant to agent, the summary counters, the reorder by amount and the calendar for the scheduled task. All of it with a fictional shop as the case.",
+          "Every graphic was delivered with an alpha channel to sit on top of the screen recording and be cut in any editor."
+        ],
+        "deliverables": [
+          "Motion graphics and editing manual",
+          "Animated graphics with transparency, ready to edit",
+          "System of voice notes, agent cards, flows and counters"
+        ]
+      },
+      {
         "id": "creator-pro-assets",
         "year": "2025",
         "client": "Anna Language Coaching",
@@ -419,7 +525,7 @@
         "sections": [
           {
             "title": "Brand system",
-            "text": "Primary logo and the four color combinations from the guidelines.",
+            "text": "Primary logo and the color combinations from the guidelines.",
             "layout": "grid",
             "columns": 2,
             "items": [
@@ -460,12 +566,12 @@
         "execution": [
           "The system has two parts that work together or apart: a crowned monogram, with an H linked by one continuous curve, and the name in an uppercase serif with strong contrast between stems and serifs.",
           "In pre-owned watches, trust is everything. So the classic codes of fine watchmaking (crown, old gold on black, classic proportions) were embraced openly, making the brand feel established from day one.",
-          "The identity was locked into four color combinations so it keeps its character on any surface, from one-color print to photography for collectors."
+          "The identity was locked into a set of color combinations so it keeps its character on any surface, from one-color print to photography for collectors."
         ],
         "deliverables": [
           "Brand identity guidelines",
           "Logo, monogram and layout variants",
-          "Color system in four combinations"
+          "Color system and combinations"
         ]
       },
       {
@@ -485,7 +591,7 @@
         "sections": [
           {
             "title": "Walkthroughs",
-            "text": "Three homes, three videos. Tap a phone to hear it.",
+            "text": "Each home gets its own video. Tap a phone to hear it.",
             "layout": "phones",
             "columns": 3,
             "items": [
@@ -512,7 +618,7 @@
           "Clean music that supports without covering the voice, plus highly legible titles and subtitles so the pitch lands even with the sound off."
         ],
         "deliverables": [
-          "Batch of 3 short vertical videos",
+          "Short vertical videos",
           "Script and voiceover",
           "Subtitles and adaptation for Reels and TikTok"
         ]
@@ -614,7 +720,7 @@
         "deliverables": [
           "ARCADE event visual identity",
           "Main digital posters and adaptations",
-          "7 video and motion graphics pieces for Reels and Stories"
+          "Video and motion graphics pieces for Reels and Stories"
         ]
       },
       {
@@ -929,7 +1035,7 @@
         "sections": [
           {
             "title": "Weekly posters",
-            "text": "Five weeks, five parties, one venue.",
+            "text": "Every week, a different party in the same venue.",
             "layout": "grid",
             "columns": 3,
             "items": [

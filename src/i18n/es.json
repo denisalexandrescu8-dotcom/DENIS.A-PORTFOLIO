@@ -56,7 +56,7 @@
   "caseStudies": {
     "sectionTitle": "Trabajos seleccionados",
     "sectionSubtitle": "Sistemas de identidad visual, dirección gráfica y producción de vídeo para relojería, inmobiliaria, eventos, gastronomía y marcas personales. Cada encargo resuelto a medida según su contexto comercial.",
-    "viewAllCta": "Ver los 9 proyectos en el archivo"
+    "viewAllCta": "Ver los 10 proyectos en el archivo"
   },
   "services": {
     "sectionTitle": "Servicios",
@@ -328,6 +328,112 @@
         ]
       },
       {
+        "id": "teros-motion",
+        "year": "2026",
+        "client": "Teros",
+        "project": "Teros",
+        "category": "Motion graphics",
+        "image": "/projects/teros-motion/thumb.jpg",
+        "hero": "/projects/teros-motion/thumb.jpg",
+        "gallery": [
+          "/projects/teros-motion/thumb.jpg",
+          "/projects/teros-motion/iria-assistant-loop.mp4",
+          "/projects/teros-motion/voice-note-intro-loop.mp4",
+          "/projects/teros-motion/voice-note-create-loop.mp4",
+          "/projects/teros-motion/voice-note-connect-loop.mp4",
+          "/projects/teros-motion/voice-note-fix-loop.mp4",
+          "/projects/teros-motion/hook-overdue-loop.mp4",
+          "/projects/teros-motion/agent-card-loop.mp4",
+          "/projects/teros-motion/delegation-flow-loop.mp4",
+          "/projects/teros-motion/summary-counters-loop.mp4",
+          "/projects/teros-motion/reorder-amounts-loop.mp4",
+          "/projects/teros-motion/weekly-schedule-loop.mp4"
+        ],
+        "sections": [
+          {
+            "title": "La asistente",
+            "text": "Presentación de Iria, la asistente que coordina a los agentes.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/teros-motion/iria-assistant-loop.mp4",
+                "caption": "Iria, asistente personal"
+              }
+            ]
+          },
+          {
+            "title": "Notas de voz",
+            "text": "Cada nota de voz aparece como una cápsula que se transcribe mientras se habla.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/teros-motion/voice-note-intro-loop.mp4",
+                "caption": "Presentación"
+              },
+              {
+                "src": "/projects/teros-motion/voice-note-create-loop.mp4",
+                "caption": "Crear un agente"
+              },
+              {
+                "src": "/projects/teros-motion/voice-note-connect-loop.mp4",
+                "caption": "Conectar una hoja"
+              },
+              {
+                "src": "/projects/teros-motion/voice-note-fix-loop.mp4",
+                "caption": "Corregir el orden"
+              }
+            ]
+          },
+          {
+            "title": "Agentes y resultados",
+            "text": "Lo que hace cada agente y lo que entrega, contado con fichas, flujos y cifras.",
+            "layout": "grid",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/teros-motion/hook-overdue-loop.mp4",
+                "caption": "Pagos vencidos"
+              },
+              {
+                "src": "/projects/teros-motion/agent-card-loop.mp4",
+                "caption": "Ficha del agente"
+              },
+              {
+                "src": "/projects/teros-motion/delegation-flow-loop.mp4",
+                "caption": "Flujo de delegación"
+              },
+              {
+                "src": "/projects/teros-motion/summary-counters-loop.mp4",
+                "caption": "Resumen"
+              },
+              {
+                "src": "/projects/teros-motion/reorder-amounts-loop.mp4",
+                "caption": "Ordenado por importe"
+              },
+              {
+                "src": "/projects/teros-motion/weekly-schedule-loop.mp4",
+                "caption": "Tarea programada"
+              }
+            ]
+          }
+        ],
+        "description": "Sistema de motion graphics para los tutoriales de Teros, una plataforma de agentes de IA que se maneja con notas de voz.",
+        "role": "Diseñador de motion",
+        "startingPoint": "En Teros casi todo pasa sin que se vea: hablas con una asistente, ella reparte el trabajo y un agente lo resuelve por detrás. En una grabación de pantalla eso no se entiende. Hacían falta gráficos que hicieran visible lo invisible sin tapar la app.",
+        "execution": [
+          "Primero, un manual de motion construido sobre los colores de Teros, su violeta y su fondo claro, con Instrument Serif para las cifras, Inter para leer y una monoespaciada para las etiquetas. Reglas claras: las conexiones se dibujan, nunca queda media pantalla vacía y la app real manda sobre el gráfico.",
+          "Después, las piezas: la nota de voz que se transcribe en directo, la ficha de cada agente con lo que hará, el flujo de delegación de la asistente al agente, los contadores del resumen, la reordenación por importe y el calendario de la tarea programada. Todo con una tienda ficticia como caso.",
+          "Cada gráfico se entregó con canal alfa para ir encima de la grabación de pantalla y montarse en cualquier editor."
+        ],
+        "deliverables": [
+          "Manual de motion graphics y montaje",
+          "Gráficos animados con transparencia listos para montaje",
+          "Sistema de notas de voz, fichas de agente, flujos y contadores"
+        ]
+      },
+      {
         "id": "creator-pro-assets",
         "year": "2025",
         "client": "Anna Language Coaching",
@@ -419,7 +525,7 @@
         "sections": [
           {
             "title": "Sistema de marca",
-            "text": "Logotipo principal y las cuatro combinaciones de color del manual.",
+            "text": "Logotipo principal y las combinaciones de color del manual.",
             "layout": "grid",
             "columns": 2,
             "items": [
@@ -460,12 +566,12 @@
         "execution": [
           "El sistema tiene dos piezas que funcionan juntas o por separado: un monograma coronado, con una H enlazada por una curva continua, y el nombre en una serif de caja alta con mucho contraste entre astas y remates.",
           "En la relojería de segunda mano la confianza lo es todo. Por eso se asumieron sin complejos los códigos clásicos del sector (corona, oro viejo sobre negro, proporción clásica) para que la marca se perciba consolidada desde el lanzamiento.",
-          "La identidad se cerró en cuatro combinaciones de color para que mantenga el carácter en cualquier soporte, del impreso a una tinta a la fotografía para coleccionistas."
+          "La identidad se cerró en un sistema de combinaciones de color para que mantenga el carácter en cualquier soporte, del impreso a una tinta a la fotografía para coleccionistas."
         ],
         "deliverables": [
           "Manual de identidad de marca",
           "Logotipo, monograma y variantes de composición",
-          "Sistema cromático en cuatro combinaciones"
+          "Sistema cromático y combinaciones de color"
         ]
       },
       {
@@ -485,7 +591,7 @@
         "sections": [
           {
             "title": "Recorridos",
-            "text": "Tres viviendas, tres vídeos. Toca un móvil para escucharlo.",
+            "text": "Cada vivienda, su propio vídeo. Toca un móvil para escucharlo.",
             "layout": "phones",
             "columns": 3,
             "items": [
@@ -512,7 +618,7 @@
           "Música limpia que acompaña sin tapar la voz, y rótulos y subtítulos muy legibles para que el argumento se entienda aunque el vídeo se vea sin sonido."
         ],
         "deliverables": [
-          "Lote de 3 vídeos verticales en formato corto",
+          "Vídeos verticales en formato corto",
           "Guion y locución en off",
           "Subtitulado y adaptación para Reels y TikTok"
         ]
@@ -614,7 +720,7 @@
         "deliverables": [
           "Identidad gráfica del evento ARCADE",
           "Cartelería digital principal y adaptaciones",
-          "7 piezas de vídeo y motion graphics para Reels y Stories"
+          "Piezas de vídeo y motion graphics para Reels y Stories"
         ]
       },
       {
@@ -929,7 +1035,7 @@
         "sections": [
           {
             "title": "Cartelería semanal",
-            "text": "Cinco semanas, cinco fiestas, una misma sala.",
+            "text": "Cada semana, una fiesta distinta en la misma sala.",
             "layout": "grid",
             "columns": 3,
             "items": [
