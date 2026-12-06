@@ -1,7 +1,5 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { Link } from 'react-router-dom';
-import { HERO_REEL } from '../lib/previews';
+import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -9,9 +7,6 @@ export default function Hero() {
   const { content } = useLanguage();
   const microcopyItems: string[] = content.hero.microcopyItems || [];
   const bannerItems: string[] = content.topBannerItems || [];
-  const reduceMotion = useReducedMotion();
-  const projectName = (id: string) =>
-    (content.archive?.projects || []).find((p: any) => p.id === id)?.project || id;
 
   return (
     <section className="relative pt-32 sm:pt-40 lg:pt-48 pb-14 lg:pb-20 overflow-hidden">
@@ -105,47 +100,6 @@ export default function Hero() {
           )}
         </div>
 
-        {/* Work mosaic: silent loops from real projects */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12 lg:mt-16 -mx-6 px-6 md:mx-0 md:px-0 flex md:grid md:grid-cols-5 gap-3 sm:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-6 md:scroll-px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {HERO_REEL.map((clip, i) => (
-            <Link
-              key={clip.src ?? clip.poster}
-              to={`/project/${clip.id}`}
-              aria-label={projectName(clip.id)}
-              className={`group relative shrink-0 w-[42%] sm:w-[30%] md:w-auto aspect-[4/5] overflow-hidden rounded-2xl [corner-shape:squircle] bg-[#0B0B0D] ring-1 ring-white/10 hover:ring-white/35 transition-all duration-300 snap-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold ${i % 2 === 1 ? 'md:translate-y-6' : ''}`}
-            >
-              {clip.src ? (
-                <video
-                  src={clip.src}
-                  poster={clip.poster}
-                  autoPlay={!reduceMotion}
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  aria-hidden="true"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
-              ) : (
-                <img
-                  src={clip.poster}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
-              )}
-              <span className="absolute inset-x-0 bottom-0 p-3 pt-10 bg-gradient-to-t from-black/80 to-transparent text-xs font-mono text-[#F4F4F0]/90 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
-                {projectName(clip.id)}
-              </span>
-            </Link>
-          ))}
-        </motion.div>
       </div>
     </section>
   );
