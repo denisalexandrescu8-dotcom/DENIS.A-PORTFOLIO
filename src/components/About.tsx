@@ -21,7 +21,17 @@ export default function About() {
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-display font-semibold leading-[1.08] text-[#F4F4F0] text-balance">
               {content.about.headline}
             </h2>
-            <div className="w-12 h-px bg-white/25 mt-7" aria-hidden="true" />
+            <picture className="block mt-8 max-w-[340px]">
+              <source type="image/webp" srcSet="/about/denis.webp" />
+              <img
+                src="/about/denis.jpg"
+                alt={content.about.photoAlt || 'Denis Alexandrescu'}
+                width={800}
+                height={1000}
+                loading="lazy"
+                className="w-full h-auto aspect-[4/5] object-cover rounded-3xl [corner-shape:squircle] ring-1 ring-white/10 grayscale-[15%]"
+              />
+            </picture>
           </motion.div>
 
           <motion.div

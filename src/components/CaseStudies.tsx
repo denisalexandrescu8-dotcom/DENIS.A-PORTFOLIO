@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
+import { PROJECT_PREVIEWS } from '../lib/previews';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -25,6 +26,8 @@ const ProjectCard: React.FC<{
   layoutVariant: 'hero-wide' | 'asymmetric-left' | 'asymmetric-right' | 'narrow-left' | 'wide-right' | 'staggered';
 }> = ({ project, index, layoutVariant }) => {
   const [imgFailed, setImgFailed] = useState(false);
+  const preview = PROJECT_PREVIEWS[project.id];
+  const previewRef = useRef<HTMLVideoElement>(null);
 
   const primaryIsVideo = isVideoUrl(project.image);
   const fallbackStaticImage =
@@ -67,6 +70,11 @@ const ProjectCard: React.FC<{
     >
       <Link
         to={`/project/${project.id}`}
+        onMouseEnter={() => previewRef.current?.play().catch(() => {})}
+        onMouseLeave={() => {
+          const v = previewRef.current;
+          if (v) { v.pause(); v.currentTime = 0; }
+        }}
         className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-2xl"
       >
         {/* Sculptural Soft-Radius Artwork Stage (Zero Box Chrome) */}
@@ -110,6 +118,19 @@ const ProjectCard: React.FC<{
                 onError={() => setImgFailed(true)}
               />
             </picture>
+          )}
+
+          {preview && (
+            <video
+              ref={previewRef}
+              src={preview}
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+            />
           )}
 
           {/* Subtle Corner Video Indicator */}
