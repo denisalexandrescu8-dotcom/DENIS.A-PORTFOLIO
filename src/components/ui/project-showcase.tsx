@@ -108,7 +108,7 @@ export const ProjectShowcase = memo(({ projects }: ProjectShowcaseProps) => {
                 />
               )}
               {activePreview.hasVideo && (
-                <div className="absolute top-3 right-3 flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[#F4F4F0] bg-[#050505]/85 px-2 py-0.5 rounded-xs border border-white/15">
+                <div className="absolute top-3 right-3 flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-[#F4F4F0] bg-[#050505]/85 px-2 py-0.5 rounded-xs border border-white/15">
                   <Play size={10} className="fill-current text-premium-gold" />
                   <span>Video</span>
                 </div>
@@ -138,7 +138,7 @@ export const ProjectShowcase = memo(({ projects }: ProjectShowcaseProps) => {
                 <div className="relative flex items-center justify-between gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-4">
-                      <span className="text-xs font-mono text-white/50 tabular-nums shrink-0">
+                      <span className="text-xs font-mono text-white/60 tabular-nums shrink-0">
                         {project.year}
                       </span>
                       <span aria-hidden="true" className="h-3.5 w-px bg-white/15 shrink-0" />
@@ -167,7 +167,7 @@ export const ProjectShowcase = memo(({ projects }: ProjectShowcaseProps) => {
                   {/* Mobile Thumbnail */}
                   <div className="lg:hidden w-24 h-16 rounded-sm overflow-hidden border border-white/15 shrink-0 relative bg-[#0B0B0D] flex items-center justify-center">
                     {thumbFailed ? (
-                      <span className="text-[10px] font-mono text-white/40 uppercase">{project.year}</span>
+                      <span className="text-xs font-mono text-white/60 uppercase">{project.year}</span>
                     ) : mobileMedia.isVideo ? (
                       mobileMedia.url.includes('drive.google.com') ? (
                         <div className="w-full h-full bg-[#0B0B0D] flex items-center justify-center text-premium-gold">
