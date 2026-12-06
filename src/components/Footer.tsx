@@ -13,7 +13,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs font-mono tracking-wide text-white/50 pt-6 border-t border-white/[0.08]">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs font-mono tracking-wide text-white/60 pt-6 border-t border-white/[0.08]">
           <div>
             © 2026 Denis Alexandrescu. {content.footer.rights}
           </div>

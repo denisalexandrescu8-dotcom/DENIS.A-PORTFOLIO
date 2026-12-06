@@ -7,7 +7,7 @@ export default function TrustBar() {
   return (
     <section className="py-10 border-y border-white/[0.08] overflow-hidden">
       <div className="editorial-container mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <p className="text-xs font-mono tracking-wider uppercase text-white/50">
+        <p className="text-xs font-mono tracking-wider uppercase text-white/60">
           {content.trustSectionHeadline}
         </p>
       </div>

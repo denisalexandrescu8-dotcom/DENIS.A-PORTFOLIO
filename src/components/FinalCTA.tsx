@@ -243,7 +243,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
                 <div className="flex items-center gap-3.5 min-w-0">
                   <Mail size={17} className="text-premium-gold shrink-0" />
                   <div className="min-w-0">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-white/50 mb-0.5">
+                    <div className="text-xs font-mono uppercase tracking-wider text-white/60 mb-0.5">
                       {content.contact.directEmailLabel}
                     </div>
                     <div className="text-sm sm:text-base break-all font-medium text-[#F4F4F0]">
@@ -317,7 +317,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="text-[11px] font-mono uppercase tracking-wider text-white/60 block mb-1"
+                  className="text-xs font-mono uppercase tracking-wider text-white/60 block mb-1"
                 >
                   {content.contact.form.nameLabel} *
                 </label>
@@ -335,7 +335,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="text-[11px] font-mono uppercase tracking-wider text-white/60 block mb-1"
+                  className="text-xs font-mono uppercase tracking-wider text-white/60 block mb-1"
                 >
                   {content.contact.form.emailLabel} *
                 </label>
@@ -354,7 +354,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
 
             {/* Project Type — Sculptural Pill Selectors */}
             <fieldset className="space-y-3.5">
-              <legend className="text-[11px] font-mono uppercase tracking-wider text-white/60">
+              <legend className="text-xs font-mono uppercase tracking-wider text-white/60">
                 {content.contact.form.projectTypeLabel}
               </legend>
               <div
@@ -388,7 +388,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
 
             {/* Budget — Sculptural Pill Selectors */}
             <fieldset className="space-y-3.5">
-              <legend className="text-[11px] font-mono uppercase tracking-wider text-white/60">
+              <legend className="text-xs font-mono uppercase tracking-wider text-white/60">
                 {content.contact.form.budgetLabel}
               </legend>
               <div
@@ -422,7 +422,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
             <div>
               <label
                 htmlFor="contact-message"
-                className="text-[11px] font-mono uppercase tracking-wider text-white/60 block mb-1"
+                className="text-xs font-mono uppercase tracking-wider text-white/60 block mb-1"
               >
                 {content.contact.form.messageLabel} *
               </label>

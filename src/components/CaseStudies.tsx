@@ -11,12 +11,17 @@ const isVideoUrl = (url: string) =>
   (url.match(/\.(mp4|webm|ogg|mov)$/i) ||
     (url.includes('drive.google.com/file/d/') && url.includes('/preview')));
 
+// Curated order: the home already opens with the showcase (Tabletop Creator, Anna, Teros, L'Heure d'Or),
+// so the selected work shows the rest and the whole portfolio is on the home page once, with no repeats.
+const FEATURED_IDS = ['conef-2025', 'luxe-wear-launch', 'arcade-shangoclub', 'techflow-web', 'templum-social', 'puerta-madriz'];
+const FEATURED_LAYOUT = ['hero-wide', 'asymmetric-left', 'asymmetric-right', 'narrow-left', 'wide-right', 'hero-wide'] as const;
+
 const isBrandingCategory = (category: string) => category.toLowerCase().includes('branding');
 
 const ProjectCard: React.FC<{
   project: any;
   index: number;
-  layoutVariant: 'hero-wide' | 'asymmetric-left' | 'asymmetric-right' | 'staggered';
+  layoutVariant: 'hero-wide' | 'asymmetric-left' | 'asymmetric-right' | 'narrow-left' | 'wide-right' | 'staggered';
 }> = ({ project, index, layoutVariant }) => {
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -36,6 +41,10 @@ const ProjectCard: React.FC<{
       ? 'lg:col-span-7'
       : layoutVariant === 'asymmetric-right'
       ? 'lg:col-span-5 lg:mt-16'
+      : layoutVariant === 'narrow-left'
+      ? 'lg:col-span-5'
+      : layoutVariant === 'wide-right'
+      ? 'lg:col-span-7 lg:mt-16'
       : index % 2 === 1
       ? 'lg:col-span-6 lg:mt-14'
       : 'lg:col-span-6';
@@ -43,7 +52,7 @@ const ProjectCard: React.FC<{
   const aspectClass =
     layoutVariant === 'hero-wide'
       ? 'aspect-[16/10] lg:aspect-[21/9]'
-      : layoutVariant === 'asymmetric-right'
+      : layoutVariant === 'asymmetric-right' || layoutVariant === 'narrow-left'
       ? 'aspect-[4/3]'
       : 'aspect-[16/10]';
 
@@ -61,7 +70,7 @@ const ProjectCard: React.FC<{
       >
         {/* Sculptural Soft-Radius Artwork Stage (Zero Box Chrome) */}
         <div
-          className={`relative overflow-hidden rounded-2xl bg-[#09090C] ring-1 ring-white/[0.1] group-hover:ring-white/30 shadow-[0_24px_70px_rgba(0,0,0,0.65)] transition-all duration-300 ${aspectClass}`}
+          className={`relative overflow-hidden rounded-2xl [corner-shape:squircle] bg-[#09090C] ring-1 ring-white/[0.1] group-hover:ring-white/30 shadow-[0_24px_70px_rgba(0,0,0,0.65)] transition-all duration-300 ${aspectClass}`}
         >
           {imgFailed ? (
             <div className="w-full h-full bg-[#0B0B0D] flex items-center justify-center p-8">
@@ -100,8 +109,8 @@ const ProjectCard: React.FC<{
           )}
 
           {/* Subtle Corner Video Indicator */}
-          {primaryIsVideo && (
-            <div className="absolute top-4 right-4 flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-[#F4F4F0] bg-black/70 backdrop-blur-md px-3 py-1 rounded-full">
+          {(primaryIsVideo || /v[ií]deo|motion/i.test(project.category)) && (
+            <div className="absolute top-4 right-4 flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-[#F4F4F0] bg-black/70 backdrop-blur-md px-3 py-1 rounded-full">
               <Play size={10} className="fill-current text-premium-gold" />
               <span>Video</span>
             </div>
@@ -121,13 +130,17 @@ const ProjectCard: React.FC<{
               />
             </div>
             <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-white/60 font-light">
-              <span>{project.client}</span>
-              <span aria-hidden="true" className="h-3 w-px bg-white/20" />
+              {project.client !== project.title && (
+                <>
+                  <span>{project.client}</span>
+                  <span aria-hidden="true" className="h-3 w-px bg-white/20" />
+                </>
+              )}
               <span className="text-white/80">{project.category}</span>
             </div>
           </div>
 
-          <span className="text-xs font-mono text-white/45 tabular-nums shrink-0">
+          <span className="text-xs font-mono text-white/60 tabular-nums shrink-0">
             {project.year}
           </span>
         </div>
@@ -140,35 +153,25 @@ export default function CaseStudies() {
   const { content, language } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<HomeFilterKey>('all');
 
-  const [randomFeaturedIds] = useState<string[]>(() => {
-    const ids = content.archive.projects.map((p) => p.id);
-    for (let i = ids.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [ids[i], ids[j]] = [ids[j], ids[i]];
-    }
-    return ids.slice(0, 3);
-  });
 
   const displayedProjects = useMemo(() => {
     const all = content.archive.projects;
     if (activeFilter === 'branding') {
       return all
         .filter((p) => isBrandingCategory(p.category))
-        .slice(0, 4)
         .map((p) => ({ ...p, title: p.project }));
     }
     if (activeFilter === 'video-social') {
       return all
         .filter((p) => !isBrandingCategory(p.category))
-        .slice(0, 4)
         .map((p) => ({ ...p, title: p.project }));
     }
     const byId = new Map(all.map((p) => [p.id, p]));
-    return randomFeaturedIds
+    return FEATURED_IDS
       .map((id) => byId.get(id))
       .filter((p): p is (typeof all)[number] => Boolean(p))
       .map((p) => ({ ...p, title: p.project }));
-  }, [content.archive.projects, activeFilter, randomFeaturedIds]);
+  }, [content.archive.projects, activeFilter]);
 
   const filterTabs: { key: HomeFilterKey; label: string }[] = [
     { key: 'all', label: language === 'es' ? 'Todos' : 'All' },
@@ -240,14 +243,7 @@ export default function CaseStudies() {
         {/* Asymmetric Editorial 12-Column Gallery */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 lg:gap-x-10 gap-y-12 lg:gap-y-16 items-start">
           {displayedProjects.map((project, index) => {
-            const layoutVariant =
-              activeFilter === 'all'
-                ? index === 0
-                  ? 'hero-wide'
-                  : index === 1
-                  ? 'asymmetric-left'
-                  : 'asymmetric-right'
-                : 'staggered';
+            const layoutVariant = activeFilter === 'all' ? FEATURED_LAYOUT[index % FEATURED_LAYOUT.length] : 'staggered';
             return (
               <ProjectCard
                 key={`${activeFilter}-${project.id}`}

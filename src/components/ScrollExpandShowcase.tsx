@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 
-const SHOWCASE_IDS = ['vanguard-campaign', 'creator-pro-assets', 'arcade-shangoclub', 'conef-2025'];
+const SHOWCASE_IDS = ['tabletop-creator', 'creator-pro-assets', 'teros-motion', 'vanguard-campaign'];
 
 export default function ScrollExpandShowcase() {
   const { content, language } = useLanguage();
@@ -54,7 +54,7 @@ export default function ScrollExpandShowcase() {
         className="max-w-[1360px] mx-auto will-change-transform"
       >
         {/* Frameless Sculptural Cinema Stage */}
-        <div className="relative rounded-2xl overflow-hidden shadow-[0_40px_120px_rgba(0,0,0,0.85)] ring-1 ring-white/[0.12] bg-[#070709]">
+        <div className="relative rounded-2xl [corner-shape:squircle] overflow-hidden shadow-[0_40px_120px_rgba(0,0,0,0.85)] ring-1 ring-white/[0.12] bg-[#070709]">
           <Link
             to={`/project/${activeProject.id}`}
             className="group relative block aspect-[16/10] sm:aspect-[16/9] lg:aspect-[21/9] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-premium-gold"
@@ -102,8 +102,12 @@ export default function ScrollExpandShowcase() {
                     {String(activeIndex + 1).padStart(2, '0')} / {String(showcaseProjects.length).padStart(2, '0')}
                   </span>
                   <span aria-hidden="true" className="h-3 w-px bg-white/30" />
-                  <span>{activeProject.client}</span>
-                  <span aria-hidden="true" className="h-3 w-px bg-white/30" />
+                  {activeProject.client !== activeProject.project && (
+                    <>
+                      <span>{activeProject.client}</span>
+                      <span aria-hidden="true" className="h-3 w-px bg-white/30" />
+                    </>
+                  )}
                   <span className="text-white/90">{activeProject.category}</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-semibold text-[#F4F4F0] tracking-tight">

@@ -1,8 +1,6 @@
-import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { SphereSwarmCanvas } from './ui/sphere-swarm-canvas';
 
 const serviceToFormOptionIndex: Record<string, number> = {
   'brand-identity': 0,
@@ -17,10 +15,8 @@ interface ServicesProps {
 
 export default function Services({ onSelectService }: ServicesProps) {
   const { content, language } = useLanguage();
-  const [activeShapeIndex, setActiveShapeIndex] = useState(0);
 
   const handleServiceSelect = (serviceId: string, index: number) => {
-    setActiveShapeIndex(index);
     const optionIndex = serviceToFormOptionIndex[serviceId] ?? Math.min(index, 3);
     if (onSelectService) {
       onSelectService(optionIndex);
@@ -30,18 +26,9 @@ export default function Services({ onSelectService }: ServicesProps) {
   };
 
   return (
-    <section
-      id="services"
-      className="section-padding border-t border-white/[0.08] relative overflow-hidden"
-    >
-      {/* Full-Section Unobstructed Interactive 3D Particle Swarm Background */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <SphereSwarmCanvas activeShapeIndex={activeShapeIndex} />
-      </div>
-
-      <div className="editorial-container relative z-10">
-        {/* Section Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-16">
+    <section id="services" className="section-padding border-t border-white/[0.08]">
+      <div className="editorial-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12">
           <div className="lg:col-span-5">
             <h2 className="text-3xl sm:text-5xl font-display font-semibold text-[#F4F4F0]">
               {content.services.sectionTitle}
@@ -54,12 +41,15 @@ export default function Services({ onSelectService }: ServicesProps) {
           </div>
         </div>
 
-        {/* Open Architectural Service Index Floating Directly Over the 3D Swarm (Zero Boxes) */}
-        <div className="border-t border-white/[0.14]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {content.services.list.map((service, index) => {
-            const isActive = activeShapeIndex === index;
             const cleanTitle = service.title.replace(/^\d+\.\s*/, '');
-
+            const deliverables = service.deliverables.map((item) => (
+              <li key={item} className="flex items-start gap-3 text-sm text-white/80 font-light leading-relaxed">
+                <span aria-hidden="true" className="w-3 h-px shrink-0 mt-2.5 bg-white/40" />
+                <span>{item}</span>
+              </li>
+            ));
             return (
               <motion.div
                 key={service.id}
@@ -67,84 +57,28 @@ export default function Services({ onSelectService }: ServicesProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.4, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                onMouseEnter={() => setActiveShapeIndex(index)}
-                onFocus={() => setActiveShapeIndex(index)}
-                className={`group relative py-10 sm:py-12 border-b transition-colors duration-300 ${
-                  isActive ? 'border-[#F4F4F0]/45' : 'border-white/[0.12]'
-                }`}
+                className="group flex flex-col p-6 sm:p-8 rounded-[2rem] [corner-shape:squircle] bg-white/[0.035] ring-1 ring-white/[0.09] hover:bg-white/[0.06] hover:ring-white/20 transition-colors duration-200"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-                  {/* Column 1: Sculptural Index Numeral */}
-                  <div className="lg:col-span-2 flex items-center gap-4">
-                    <span
-                      className={`text-2xl sm:text-3xl font-mono tabular-nums tracking-tight transition-colors duration-300 ${
-                        isActive ? 'text-[#F4F4F0]' : 'text-white/30 group-hover:text-white/60'
-                      }`}
-                    >
-                      0{index + 1}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={`h-px flex-1 lg:max-w-[40px] transition-all duration-300 ${
-                        isActive ? 'bg-[#F4F4F0] w-10' : 'bg-white/15 w-5'
-                      }`}
-                    />
-                  </div>
-
-                  {/* Column 2: Service Title & Editorial Narrative */}
-                  <div className="lg:col-span-5">
-                    <h3
-                      className={`text-2xl sm:text-3xl font-display font-semibold mb-3.5 transition-colors duration-200 ${
-                        isActive ? 'text-white' : 'text-[#F4F4F0]/85 group-hover:text-white'
-                      }`}
-                    >
-                      {cleanTitle}
-                    </h3>
-                    <p className="text-white/75 font-light leading-relaxed text-[15px] sm:text-base max-w-[46ch]">
-                      {service.description}
-                    </p>
-                  </div>
-
-                  {/* Column 3: Open Deliverables + Direct Service CTA */}
-                  <div className="lg:col-span-5 flex flex-col justify-between gap-6 lg:pl-6">
-                    <ul className="space-y-2.5">
-                      {service.deliverables.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-3 text-sm text-white/85 font-light leading-relaxed"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className={`w-3 h-px shrink-0 mt-2.5 transition-colors duration-200 ${
-                              isActive ? 'bg-[#F4F4F0]' : 'bg-white/30 group-hover:bg-[#F4F4F0]'
-                            }`}
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div>
-                      <button
-                        type="button"
-                        onClick={() => handleServiceSelect(service.id, index)}
-                        className={`inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-xs ${
-                          isActive
-                            ? 'text-[#F4F4F0]'
-                            : 'text-white/65 hover:text-[#F4F4F0]'
-                        }`}
-                      >
-                        <span>
-                          {language === 'es' ? 'Consultar este servicio' : 'Inquire About This Service'}
-                        </span>
-                        <ArrowRight
-                          size={14}
-                          className="group-hover:translate-x-1 transition-transform"
-                        />
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                <span className="text-sm font-mono tabular-nums text-white/60 mb-5">0{index + 1}</span>
+                <h3 className="text-2xl sm:text-[1.7rem] font-display font-semibold text-[#F4F4F0] mb-3">{cleanTitle}</h3>
+                <p className="text-white/75 font-light leading-relaxed text-[15px] sm:text-base mb-6">{service.description}</p>
+                {/* Mobile folds the deliverables to keep the page short; desktop shows them */}
+                <details className="md:hidden mb-6 pt-4 border-t border-white/[0.08] group/inc">
+                  <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-display font-medium text-white/80 flex items-center justify-between">
+                    <span>{language === 'es' ? 'Qué incluye' : "What's included"}</span>
+                    <span aria-hidden="true" className="text-white/60 transition-transform group-open/inc:rotate-45 text-lg leading-none">+</span>
+                  </summary>
+                  <ul className="space-y-2 pt-4">{deliverables}</ul>
+                </details>
+                <ul className="hidden md:block space-y-2 mb-7 pt-5 border-t border-white/[0.08]">{deliverables}</ul>
+                <button
+                  type="button"
+                  onClick={() => handleServiceSelect(service.id, index)}
+                  className="mt-auto self-start inline-flex items-center gap-2 text-sm font-display font-medium text-[#F4F4F0] border-b border-white/25 hover:border-[#F4F4F0] py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+                >
+                  <span>{language === 'es' ? 'Consultar este servicio' : 'Ask about this service'}</span>
+                  <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                </button>
               </motion.div>
             );
           })}

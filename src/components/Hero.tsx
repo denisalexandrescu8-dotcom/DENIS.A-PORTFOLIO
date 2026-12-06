@@ -38,9 +38,7 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
             className="text-[2.35rem] sm:text-6xl lg:text-[4.35rem] xl:text-[5rem] font-display font-semibold leading-[1.01] tracking-[-0.045em] text-[#F4F4F0] mb-10 text-balance"
           >
-            <span className="bg-clip-text text-transparent bg-gradient-to-b from-white via-[#F4F4F0] to-white/70">
-              {content.hero.h1}
-            </span>
+            {content.hero.h1}
           </motion.h1>
 
           {/* Editorial Subheadline + Single Focal CTA & Borderless Secondary Link */}
@@ -88,7 +86,7 @@ export default function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.45, delay: 0.18 }}
-              className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-white/50 tracking-wide"
+              className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-white/60 tracking-wide"
             >
               {microcopyItems.map((item, idx) => (
                 <React.Fragment key={idx}>
