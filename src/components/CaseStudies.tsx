@@ -25,6 +25,7 @@ const ProjectCard: React.FC<{
   index: number;
   layoutVariant: 'hero-wide' | 'asymmetric-left' | 'asymmetric-right' | 'narrow-left' | 'wide-right' | 'staggered';
 }> = ({ project, index, layoutVariant }) => {
+  const { content } = useLanguage();
   const [imgFailed, setImgFailed] = useState(false);
   const preview = PROJECT_PREVIEWS[project.id];
   const previewRef = useRef<HTMLVideoElement>(null);
@@ -137,7 +138,7 @@ const ProjectCard: React.FC<{
           {(primaryIsVideo || /v[ií]deo|motion/i.test(project.category)) && (
             <div className="absolute top-4 right-4 flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-[#F4F4F0] bg-black/70 backdrop-blur-md px-3 py-1 rounded-full">
               <Play size={10} className="fill-current text-premium-gold" />
-              <span>Video</span>
+              <span>{content.ui.videoBadge}</span>
             </div>
           )}
         </div>
