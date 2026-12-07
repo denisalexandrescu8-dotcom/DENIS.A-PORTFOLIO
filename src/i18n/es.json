@@ -6,10 +6,10 @@
     "location": "España"
   },
   "topBannerItems": [
-    "Disponibilidad para nuevos proyectos",
-    "Respuesta y primera valoración en menos de 24 h"
+    "Disponible para nuevos proyectos",
+    "Respuesta en menos de 24 h"
   ],
-  "trustSectionHeadline": "Identidades visuales y motion graphics para marcas y clientes en España y fuera de ella.",
+  "trustSectionHeadline": "Marcas con las que he trabajado",
   "trustBrands": [
     "Tabletop Creator",
     "Teros",
@@ -38,7 +38,8 @@
     "languageToggle": "EN",
     "thanks": "Mensaje recibido",
     "backToForm": "Volver al formulario",
-    "allRightsReserved": "Todos los derechos reservados"
+    "allRightsReserved": "Todos los derechos reservados",
+    "videoBadge": "Vídeo"
   },
   "seo": {
     "title": "Denis Alexandrescu | Motion graphics e identidad visual",
@@ -47,9 +48,9 @@
   "hero": {
     "h1": "Marcas que se reconocen.",
     "h1Accent": "Y que se mueven.",
-    "subheadline": "Diseño identidades visuales y las llevo al movimiento: motion graphics para tráileres, tutoriales y lanzamientos con el mismo criterio gráfico que la marca. Hablas directamente con quien hace el trabajo, con alcance y fechas cerradas antes de empezar.",
+    "subheadline": "Diseño identidades visuales y las llevo al movimiento: tráileres, tutoriales y lanzamientos con el mismo criterio gráfico que tu marca.",
     "primaryCta": "Cuéntame tu proyecto",
-    "secondaryCta": "Ver trabajos seleccionados",
+    "secondaryCta": "Ver trabajos",
     "microcopyItems": [
       "Trato directo sin intermediarios",
       "Plazos fijados por escrito antes de empezar",
@@ -64,17 +65,17 @@
   },
   "caseStudies": {
     "sectionTitle": "Trabajos seleccionados",
-    "sectionSubtitle": "Identidad visual y motion graphics para productos digitales, relojería, eventos, gastronomía y ocio. Cada encargo resuelto a medida según su contexto.",
-    "viewAllCta": "Ver todos los proyectos en el archivo"
+    "sectionSubtitle": "De una app para crear juegos de mesa a una firma de alta relojería: identidad y motion para sectores muy distintos, cada uno con su propio lenguaje.",
+    "viewAllCta": "Ver todos los proyectos"
   },
   "services": {
     "sectionTitle": "Servicios",
-    "sectionSubtitle": "Cuatro líneas de trabajo para construir una marca, darle movimiento y acompañarla con piezas gráficas, siempre con alcance delimitado desde el primer día.",
+    "sectionSubtitle": "Cuatro formas de trabajar juntos: crear tu marca, darle movimiento, producir sus piezas o poner orden en lo que ya tienes. Siempre con el alcance cerrado desde el primer día.",
     "list": [
       {
         "id": "brand-identity",
         "title": "1. Identidad visual completa",
-        "description": "Para empresas que salen al mercado o negocios consolidados cuya imagen actual se ha quedado por detrás de la calidad real de su producto o servicio.",
+        "description": "Para negocios que empiezan o cuya imagen se ha quedado por detrás de lo que realmente ofrecen.",
         "icon": "Palette",
         "deliverables": [
           "Logotipo principal, símbolo y versiones adaptadas a cada formato",
@@ -87,7 +88,7 @@
       {
         "id": "video-editing",
         "title": "2. Motion graphics",
-        "description": "Para productos digitales, marcas y empresas que necesitan explicar, lanzar o presentar algo en movimiento con el mismo cuidado que su identidad.",
+        "description": "Para productos y marcas que necesitan explicar, lanzar o presentar algo en movimiento, con el mismo cuidado que su identidad.",
         "icon": "Video",
         "deliverables": [
           "Tráileres y vídeos de lanzamiento",
@@ -100,11 +101,11 @@
       {
         "id": "graphic-pieces",
         "title": "3. Piezas gráficas y cartelería",
-        "description": "Diseño de activos visuales de alto impacto para lanzamientos comerciales, eventos presenciales, ciclos de contenido o campañas de publicidad.",
+        "description": "Carteles, miniaturas y creatividades para lanzamientos, eventos, contenido recurrente o campañas de publicidad.",
         "icon": "Share2",
         "deliverables": [
           "Cartelería impresa y digital para eventos, locales y promociones",
-          "Miniaturas de alta retención para canales de YouTube",
+          "Miniaturas de YouTube con una línea gráfica reconocible",
           "Creatividades estáticas y en movimiento para anuncios y redes sociales",
           "Adaptación de formatos lista para publicar o enviar a imprenta"
         ]
@@ -112,7 +113,7 @@
       {
         "id": "art-direction",
         "title": "4. Dirección de arte puntual",
-        "description": "Supervisión del criterio estético de un lanzamiento o auditoría visual de una marca que necesita recuperar orden y coherencia antes de producir nuevas piezas.",
+        "description": "Para marcas que necesitan recuperar orden y coherencia antes de producir más piezas, o una mirada experta durante un lanzamiento.",
         "icon": "Target",
         "deliverables": [
           "Diagnóstico visual de la marca y de sus canales actuales",
@@ -132,7 +133,7 @@
       },
       {
         "title": "Dos rondas de revisión incluidas",
-        "description": "Margen estructurado en cada fase para pulir cualquier detalle dentro del alcance acordado."
+        "description": "En cada fase, para pulir los detalles dentro del alcance acordado."
       },
       {
         "title": "Trato directo con quien diseña",
@@ -146,22 +147,22 @@
   },
   "about": {
     "badge": "Sobre mí",
-    "headline": "Criterio visual, oficio técnico y comunicación sin intermediarios",
+    "headline": "Pienso como diseñador. Monto como editor.",
     "paragraphs": [
-      "Soy Denis Alexandrescu, diseñador gráfico y motion designer con base en España. Graduado en Comunicación Audiovisual, hago identidad visual y motion graphics para clientes directos y estudios desde 2024.",
-      "Hablas conmigo, que soy quien decide lo visual y quien entrega el archivo. Sin intermediarios y en la fecha pactada.",
-      "He trabajado para productos digitales, alta relojería, congresos, restauración, ocio nocturno y marcas personales. Cada proyecto empieza por el problema real del cliente, nunca por una plantilla."
+      "Soy Denis Alexandrescu, diseñador gráfico y motion designer con base en España. Desde 2024 hago identidad visual y motion graphics para clientes directos y estudios.",
+      "Trabajo entre dos mundos que casi siempre van por separado: el diseño de marca y el vídeo. Por eso mis identidades ya piensan en cómo se van a animar, y mis vídeos respetan la tipografía y el color de la marca.",
+      "He trabajado para productos digitales, alta relojería, congresos, restaurantes, ocio nocturno y marcas personales. Cada proyecto empieza por el problema real del cliente, nunca por una plantilla."
     ],
     "photoAlt": "Denis Alexandrescu, diseñador gráfico y motion designer",
     "agencyBlock": {
       "title": "Colaboración con agencias, productoras y estudios",
-      "description": "Además de trabajar con clientes finales, me integro puntualmente como refuerzo externo de identidad visual, motion graphics y cartelería para estudios y agencias que necesitan ampliar capacidad sin perder nivel de acabado. Si encajo en tu flujo de trabajo, escríbeme a",
+      "description": "También colaboro como refuerzo externo con estudios, agencias y productoras que necesitan más manos en identidad visual, motion graphics o cartelería sin bajar el nivel. Si encajo en tu equipo, escríbeme a",
       "email": "denisalexandrescu8@gmail.com"
     }
   },
   "process": {
     "sectionTitle": "Cómo trabajo",
-    "sectionSubtitle": "Un proceso en cuatro pasos diseñado para evitar malentendidos, proteger tus plazos y llegar al resultado final sin fricción.",
+    "sectionSubtitle": "Cuatro pasos para que sepas en todo momento qué se hace, cuándo y cuánto cuesta.",
     "steps": [
       {
         "number": "01",
@@ -171,28 +172,28 @@
       {
         "number": "02",
         "title": "Dirección y primera propuesta",
-        "description": "Presento el camino visual construido con aplicaciones reales de marca o un primer corte completo de vídeo para evaluar narrativa, ritmo y tono sobre seguro."
+        "description": "Te presento la dirección visual aplicada a piezas reales de tu marca, o un primer montaje completo del vídeo, para valorar narrativa, ritmo y tono antes de seguir."
       },
       {
         "number": "03",
         "title": "Refinamiento y revisiones",
-        "description": "Con dos rondas de revisión incluidas, ajustamos tipografías, proporciones, color, ritmo de montaje o grafismos hasta que cada pieza funcione con precisión."
+        "description": "Ajustamos tipografía, proporciones, color, ritmo de montaje o grafismos hasta que cada pieza funcione como debe."
       },
       {
         "number": "04",
         "title": "Entrega final organizada",
-        "description": "Recibes un paquete de archivos limpio y estructurado por carpetas: maestros vectoriales, licencias/fuentes, perfiles de imprenta y web, o másters de vídeo listos para publicar."
+        "description": "Recibes todo ordenado por carpetas: vectores editables, fuentes y licencias, versiones para imprenta y web o másters de vídeo listos para publicar."
       }
     ]
   },
   "contact": {
     "h2": "Hablemos de tu próximo proyecto",
-    "subtitle": "Cuéntame qué necesitas desarrollar y en qué plazos te mueves. Te responderé en menos de 24 horas con una primera valoración realista y disponibilidad de fechas.",
+    "subtitle": "Cuéntame qué necesitas y para cuándo. Te respondo con una primera valoración realista y las fechas que tengo disponibles.",
     "directEmailLabel": "Correo directo",
     "directEmail": "denisalexandrescu8@gmail.com",
-    "whatsappLabel": "Escribir por WhatsApp directo",
+    "whatsappLabel": "Escríbeme por WhatsApp",
     "whatsappMessageText": "Hola Denis, me gustaría comentarte un proyecto y consultar tu disponibilidad.",
-    "successMessage": "He recibido los detalles de tu encargo. Te responderé por correo en menos de 24 h con una primera valoración de enfoque, fechas y presupuesto.",
+    "successMessage": "Gracias por escribir. Te respondo por correo en menos de 24 h con una primera valoración de enfoque, fechas y presupuesto.",
     "form": {
       "nameLabel": "Nombre o empresa",
       "namePlaceholder": "Tu nombre o el de tu marca",
@@ -215,24 +216,24 @@
       ],
       "messageLabel": "Detalles del encargo",
       "messagePlaceholder": "Describe brevemente qué buscas, qué piezas o vídeos necesitas, enlaces de referencia si los tienes y fecha objetivo.",
-      "submitButton": "Solicitar valoración y presupuesto",
-      "microcopy": "Respuesta directa por correo en menos de 24 h con disponibilidad y presupuesto orientativo."
+      "submitButton": "Solicitar presupuesto",
+      "microcopy": "Te respondo por correo en menos de 24 h con disponibilidad y un presupuesto orientativo."
     }
   },
   "footer": {
-    "bio": "Diseñador gráfico y editor audiovisual con base en España. Identidad visual, dirección gráfica y postproducción de vídeo para marcas, creadores y agencias.",
+    "bio": "Diseñador gráfico y motion designer con base en España. Identidad visual y motion graphics para marcas, productos digitales, estudios y agencias.",
     "rights": "Todos los derechos reservados."
   },
   "projectDetailClosing": {
     "title": "¿Tienes en mente un proyecto similar?",
-    "subtitle": "Cuéntame qué necesitas construir y te responderé en menos de 24 h con disponibilidad de fechas y una primera valoración de presupuesto.",
-    "primaryCta": "Solicitar presupuesto para este servicio",
-    "secondaryCta": "Explorar más proyectos"
+    "subtitle": "Cuéntame qué necesitas y te preparo una primera valoración con fechas y presupuesto.",
+    "primaryCta": "Quiero algo parecido",
+    "secondaryCta": "Ver más proyectos"
   },
   "archive": {
     "title": "Archivo de",
     "titleHighlight": "Proyectos",
-    "subtitle": "Catálogo completo de identidades visuales, campañas gráficas y producciones de vídeo realizadas para clientes.",
+    "subtitle": "Todos los proyectos: identidades visuales, campañas gráficas y vídeo para clientes.",
     "projects": [
       {
         "id": "tabletop-creator",

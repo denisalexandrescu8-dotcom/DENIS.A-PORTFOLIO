@@ -7,9 +7,9 @@
   },
   "topBannerItems": [
     "Available for new projects",
-    "Direct reply & initial estimate within 24 hours"
+    "Reply within 24 hours"
   ],
-  "trustSectionHeadline": "Visual identities and motion graphics for brands and clients in Spain and internationally.",
+  "trustSectionHeadline": "Brands I've worked with",
   "trustBrands": [
     "Tabletop Creator",
     "Teros",
@@ -38,7 +38,8 @@
     "languageToggle": "ES",
     "thanks": "Message Received",
     "backToForm": "Back to form",
-    "allRightsReserved": "All rights reserved"
+    "allRightsReserved": "All rights reserved",
+    "videoBadge": "Video"
   },
   "seo": {
     "title": "Denis Alexandrescu | Motion Graphics & Visual Identity",
@@ -47,11 +48,11 @@
   "hero": {
     "h1": "Brands people recognize.",
     "h1Accent": "Built to move.",
-    "subheadline": "I design visual identities and bring them to life: motion graphics for trailers, tutorials, and launches, built with the same graphic criteria as the brand. You work directly with the person doing the work, with scope and dates locked in before we start.",
-    "primaryCta": "Tell Me About Your Project",
-    "secondaryCta": "View Selected Work",
+    "subheadline": "I design visual identities and bring them to life in motion: trailers, tutorials and launches built with the same graphic standards as your brand.",
+    "primaryCta": "Tell me about your project",
+    "secondaryCta": "See my work",
     "microcopyItems": [
-      "Direct collaboration with no middlemen",
+      "Work directly with me, no middlemen",
       "Deadlines agreed in writing upfront",
       "Two revision rounds included"
     ]
@@ -63,31 +64,31 @@
     "mute": "Mute"
   },
   "caseStudies": {
-    "sectionTitle": "Selected Work",
-    "sectionSubtitle": "Visual identity and motion graphics across digital products, watch trading, events, hospitality, and nightlife. Every brief solved to fit its context.",
-    "viewAllCta": "See every project in the archive"
+    "sectionTitle": "Selected work",
+    "sectionSubtitle": "From an app for designing board games to a luxury watch dealer: identity and motion for very different industries, each with its own visual language.",
+    "viewAllCta": "See all projects"
   },
   "services": {
     "sectionTitle": "Services",
-    "sectionSubtitle": "Four areas to build a brand, give it motion, and support it with graphic pieces, always with clear scope from day one.",
+    "sectionSubtitle": "Four ways to work together: build your brand, give it motion, produce its pieces or bring order to what you already have. Always with a clear scope from day one.",
     "list": [
       {
         "id": "brand-identity",
-        "title": "1. Complete Visual Identity",
-        "description": "For emerging companies entering the market or established businesses whose visual presence no longer reflects the true quality of their product or service.",
+        "title": "1. Complete visual identity",
+        "description": "For businesses that are just starting out, or whose image has fallen behind what they actually offer.",
         "icon": "Palette",
         "deliverables": [
-          "Primary logotype, brand mark, and responsive usage variations",
-          "Curated color architecture and hierarchical typography system",
-          "Brand guidelines manual with clear usage and layout rules",
-          "Master vector package organized for print and digital production",
+          "Primary logo, brand mark and versions for every format",
+          "Color palette and typography system",
+          "Brand guidelines with clear usage rules",
+          "Final folder with editable vectors and exports for print and digital",
           "Typical turnaround: 3 to 4 weeks"
         ]
       },
       {
         "id": "video-editing",
-        "title": "2. Motion Graphics",
-        "description": "For digital products, brands, and companies that need to explain, launch, or present something in motion with the same care as their identity.",
+        "title": "2. Motion graphics",
+        "description": "For products and brands that need to explain, launch or present something in motion, with the same care as their identity.",
         "icon": "Video",
         "deliverables": [
           "Trailers and launch videos",
@@ -99,102 +100,102 @@
       },
       {
         "id": "graphic-pieces",
-        "title": "3. Graphic Assets & Posters",
-        "description": "High-impact visual collateral designed for commercial launches, live events, content series, or paid advertising campaigns.",
+        "title": "3. Graphic pieces & posters",
+        "description": "Posters, thumbnails and ad creatives for launches, events, recurring content or advertising campaigns.",
         "icon": "Share2",
         "deliverables": [
-          "Print and digital poster systems for events, venues, and promotions",
-          "High-retention YouTube thumbnails crafted with editorial composition",
-          "Static and motion ad creatives for social campaigns",
-          "Production-ready exports adapted across all required aspect ratios"
+          "Print and digital posters for events, venues and promotions",
+          "YouTube thumbnails with a recognizable visual style",
+          "Static and animated creatives for ads and social media",
+          "Every format adapted and ready to publish or print"
         ]
       },
       {
         "id": "art-direction",
-        "title": "4. Dedicated Art Direction",
-        "description": "Visual supervision for an upcoming campaign or an aesthetic audit for brands needing to restore order and consistency before producing new assets.",
+        "title": "4. One-off art direction",
+        "description": "For brands that need to restore order and consistency before producing more, or an expert eye during a launch.",
         "icon": "Target",
         "deliverables": [
-          "Visual audit of your current brand identity and publishing channels",
-          "Definition of visual references, framing, typography, and styling rules",
-          "Hands-on review of existing assets with actionable correction guidelines",
-          "Direct creative coordination alongside your internal or production team"
+          "Visual audit of your brand and current channels",
+          "Visual references, framing, typography and style rules",
+          "Review of existing pieces with a correction guide for your team",
+          "Hands-on support while the campaign is produced"
         ]
       }
     ]
   },
   "conditions": {
-    "sectionTitle": "Clear Terms Before Getting Started",
+    "sectionTitle": "Clear terms before we start",
     "items": [
       {
-        "title": "Deadlines fixed in writing",
-        "description": "Milestones and final delivery dates are locked in writing before any project work begins."
+        "title": "Deadlines agreed in writing",
+        "description": "Milestones and the final delivery date are set before the project begins."
       },
       {
         "title": "Two revision rounds included",
-        "description": "Structured feedback windows at each stage to refine details within the agreed scope."
+        "description": "At every stage, to polish details within the agreed scope."
       },
       {
-        "title": "Direct contact from start to finish",
-        "description": "Zero account managers or intermediaries: you discuss and review every step directly with me."
+        "title": "Work directly with the designer",
+        "description": "No sales reps or account managers: you discuss and review every step with me."
       },
       {
-        "title": "Booking & payment terms",
-        "description": "50% deposit upon kickoff and 50% prior to final master file delivery. Estimates valid for 15 days."
+        "title": "Booking & payment",
+        "description": "50% to start and 50% before the final files are delivered. Quotes are valid for 15 days."
       }
     ]
   },
   "about": {
     "badge": "About",
-    "headline": "Visual Discernment, Technical Craft, and Direct Communication",
+    "headline": "I think like a designer. I cut like an editor.",
     "paragraphs": [
-      "I'm Denis Alexandrescu, a graphic designer and motion designer based in Spain. With a degree in Audiovisual Communication, I've built visual identities and motion graphics for direct clients and studios since 2024.",
-      "You talk to me, the person who makes the visual calls and delivers the files. No middlemen, and on the agreed date.",
-      "I've worked for digital products, luxury watch traders, conferences, hospitality, nightlife and personal brands. Every project starts from the client's real problem, never from a template."
+      "I'm Denis Alexandrescu, a graphic designer and motion designer based in Spain. Since 2024 I've been creating visual identities and motion graphics for direct clients and studios.",
+      "I work across two worlds that usually stay apart: brand design and video. That's why my identities are built with animation in mind, and my videos respect the brand's typography and color.",
+      "I've worked for digital products, luxury watch dealers, conferences, restaurants, nightlife and personal brands. Every project starts from the client's real problem, never from a template."
     ],
     "photoAlt": "Denis Alexandrescu, graphic designer and motion designer",
     "agencyBlock": {
-      "title": "Collaborations with Agencies, Production Houses & Studios",
-      "description": "Alongside direct client projects, I partner selectively with design studios and agencies as external reinforcement for visual identity, motion graphics, and campaign graphics. If my work fits your roster, reach out at",
+      "title": "Working with agencies, studios and production companies",
+      "description": "I also team up with studios, agencies and production companies as extra hands for visual identity, motion graphics or posters, without lowering the bar. If I fit your team, write to me at",
       "email": "denisalexandrescu8@gmail.com"
     }
   },
   "process": {
-    "sectionTitle": "How I Work",
-    "sectionSubtitle": "A clear four-stage workflow built to eliminate guesswork, protect your schedule, and deliver ready-to-use assets without friction.",
+    "sectionTitle": "How I work",
+    "sectionSubtitle": "Four steps, so you always know what's being done, when, and what it costs.",
     "steps": [
       {
         "number": "01",
-        "title": "Brief & Scope Definition",
-        "description": "We align on goals, target audience, visual references, and required formats. Deliverables, timeline, and budget are confirmed in writing before kickoff."
+        "title": "Brief & scope",
+        "description": "We agree on goals, audience, visual references and formats. Budget, deliverables and dates are confirmed in writing before we start."
       },
       {
         "number": "02",
-        "title": "Visual Direction & First Cut",
-        "description": "I present a complete initial visual direction using real-world brand applications or a structured first video assembly to validate tone and pacing early."
+        "title": "Direction & first draft",
+        "description": "I show you the visual direction applied to real brand pieces, or a full first cut of the video, so we can judge story, pacing and tone before moving on."
       },
       {
         "number": "03",
-        "title": "Refinement & Revisions",
-        "description": "With two revision rounds included, we fine-tune typography, proportions, color grading, edit pacing, and motion graphics until every detail locks into place."
+        "title": "Refinement & revisions",
+        "description": "We fine-tune typography, proportions, color, edit pacing or graphics until every piece works as it should."
       },
       {
         "number": "04",
-        "title": "Organized Master Delivery",
-        "description": "You receive a clean, structured folder package: editable source vectors, font files, print and web exports, or publication-ready video masters."
+        "title": "Organized delivery",
+        "description": "You get everything sorted into folders: editable vectors, fonts and licenses, print and web versions, or video masters ready to publish."
       }
     ]
   },
   "contact": {
-    "h2": "Let's Talk About Your Next Project",
-    "subtitle": "Tell me what you need to build and your target timeline. I will reply within 24 hours with a realistic assessment, schedule availability, and estimate.",
+    "h2": "Let's talk about your next project",
+    "subtitle": "Tell me what you need and when. I'll get back to you with a realistic first assessment and my available dates.",
     "directEmailLabel": "Direct email",
     "directEmail": "denisalexandrescu8@gmail.com",
-    "whatsappLabel": "Message directly on WhatsApp",
+    "whatsappLabel": "Message me on WhatsApp",
     "whatsappMessageText": "Hi Denis, I'd like to discuss a project and check your schedule availability.",
-    "successMessage": "I have received your project details. I will reply by email within 24 hours with an initial evaluation of approach, dates, and budget.",
+    "successMessage": "Thanks for getting in touch. I'll reply by email within 24 hours with a first take on approach, dates and budget.",
     "form": {
-      "nameLabel": "Name or Company",
+      "nameLabel": "Name or company",
       "namePlaceholder": "Your name or brand name",
       "emailLabel": "Email address",
       "emailPlaceholder": "name@company.com",
@@ -215,24 +216,24 @@
       ],
       "messageLabel": "Project details",
       "messagePlaceholder": "Briefly describe what you need, deliverables or video formats, reference links if any, and your target deadline.",
-      "submitButton": "Request Assessment & Estimate",
-      "microcopy": "Direct email response within 24 hours with availability and an initial budget estimate."
+      "submitButton": "Request a quote",
+      "microcopy": "I'll reply by email within 24 hours with my availability and a rough quote."
     }
   },
   "footer": {
-    "bio": "Graphic designer and audiovisual editor based in Spain. Visual identity, art direction, and video post-production for brands, creators, and agencies.",
+    "bio": "Graphic designer and motion designer based in Spain. Visual identity and motion graphics for brands, digital products, studios and agencies.",
     "rights": "All rights reserved."
   },
   "projectDetailClosing": {
-    "title": "Planning a Similar Project?",
-    "subtitle": "Tell me what you need to build and I will reply within 24 hours with schedule availability and an initial budget assessment.",
-    "primaryCta": "Request an Estimate for This Service",
-    "secondaryCta": "Explore More Projects"
+    "title": "Have a similar project in mind?",
+    "subtitle": "Tell me what you need and I'll put together a first assessment with dates and budget.",
+    "primaryCta": "I want something similar",
+    "secondaryCta": "See more projects"
   },
   "archive": {
     "title": "Project",
     "titleHighlight": "Archive",
-    "subtitle": "Complete index of visual identities, graphic campaigns, and video productions crafted for clients.",
+    "subtitle": "Every project: visual identities, graphic campaigns and video for clients.",
     "projects": [
       {
         "id": "tabletop-creator",

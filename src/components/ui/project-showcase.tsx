@@ -4,6 +4,7 @@ import { ArrowUpRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion, useSpring, useMotionValue } from 'motion/react';
 import { cardWebpSrcSet } from '../../lib/utils';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface Project {
   id: string;
@@ -35,6 +36,7 @@ function getPreviewMedia(project: Project) {
 }
 
 export const ProjectShowcase = memo(({ projects }: ProjectShowcaseProps) => {
+  const { content } = useLanguage();
   const [hoveredProject, setHoveredProject] = useState<Project | null>(null);
   const [failedThumbIds, setFailedThumbIds] = useState<Record<string, boolean>>({});
 
@@ -114,7 +116,7 @@ export const ProjectShowcase = memo(({ projects }: ProjectShowcaseProps) => {
               {activePreview.hasVideo && (
                 <div className="absolute top-3 right-3 flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-[#F4F4F0] bg-[#050505]/85 px-2 py-0.5 rounded-xs border border-white/15">
                   <Play size={10} className="fill-current text-premium-gold" />
-                  <span>Video</span>
+                  <span>{content.ui.videoBadge}</span>
                 </div>
               )}
             </div>
