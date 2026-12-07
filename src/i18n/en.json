@@ -56,6 +56,12 @@
       "Two revision rounds included"
     ]
   },
+  "showreel": {
+    "ariaLabel": "Motion graphics showreel",
+    "label": "Showreel 2026",
+    "playWithSound": "Watch with sound",
+    "mute": "Mute"
+  },
   "caseStudies": {
     "sectionTitle": "Selected Work",
     "sectionSubtitle": "Visual identity and motion graphics across digital products, watch trading, events, hospitality, and nightlife. Every brief solved to fit its context.",

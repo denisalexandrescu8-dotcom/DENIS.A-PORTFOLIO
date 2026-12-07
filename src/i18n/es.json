@@ -56,6 +56,12 @@
       "Dos rondas de revisión incluidas"
     ]
   },
+  "showreel": {
+    "ariaLabel": "Showreel de motion graphics",
+    "label": "Showreel 2026",
+    "playWithSound": "Ver con sonido",
+    "mute": "Silenciar"
+  },
   "caseStudies": {
     "sectionTitle": "Trabajos seleccionados",
     "sectionSubtitle": "Identidad visual y motion graphics para productos digitales, relojería, eventos, gastronomía y ocio. Cada encargo resuelto a medida según su contexto.",
