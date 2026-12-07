@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Hero from '../components/Hero';
-import ScrollExpandShowcase from '../components/ScrollExpandShowcase';
+import Showreel from '../components/Showreel';
 import TrustBar from '../components/TrustBar';
 import CaseStudies from '../components/CaseStudies';
 import Services from '../components/Services';
@@ -36,8 +36,8 @@ export default function Home() {
       <SEO url="https://denisalexandrescu.com" />
       {/* Act 1 [DARK]: Monumental Hero + Cursor-Reactive Particle Trail */}
       <Hero />
-      {/* Act 2 [TRANSITION]: Scroll-Expanding Visual Showcase + Client Marquee */}
-      <ScrollExpandShowcase />
+      {/* Act 2 [TRANSITION]: Showreel stage + Client Marquee */}
+      <Showreel />
       <TrustBar />
       {/* Act 3 [LIGHT #FAFAFA]: Selected Works Gallery with Instant Discipline Filter */}
       <CaseStudies />
