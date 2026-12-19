@@ -17,16 +17,18 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [projectTypeIndex, setProjectTypeIndex] = useState(0);
-  const [budgetIndex, setBudgetIndex] = useState(2);
+  // Sin nada marcado de serie: si viene marcado, la gente lo deja así y el dato no sirve
+  const [projectTypeIndex, setProjectTypeIndex] = useState(-1);
+  const [budgetIndex, setBudgetIndex] = useState(-1);
   const [message, setMessage] = useState('');
   const [website, setWebsite] = useState(''); // Honeypot
 
   const projectTypeOptions = content.contact.form.projectTypeOptions;
   const budgetOptions = content.contact.form.budgetOptions;
 
-  const selectedProjectType = projectTypeOptions[projectTypeIndex] || projectTypeOptions[0];
-  const selectedBudget = budgetOptions[budgetIndex] || budgetOptions[0];
+  const unset = language === 'en' ? 'Not specified' : 'Sin indicar';
+  const selectedProjectType = projectTypeOptions[projectTypeIndex] || unset;
+  const selectedBudget = budgetOptions[budgetIndex] || unset;
 
   useEffect(() => {
     if (!preselectedService) return;
@@ -113,7 +115,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
 
   if (deliveryState === 'server') {
     return (
-      <section id="contact" className="section-padding border-t border-white/[0.08]">
+      <section id="contact" className="section-padding border-t border-[var(--line)]">
         <div className="editorial-container">
           <div className="max-w-2xl mx-auto py-12 text-center">
             <motion.div
@@ -124,10 +126,10 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
               <div className="w-12 h-12 rounded-full bg-premium-gold/15 flex items-center justify-center mx-auto text-premium-gold">
                 <CheckCircle2 size={24} />
               </div>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold text-[#F4F4F0]">
+              <h2 className="text-3xl md:text-4xl font-display font-semibold text-[var(--ink)]">
                 {content.ui.thanks}
               </h2>
-              <p className="text-base sm:text-lg text-white/75 font-light max-w-lg mx-auto leading-relaxed">
+              <p className="text-base sm:text-lg text-[var(--muted)] font-light max-w-lg mx-auto leading-relaxed">
                 {content.contact.successMessage}
               </p>
               <div className="pt-3">
@@ -139,7 +141,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
                     setMessage('');
                     resetForm();
                   }}
-                  className="inline-flex items-center justify-center h-11 px-7 bg-[#F4F4F0] text-[#050505] hover:bg-white transition-colors rounded-full font-display font-semibold text-sm cursor-pointer"
+                  className="inline-flex items-center justify-center h-11 px-7 bg-[var(--ink)] text-white hover:bg-[var(--blue)] transition-colors rounded-full font-display font-semibold text-sm cursor-pointer"
                 >
                   {content.ui.backToForm}
                 </button>
@@ -153,7 +155,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
 
   if (deliveryState === 'fallback') {
     return (
-      <section id="contact" className="section-padding border-t border-white/[0.08]">
+      <section id="contact" className="section-padding border-t border-[var(--line)]">
         <div className="editorial-container">
           <div className="max-w-2xl mx-auto py-12 text-center">
             <motion.div
@@ -164,22 +166,22 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
               <div className="w-12 h-12 rounded-full bg-premium-gold/15 flex items-center justify-center mx-auto text-premium-gold">
                 <Mail size={22} />
               </div>
-              <h2 className="text-2xl sm:text-3xl font-display font-semibold text-[#F4F4F0]">
-                {language === 'es' ? 'Tu consulta está lista para enviar' : 'Your Inquiry Is Ready to Send'}
+              <h2 className="text-2xl sm:text-3xl font-display font-semibold text-[var(--ink)]">
+                {language === 'es' ? 'Tu mensaje está listo' : 'Your message is ready'}
               </h2>
-              <p className="text-base text-white/75 font-light max-w-xl mx-auto leading-relaxed">
+              <p className="text-base text-[var(--muted)] font-light max-w-xl mx-auto leading-relaxed">
                 {language === 'es'
-                  ? 'Para asegurar que me llega al instante, envíala directamente desde tu correo o por WhatsApp con todos los datos ya rellenados:'
-                  : 'To make sure it reaches me immediately, send it directly from your email app or WhatsApp with all your details pre-filled:'}
+                  ? 'Para que me llegue al momento, envíalo desde tu correo o por WhatsApp. Ya va todo rellenado:'
+                  : 'To reach me right away, send it from your email or WhatsApp. It\'s all filled in:'}
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3.5 justify-center pt-2">
                 <a
                   href={mailtoUrl}
-                  className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-[#F4F4F0] text-[#050505] hover:bg-white font-display font-semibold text-xs sm:text-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-[var(--ink)] text-white hover:bg-[var(--blue)] font-display font-semibold text-xs sm:text-sm transition-colors"
                 >
                   <Mail size={16} />
-                  <span>{language === 'es' ? 'Abrir correo pre-rellenado' : 'Open Pre-Filled Email'}</span>
+                  <span>{language === 'es' ? 'Abrir el correo' : 'Open in email'}</span>
                   <ExternalLink size={14} />
                 </a>
 
@@ -187,22 +189,22 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
                   href={whatsappBriefUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-transparent border border-white/25 hover:border-white/60 text-[#F4F4F0] font-display font-medium text-xs sm:text-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-transparent border border-[var(--line)] hover:border-[var(--line)] text-[var(--ink)] font-display font-medium text-xs sm:text-sm transition-colors"
                 >
-                  <MessageSquare size={16} className="text-[#F4F4F0]" />
+                  <MessageSquare size={16} className="text-[var(--ink)]" />
                   <span>{language === 'es' ? 'Enviar por WhatsApp' : 'Send via WhatsApp'}</span>
                 </a>
               </div>
 
-              <div className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 border-t border-white/10">
-                <div className="flex items-center gap-3 text-xs font-mono text-white/65">
-                  <span>{language === 'es' ? 'Copiar resumen del encargo:' : 'Copy project summary:'}</span>
+              <div className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 border-t border-[var(--line)]">
+                <div className="flex items-center gap-3 text-xs font-mono text-[var(--muted)]">
+                  <span>{language === 'es' ? 'Copiar el resumen:' : 'Copy the summary:'}</span>
                   <CopyToClipboard text={formattedBriefText} />
                 </div>
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="text-xs font-mono uppercase tracking-wider text-white/65 hover:text-white underline underline-offset-4 cursor-pointer"
+                  className="text-xs font-mono uppercase tracking-wider text-[var(--muted)] hover:text-[var(--ink)] underline underline-offset-4 cursor-pointer"
                 >
                   {content.ui.backToForm}
                 </button>
@@ -215,7 +217,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
   }
 
   return (
-    <section id="contact" className="section-padding border-t border-white/[0.08]">
+    <section id="contact" className="section-padding border-t border-[var(--line)]">
       <div className="editorial-container">
         {/* Open 12-Column Editorial Contact Layout (Zero Outer Box, Zero Inner Card Boxes) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
@@ -228,25 +230,26 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
             className="lg:col-span-5 flex flex-col justify-between text-left"
           >
             <div>
-              <h2 className="text-3xl sm:text-5xl font-display font-semibold mb-6 leading-[1.04] text-[#F4F4F0]">
+              <h2 className="text-3xl sm:text-5xl font-display font-semibold mb-6 leading-[1.04] text-[var(--ink)]">
                 {content.contact.h2}
               </h2>
-              <p className="text-base sm:text-lg text-white/75 mb-12 font-light leading-relaxed max-w-[42ch]">
+              <p className="text-base sm:text-lg text-[var(--muted)] mb-12 font-light leading-relaxed max-w-[42ch]">
                 {content.contact.subtitle}
               </p>
             </div>
 
-            <div className="border-t border-white/[0.12] divide-y divide-white/[0.12]">
+            <div className="border-t border-[var(--line)] divide-y divide-[var(--line)]">
               {/* Unboxed Direct Email Row */}
               <div className="py-5 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5 min-w-0">
                   <Mail size={17} className="text-premium-gold shrink-0" />
                   <div className="min-w-0">
-                    <div className="text-xs font-mono uppercase tracking-wider text-white/60 mb-0.5">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-0.5">
                       {content.contact.directEmailLabel}
                     </div>
-                    <div className="text-sm sm:text-base break-all font-medium text-[#F4F4F0]">
-                      {content.contact.directEmail}
+                    {/* Si no cabe, corta tras la arroba y no a mitad de palabra */}
+                    <div className="text-sm sm:text-base font-medium text-[var(--ink)]">
+                      {content.contact.directEmail.split('@')[0]}@<wbr />{content.contact.directEmail.split('@')[1]}
                     </div>
                   </div>
                 </div>
@@ -264,14 +267,14 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
                   className="py-5 flex items-center justify-between gap-4 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
                 >
                   <div className="flex items-center gap-3.5">
-                    <MessageSquare size={17} className="text-[#F4F4F0] shrink-0" />
-                    <span className="text-sm sm:text-base font-medium text-[#F4F4F0] group-hover:text-white transition-colors">
+                    <MessageSquare size={17} className="text-[var(--ink)] shrink-0" />
+                    <span className="text-sm sm:text-base font-medium text-[var(--ink)] group-hover:text-[var(--ink)] transition-colors">
                       {content.contact.whatsappLabel}
                     </span>
                   </div>
                   <ArrowRight
                     size={16}
-                    className="text-white/45 group-hover:text-[#F4F4F0] group-hover:translate-x-1 transition-all"
+                    className="text-[var(--soft)] group-hover:text-[var(--ink)] group-hover:translate-x-1 transition-all"
                   />
                 </a>
               )}
@@ -316,7 +319,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="text-xs font-mono uppercase tracking-wider text-white/60 block mb-1"
+                  className="text-xs font-mono uppercase tracking-wider text-[var(--muted)] block mb-1"
                 >
                   {content.contact.form.nameLabel} *
                 </label>
@@ -328,13 +331,13 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={content.contact.form.namePlaceholder}
-                  className="w-full bg-transparent border-0 border-b border-white/20 focus:border-[#F4F4F0] px-0 py-3.5 text-base text-[#F4F4F0] placeholder:text-white/30 focus:outline-none transition-colors rounded-none"
+                  className="w-full bg-transparent border-0 border-b border-[var(--line)] focus:border-[var(--ink)] px-0 py-3.5 text-base text-[var(--ink)] placeholder:text-[var(--soft)] focus:outline-none transition-colors rounded-none"
                 />
               </div>
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="text-xs font-mono uppercase tracking-wider text-white/60 block mb-1"
+                  className="text-xs font-mono uppercase tracking-wider text-[var(--muted)] block mb-1"
                 >
                   {content.contact.form.emailLabel} *
                 </label>
@@ -346,21 +349,21 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={content.contact.form.emailPlaceholder}
-                  className="w-full bg-transparent border-0 border-b border-white/20 focus:border-[#F4F4F0] px-0 py-3.5 text-base text-[#F4F4F0] placeholder:text-white/30 focus:outline-none transition-colors rounded-none"
+                  className="w-full bg-transparent border-0 border-b border-[var(--line)] focus:border-[var(--ink)] px-0 py-3.5 text-base text-[var(--ink)] placeholder:text-[var(--soft)] focus:outline-none transition-colors rounded-none"
                 />
               </div>
             </div>
 
             {/* Project Type — Sculptural Pill Selectors */}
             <fieldset className="space-y-3.5">
-              <legend className="text-xs font-mono uppercase tracking-wider text-white/60">
+              <legend className="text-xs font-mono uppercase tracking-wider text-[var(--muted)]">
                 {content.contact.form.projectTypeLabel}
               </legend>
               <div
                 role="radiogroup"
                 aria-label={content.contact.form.projectTypeLabel}
                 className={`flex flex-wrap gap-2.5 rounded-xl transition-all ${
-                  highlightServiceGroup ? 'ring-2 ring-premium-gold/70 ring-offset-4 ring-offset-[#050505]' : ''
+                  highlightServiceGroup ? 'ring-2 ring-premium-gold/70 ring-offset-4 ring-offset-[var(--bg)]' : ''
                 }`}
               >
                 {projectTypeOptions.map((opt: string, idx: number) => {
@@ -374,8 +377,8 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
                       onClick={() => setProjectTypeIndex(idx)}
                       className={`min-h-[42px] px-5 py-2 text-xs sm:text-sm rounded-full border transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold ${
                         isSelected
-                          ? 'bg-[#F4F4F0] text-[#050505] border-[#F4F4F0] font-semibold shadow-[0_8px_24px_rgba(244,244,240,0.15)]'
-                          : 'bg-white/[0.02] text-white/75 border-white/15 hover:border-white/40 hover:text-white'
+                          ? 'bg-[var(--ink)] text-white border-[var(--ink)] font-semibold shadow-[0_8px_24px_rgba(51,96,255,0.18)]'
+                          : 'bg-white text-[var(--muted)] border-[var(--line)] hover:border-[var(--line)] hover:text-[var(--ink)]'
                       }`}
                     >
                       {opt}
@@ -387,7 +390,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
 
             {/* Budget — Sculptural Pill Selectors */}
             <fieldset className="space-y-3.5">
-              <legend className="text-xs font-mono uppercase tracking-wider text-white/60">
+              <legend className="text-xs font-mono uppercase tracking-wider text-[var(--muted)]">
                 {content.contact.form.budgetLabel}
               </legend>
               <div
@@ -406,8 +409,8 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
                       onClick={() => setBudgetIndex(idx)}
                       className={`min-h-[40px] px-4 py-2 text-xs sm:text-[13px] rounded-full border transition-all duration-150 cursor-pointer tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold ${
                         isSelected
-                          ? 'bg-[#F4F4F0] text-[#050505] border-[#F4F4F0] font-semibold shadow-[0_8px_24px_rgba(244,244,240,0.15)]'
-                          : 'bg-white/[0.02] text-white/75 border-white/15 hover:border-white/40 hover:text-white'
+                          ? 'bg-[var(--ink)] text-white border-[var(--ink)] font-semibold shadow-[0_8px_24px_rgba(51,96,255,0.18)]'
+                          : 'bg-white text-[var(--muted)] border-[var(--line)] hover:border-[var(--line)] hover:text-[var(--ink)]'
                       }`}
                     >
                       {opt}
@@ -421,7 +424,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
             <div>
               <label
                 htmlFor="contact-message"
-                className="text-xs font-mono uppercase tracking-wider text-white/60 block mb-1"
+                className="text-xs font-mono uppercase tracking-wider text-[var(--muted)] block mb-1"
               >
                 {content.contact.form.messageLabel} *
               </label>
@@ -433,7 +436,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={content.contact.form.messagePlaceholder}
-                className="w-full bg-transparent border-0 border-b border-white/20 focus:border-[#F4F4F0] px-0 py-3.5 text-base text-[#F4F4F0] placeholder:text-white/30 focus:outline-none transition-colors resize-none rounded-none"
+                className="w-full bg-transparent border-0 border-b border-[var(--line)] focus:border-[var(--ink)] px-0 py-3.5 text-base text-[var(--ink)] placeholder:text-[var(--soft)] focus:outline-none transition-colors resize-none rounded-none"
               />
             </div>
 
@@ -442,7 +445,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group h-13 px-9 bg-premium-gold text-[#050505] hover:bg-[#76A8FF] disabled:opacity-60 transition-all duration-200 rounded-full font-display font-semibold text-sm tracking-tight inline-flex items-center justify-center gap-2.5 cursor-pointer shadow-[0_12px_40px_rgba(76,141,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+                className="group h-[52px] shrink-0 whitespace-nowrap px-9 bg-premium-gold text-white hover:bg-[#76A8FF] disabled:opacity-60 transition-all duration-200 rounded-full font-display font-semibold text-sm tracking-tight inline-flex items-center justify-center gap-2.5 cursor-pointer shadow-[0_12px_40px_rgba(76,141,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
               >
                 {isSubmitting ? (
                   <>
@@ -456,7 +459,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
                   </>
                 )}
               </button>
-              <p className="text-xs font-mono text-white/55">
+              <p className="text-xs font-mono text-[var(--muted)]">
                 {content.contact.form.microcopy}
               </p>
             </div>
@@ -465,18 +468,18 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
 
         {/* Open Editorial Agency Strip Below Hairline */}
         {content.about.agencyBlock && (
-          <div className="mt-20 pt-8 border-t border-white/[0.1] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mt-20 pt-8 border-t border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="max-w-2xl">
-              <h3 className="text-sm font-display font-semibold text-[#F4F4F0] mb-1">
+              <h3 className="text-sm font-display font-semibold text-[var(--ink)] mb-1">
                 {content.about.agencyBlock.title}
               </h3>
-              <p className="text-xs sm:text-sm font-light text-white/65 leading-relaxed">
+              <p className="text-xs sm:text-sm font-light text-[var(--muted)] leading-relaxed">
                 {content.about.agencyBlock.description}
               </p>
             </div>
             <a
               href={`mailto:${content.about.agencyBlock.email}`}
-              className="shrink-0 text-xs sm:text-sm font-mono text-[#F4F4F0] hover:text-premium-gold underline underline-offset-4 transition-colors"
+              className="shrink-0 text-xs sm:text-sm font-mono text-[var(--ink)] hover:text-premium-gold underline underline-offset-4 transition-colors"
             >
               {content.about.agencyBlock.email}
             </a>

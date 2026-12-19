@@ -42,21 +42,21 @@ export default function TermsOfService() {
           >
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-xs font-mono uppercase tracking-widest mb-10"
+            className="inline-flex items-center gap-2 text-[var(--muted)] hover:text-[var(--ink)] transition-colors text-xs font-mono uppercase tracking-widest mb-10"
           >
             <ArrowLeft size={15} />
             {content.ui.backToHome}
           </Link>
 
-          <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-white">
+          <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-[var(--ink)]">
             {content.ui.termsOfService}
           </h1>
-          <div className="text-white/75 space-y-6 font-light leading-relaxed">
-            <p className="text-sm font-mono text-white/55">{content.termsOfServiceContent.lastUpdated}</p>
+          <div className="text-[var(--muted)] space-y-6 font-light leading-relaxed">
+            <p className="text-sm font-mono text-[var(--muted)]">{content.termsOfServiceContent.lastUpdated}</p>
 
             {content.termsOfServiceContent.sections.map((section, index) => (
               <div key={index}>
-                <h2 className="text-xl md:text-2xl font-display font-bold text-white mt-10 mb-3">
+                <h2 className="text-xl md:text-2xl font-display font-bold text-[var(--ink)] mt-10 mb-3">
                   {section.title}
                 </h2>
                 <p>

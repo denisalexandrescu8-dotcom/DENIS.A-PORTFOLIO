@@ -16,6 +16,30 @@ const isVideoFile = (url: string) =>
 // Self-hosted videos ship with a poster frame next to them (same name, .jpg).
 const posterFor = (url: string) => url.replace(/\.(mp4|webm|ogg|mov)$/i, '.jpg');
 // Files named "*-loop.mp4" are short silent loops: they play on their own.
+// Loops that also ship an AV1 copy next to them (same name + -av1). Browsers that can't play AV1 fall back to H.264.
+const AV1_READY = new Set([
+  '/projects/tabletop-creator/academy-folders-loop.mp4',
+  '/projects/tabletop-creator/academy-intro-loop.mp4',
+  '/projects/tabletop-creator/academy-oneplace-loop.mp4',
+  '/projects/tabletop-creator/howtos-intro-loop.mp4',
+  '/projects/tabletop-creator/interview-idea-loop.mp4',
+  '/projects/tabletop-creator/tutorial-intro-loop.mp4',
+  '/projects/tabletop-creator/web-cards-loop.mp4',
+  '/projects/tabletop-creator/web-edit-loop.mp4',
+  '/projects/tabletop-creator/web-export-loop.mp4',
+  '/projects/tabletop-creator/web-import-loop.mp4',
+  '/projects/teros-motion/hilvana-agent-cards-loop.mp4',
+  '/projects/teros-motion/hilvana-before-after-loop.mp4',
+  '/projects/teros-motion/hilvana-dependency-graph-loop.mp4',
+  '/projects/teros-motion/hilvana-voice-tasks-loop.mp4',
+]);
+const av1For = (url: string) => url.replace(/\.mp4$/, '-av1.mp4');
+const VideoSources = ({ src }: { src: string }) => (
+  <>
+    {AV1_READY.has(src) && <source src={av1For(src)} type='video/mp4; codecs="av01.0.08M.08"' />}
+    <source src={src} type="video/mp4" />
+  </>
+);
 const isLoopFile = (url: string) => /-loop\.(mp4|webm)$/i.test(url);
 const absoluteUrl = (url: string) =>
   url.startsWith('/') ? `https://denisalexandrescu.com${url}` : url;
@@ -84,7 +108,7 @@ function PhoneVideo({ src, label, lang }: { src: string; label: string; lang: st
     <button
       type="button"
       onClick={toggleSound}
-      className="relative block w-full aspect-[1076/2231] cursor-pointer drop-shadow-[0_30px_50px_rgba(0,0,0,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-[3rem] group"
+      className="relative block w-full aspect-[1076/2231] cursor-pointer drop-shadow-[0_30px_50px_rgba(0,0,0,0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-[3rem] group"
       aria-label={
         lang === 'es'
           ? `${label}: ${muted ? 'activar sonido' : 'silenciar'}`
@@ -99,7 +123,6 @@ function PhoneVideo({ src, label, lang }: { src: string; label: string; lang: st
       >
         <video
           ref={ref}
-          src={src}
           poster={posterFor(src)}
           className="absolute inset-0 w-full h-full object-contain"
           muted
@@ -107,11 +130,16 @@ function PhoneVideo({ src, label, lang }: { src: string; label: string; lang: st
           playsInline
           preload="none"
           title={label}
-        />
+        >
+          <VideoSources src={src} />
+        </video>
         <div className="absolute rounded-full bg-black" style={{ left: '37.661%', top: '1.802%', width: '31.12%', height: '4.251%' }} />
-        <div className="absolute bottom-[4%] right-[6%] w-9 h-9 rounded-full bg-black/65 backdrop-blur-md flex items-center justify-center text-[#F4F4F0] opacity-80 group-hover:opacity-100 transition-opacity">
-          {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-        </div>
+        {/* Silent loops have no sound to turn on. */}
+        {!isLoopFile(src) && (
+          <div className="absolute bottom-[4%] right-[6%] w-9 h-9 rounded-full bg-black/65 backdrop-blur-md flex items-center justify-center text-white opacity-80 group-hover:opacity-100 transition-opacity">
+            {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+          </div>
+        )}
       </div>
       <img src="/mockups/iphone-camara.png" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full select-none pointer-events-none" />
     </button>
@@ -136,13 +164,13 @@ function MediaFrame({
   className?: string;
 }) {
   const [failed, setFailed] = useState(false);
-  const frame = `relative w-full overflow-hidden rounded-2xl ${SQUIRCLE} ring-1 ring-white/[0.1] bg-[#09090C] shadow-[0_24px_70px_rgba(0,0,0,0.55)] ${className}`;
+  const frame = `relative w-full overflow-hidden rounded-2xl ${SQUIRCLE} ring-1 ring-[var(--line)] bg-[#e9e9e6] shadow-[0_24px_70px_rgba(0,0,0,0.09)] ${className}`;
 
   if (isVideoFile(src)) {
     return (
       <div className={frame}>
         {isLoopFile(src) ? (
-          <video src={src} poster={posterFor(src)} className="w-full h-auto block" autoPlay muted loop playsInline title={label} />
+          <video poster={posterFor(src)} className="w-full h-auto block" autoPlay muted loop playsInline title={label}><VideoSources src={src} /></video>
         ) : (
           <video src={src} poster={posterFor(src)} className="w-full h-auto block" controls playsInline preload="none" title={label} />
         )}
@@ -152,7 +180,7 @@ function MediaFrame({
 
   if (failed) {
     return (
-      <div className={`${frame} aspect-[4/3] flex items-center justify-center text-xs font-mono text-white/60 p-6`}>
+      <div className={`${frame} aspect-[4/3] flex items-center justify-center text-xs font-mono text-[var(--muted)] p-6`}>
         {label}
       </div>
     );
@@ -180,7 +208,7 @@ function MediaFrame({
         />
       </picture>
       <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-        <div className="px-4 py-2 rounded-full bg-black/80 backdrop-blur-md text-xs font-mono text-[#F4F4F0] flex items-center gap-2">
+        <div className="px-4 py-2 rounded-full bg-black/80 backdrop-blur-md text-xs font-mono text-white flex items-center gap-2">
           <Maximize2 size={13} />
           <span>{lang === 'es' ? 'Ampliar' : 'Expand'}</span>
         </div>
@@ -191,7 +219,7 @@ function MediaFrame({
 
 function Caption({ text }: { text?: string }) {
   if (!text) return null;
-  return <p className="mt-3 text-xs sm:text-xs font-mono uppercase tracking-wider text-white/60">{text}</p>;
+  return <p className="mt-3 text-xs sm:text-xs font-mono uppercase tracking-wider text-[var(--muted)]">{text}</p>;
 }
 
 export default function ProjectDetail() {
@@ -265,7 +293,9 @@ export default function ProjectDetail() {
 
   const startingPoint = projectAny.startingPoint;
   const execution = projectAny.execution;
-  const hasNarrative = Boolean(startingPoint || execution);
+  // The central decision everything else comes from (optional per project).
+  const idea: string | undefined = projectAny.idea;
+  const hasNarrative = Boolean(startingPoint || idea || execution);
 
   const contextualServiceIndex = project.category.toLowerCase().includes('branding') ? 0 : 1;
 
@@ -283,8 +313,8 @@ export default function ProjectDetail() {
     name: project.client !== project.project ? `${project.project}, ${project.client}` : project.project,
     headline:
       language === 'es'
-        ? `${project.project}: ${project.category} para ${project.client}`
-        : `${project.project}: ${project.category} for ${project.client}`,
+        ? `${project.project}: ${project.category}${project.client !== project.project ? ` para ${project.client}` : ''}`
+        : `${project.project}: ${project.category}${project.client !== project.project ? ` for ${project.client}` : ''}`,
     image: absoluteUrl(shareImage),
     creator: {
       '@type': 'Person',
@@ -311,11 +341,11 @@ export default function ProjectDetail() {
   return (
     <>
       <SEO
-        title={`${project.project}${project.client !== project.project ? ` (${project.client})` : ''} | Denis Alexandrescu`}
+        title={`${project.project}: ${project.category.toLowerCase()} | Denis Alexandrescu`}
         description={
           language === 'es'
-            ? `${project.description} Proyecto de ${project.category} por Denis Alexandrescu.`
-            : `${project.description} ${project.category} project by Denis Alexandrescu.`
+            ? `${project.description} Caso de estudio de Denis Alexandrescu.`
+            : `${project.description} A case study by Denis Alexandrescu.`
         }
         image={absoluteUrl(shareImage)}
         url={`https://denisalexandrescu.com/project/${project.id}`}
@@ -329,7 +359,7 @@ export default function ProjectDetail() {
           <div className="mb-10">
             <Link
               to="/archive"
-              className="inline-flex items-center gap-2.5 text-white/65 hover:text-[#F4F4F0] transition-colors group text-xs font-mono uppercase tracking-wider"
+              className="inline-flex items-center gap-2.5 text-[var(--muted)] hover:text-[var(--ink)] transition-colors group text-xs font-mono uppercase tracking-wider"
             >
               <ArrowLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
               <span>{content.ui.backToArchive}</span>
@@ -338,13 +368,13 @@ export default function ProjectDetail() {
 
           {/* Title */}
           <div className="max-w-4xl mb-10 sm:mb-12">
-            <div className="text-xs font-mono uppercase tracking-[0.2em] text-white/60 mb-4">
+            <div className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--muted)] mb-4">
               {project.client !== project.project ? project.client : project.category}, {project.year}
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-display font-semibold mb-5 leading-[1.02] text-[#F4F4F0]">
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-display font-semibold mb-5 leading-[1.02] text-[var(--ink)]">
               {project.project}
             </h1>
-            <p className="text-lg sm:text-xl text-white/75 font-light leading-relaxed max-w-3xl">
+            <p className="text-lg sm:text-xl text-[var(--muted)] font-light leading-relaxed max-w-3xl">
               {project.description}
             </p>
           </div>
@@ -370,26 +400,26 @@ export default function ProjectDetail() {
           )}
 
           {/* Metadata strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 py-7 border-y border-white/[0.12] mb-16">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 py-7 border-y border-[var(--line)] mb-16">
             <div>
-              <div className="text-xs font-mono uppercase tracking-wider text-white/60 mb-1.5">
+              <div className="text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-1.5">
                 {language === 'es' ? 'Año' : 'Year'}
               </div>
-              <div className="text-sm sm:text-base font-mono text-[#F4F4F0] tabular-nums">{project.year}</div>
+              <div className="text-sm sm:text-base font-mono text-[var(--ink)] tabular-nums">{project.year}</div>
             </div>
             <div>
-              <div className="text-xs font-mono uppercase tracking-wider text-white/60 mb-1.5">
+              <div className="text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-1.5">
                 {language === 'es' ? 'Categoría' : 'Category'}
               </div>
-              <div className="text-sm sm:text-base text-[#F4F4F0]">{project.category}</div>
+              <div className="text-sm sm:text-base text-[var(--ink)]">{project.category}</div>
             </div>
             <div>
-              <div className="text-xs font-mono uppercase tracking-wider text-white/60 mb-1.5">{content.ui.client}</div>
-              <div className="text-sm sm:text-base text-[#F4F4F0]">{project.client}</div>
+              <div className="text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-1.5">{content.ui.client}</div>
+              <div className="text-sm sm:text-base text-[var(--ink)]">{project.client}</div>
             </div>
             <div>
-              <div className="text-xs font-mono uppercase tracking-wider text-white/60 mb-1.5">{content.ui.role}</div>
-              <div className="text-sm sm:text-base text-[#F4F4F0]">{project.role}</div>
+              <div className="text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-1.5">{content.ui.role}</div>
+              <div className="text-sm sm:text-base text-[var(--ink)]">{project.role}</div>
             </div>
           </div>
 
@@ -400,18 +430,27 @@ export default function ProjectDetail() {
                 {startingPoint && (
                   <div className="space-y-3">
                     <h2 className="text-xs font-mono uppercase tracking-[0.2em] text-premium-gold font-medium">
-                      {language === 'es' ? 'El punto de partida' : 'The starting point'}
+                      {language === 'es' ? 'Punto de partida' : 'Where it started'}
                     </h2>
-                    <p className="text-white/85 leading-relaxed text-base md:text-lg font-light max-w-[65ch]">{startingPoint}</p>
+                    <p className="text-[var(--muted)] leading-relaxed text-base md:text-lg font-light max-w-[65ch]">{startingPoint}</p>
+                  </div>
+                )}
+
+                {idea && (
+                  <div className="space-y-3">
+                    <h2 className="text-xs font-mono uppercase tracking-[0.2em] text-premium-gold font-medium">
+                      {language === 'es' ? 'La idea' : 'The idea'}
+                    </h2>
+                    <p className="text-[var(--ink)] leading-relaxed text-lg md:text-xl max-w-[60ch]">{idea}</p>
                   </div>
                 )}
 
                 {execution && (
                   <div className="space-y-3">
                     <h2 className="text-xs font-mono uppercase tracking-[0.2em] text-premium-gold font-medium">
-                      {language === 'es' ? 'Criterio y ejecución' : 'Criteria and execution'}
+                      {language === 'es' ? 'Cómo se hizo' : 'How it was made'}
                     </h2>
-                    <div className="space-y-5 text-white/85 leading-relaxed text-base md:text-lg font-light max-w-[65ch]">
+                    <div className="space-y-5 text-[var(--muted)] leading-relaxed text-base md:text-lg font-light max-w-[65ch]">
                       {Array.isArray(execution) ? (
                         execution.map((par: string, idx: number) => <p key={idx}>{par}</p>)
                       ) : (
@@ -424,13 +463,13 @@ export default function ProjectDetail() {
 
               <div className="lg:col-span-4">
                 {project.deliverables && project.deliverables.length > 0 && (
-                  <div className="pt-6 border-t border-[#F4F4F0]/50 lg:sticky lg:top-28 space-y-5">
+                  <div className="pt-6 border-t border-[var(--ink)] lg:sticky lg:top-28 space-y-5">
                     <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-premium-gold font-medium">
                       {language === 'es' ? 'Entregables' : 'Deliverables'}
                     </h3>
                     <ul className="space-y-3">
                       {project.deliverables.map((item, i) => (
-                        <li key={i} className="flex items-start gap-3 text-sm sm:text-[15px] text-white/90 font-light">
+                        <li key={i} className="flex items-start gap-3 text-sm sm:text-[15px] text-[var(--muted)] font-light">
                           <span aria-hidden="true" className="w-3 h-px bg-premium-gold/75 shrink-0 mt-2.5" />
                           <span>{item}</span>
                         </li>
@@ -443,11 +482,11 @@ export default function ProjectDetail() {
           ) : (
             project.deliverables &&
             project.deliverables.length > 0 && (
-              <div className="mb-16 pb-8 border-b border-white/10 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+              <div className="mb-16 pb-8 border-b border-[var(--line)] flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
                 <h2 className="text-xs font-mono uppercase tracking-[0.2em] text-premium-gold font-medium shrink-0">
                   {language === 'es' ? 'Entregables' : 'Deliverables'}
                 </h2>
-                <ul className="flex flex-wrap items-center gap-y-2 gap-x-7 text-sm text-white/85">
+                <ul className="flex flex-wrap items-center gap-y-2 gap-x-7 text-sm text-[var(--muted)]">
                   {project.deliverables.map((item, i) => (
                     <li key={i} className="flex items-center gap-5">
                       <span>{item}</span>
@@ -469,15 +508,15 @@ export default function ProjectDetail() {
                   viewport={{ once: true, margin: '-80px' }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-16 mb-8 sm:mb-10 pt-7 border-t border-white/[0.12]">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-16 mb-8 sm:mb-10 pt-7 border-t border-[var(--line)]">
                     <div className="lg:col-span-5 flex items-baseline gap-4">
-                      <span className="text-xs font-mono text-white/60 tabular-nums">
+                      <span className="text-xs font-mono text-[var(--muted)] tabular-nums">
                         {String(sIdx + 1).padStart(2, '0')}
                       </span>
-                      <h2 className="text-2xl sm:text-3xl font-display font-semibold text-[#F4F4F0]">{section.title}</h2>
+                      <h2 className="text-2xl sm:text-3xl font-display font-semibold text-[var(--ink)]">{section.title}</h2>
                     </div>
                     {section.text && (
-                      <p className="lg:col-span-7 text-white/70 font-light text-base sm:text-lg leading-relaxed max-w-[60ch]">
+                      <p className="lg:col-span-7 text-[var(--muted)] font-light text-base sm:text-lg leading-relaxed max-w-[60ch]">
                         {section.text}
                       </p>
                     )}
@@ -535,7 +574,7 @@ export default function ProjectDetail() {
               <div className="mb-24 columns-1 md:columns-2 gap-7 space-y-7">
                 {project.gallery.map((mediaSrc, index) =>
                   isVideoMedia(mediaSrc) && !isVideoFile(mediaSrc) ? (
-                    <div key={index} className={`break-inside-avoid aspect-video rounded-2xl ${SQUIRCLE} overflow-hidden ring-1 ring-white/[0.1]`}>
+                    <div key={index} className={`break-inside-avoid aspect-video rounded-2xl ${SQUIRCLE} overflow-hidden ring-1 ring-[var(--line)]`}>
                       <iframe
                         src={mediaSrc}
                         className="w-full h-full border-0"
@@ -573,16 +612,16 @@ export default function ProjectDetail() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.16 }}
-                className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#050505]/95 backdrop-blur-xl"
+                className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[rgba(244,244,242,.96)] backdrop-blur-xl"
                 onClick={closeLightbox}
               >
                 <div className="absolute top-5 left-5 right-5 flex items-center justify-between z-20 pointer-events-none">
-                  <div className="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-xs font-mono text-[#F4F4F0] tabular-nums pointer-events-auto">
+                  <div className="px-3.5 py-1.5 rounded-full bg-white backdrop-blur-md text-xs font-mono text-[var(--ink)] tabular-nums pointer-events-auto">
                     {lightboxIndex + 1} / {imageItems.length}
                   </div>
                   <button
                     type="button"
-                    className="w-11 h-11 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-[#F4F4F0] hover:bg-white hover:text-[#050505] transition-colors cursor-pointer pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+                    className="w-11 h-11 rounded-full bg-white backdrop-blur-md flex items-center justify-center text-[var(--ink)] hover:bg-[var(--blue)] hover:text-white transition-colors cursor-pointer pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
                     onClick={closeLightbox}
                     aria-label={language === 'es' ? 'Cerrar visor (Escape)' : 'Close viewer (Escape)'}
                   >
@@ -598,7 +637,7 @@ export default function ProjectDetail() {
                         e.stopPropagation();
                         showPrev();
                       }}
-                      className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-[#F4F4F0] hover:bg-white hover:text-[#050505] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+                      className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white backdrop-blur-md flex items-center justify-center text-[var(--ink)] hover:bg-[var(--blue)] hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
                       aria-label={language === 'es' ? 'Imagen anterior' : 'Previous image'}
                     >
                       <ChevronLeft size={22} />
@@ -609,7 +648,7 @@ export default function ProjectDetail() {
                         e.stopPropagation();
                         showNext();
                       }}
-                      className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-[#F4F4F0] hover:bg-white hover:text-[#050505] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+                      className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white backdrop-blur-md flex items-center justify-center text-[var(--ink)] hover:bg-[var(--blue)] hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
                       aria-label={language === 'es' ? 'Imagen siguiente' : 'Next image'}
                     >
                       <ChevronRight size={22} />
@@ -629,7 +668,7 @@ export default function ProjectDetail() {
                   <img
                     src={activeLightboxSrc}
                     alt={`${project.project} (${lightboxIndex + 1}/${imageItems.length})`}
-                    className={`max-w-full max-h-[82vh] object-contain rounded-xl ${SQUIRCLE} ring-1 ring-white/15`}
+                    className={`max-w-full max-h-[82vh] object-contain rounded-xl ${SQUIRCLE} ring-1 ring-[var(--line)]`}
                   />
                 </motion.div>
               </motion.div>
@@ -638,16 +677,16 @@ export default function ProjectDetail() {
 
           {/* Next project */}
           {nextProject && (
-            <div className="mb-16 pt-10 border-t border-white/[0.12]">
-              <div className="text-xs font-mono uppercase tracking-[0.2em] text-white/60 mb-5">
-                {language === 'es' ? 'Siguiente proyecto' : 'Next Project'}
+            <div className="mb-16 pt-10 border-t border-[var(--line)]">
+              <div className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--muted)] mb-5">
+                {language === 'es' ? 'Siguiente proyecto' : 'Next project'}
               </div>
               <Link
                 to={`/project/${nextProject.id}`}
                 className="group flex flex-col sm:flex-row sm:items-center justify-between gap-6 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-xl"
               >
                 <div className="flex items-center gap-6 min-w-0">
-                  <div className={`w-28 h-18 sm:w-36 sm:h-22 rounded-xl ${SQUIRCLE} overflow-hidden ring-1 ring-white/15 bg-[#0B0B0D] shrink-0 flex items-center justify-center`}>
+                  <div className={`w-28 h-18 sm:w-36 sm:h-22 rounded-xl ${SQUIRCLE} overflow-hidden ring-1 ring-[var(--line)] bg-[#e9e9e6] shrink-0 flex items-center justify-center`}>
                     {nextProjectThumb ? (
                       <img
                         src={nextProjectThumb}
@@ -660,10 +699,10 @@ export default function ProjectDetail() {
                     )}
                   </div>
                   <div className="min-w-0">
-                    <div className="text-2xl sm:text-3xl font-display font-semibold text-[#F4F4F0] group-hover:text-white transition-colors truncate">
+                    <div className="text-2xl sm:text-3xl font-display font-semibold text-[var(--ink)] group-hover:text-[var(--ink)] transition-colors truncate">
                       {nextProject.project}
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm text-white/60 mt-1.5">
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm text-[var(--muted)] mt-1.5">
                       <span>{nextProject.client}</span>
                       <span>{nextProject.category}</span>
                       <span className="font-mono tabular-nums">{nextProject.year}</span>
@@ -671,8 +710,8 @@ export default function ProjectDetail() {
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white/75 group-hover:text-[#F4F4F0] transition-colors shrink-0">
-                  <span>{language === 'es' ? 'Ver proyecto' : 'View Project'}</span>
+                <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted)] group-hover:text-[var(--ink)] transition-colors shrink-0">
+                  <span>{language === 'es' ? 'Ver proyecto' : 'View project'}</span>
                   <ArrowUpRight size={17} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </span>
               </Link>
@@ -680,28 +719,28 @@ export default function ProjectDetail() {
           )}
 
           {/* Closing CTA */}
-          <div className="pt-12 border-t border-white/[0.12] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="pt-12 border-t border-[var(--line)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-xl">
-              <h3 className="text-2xl md:text-3xl font-display font-semibold text-[#F4F4F0] mb-2">
+              <h3 className="text-2xl md:text-3xl font-display font-semibold text-[var(--ink)] mb-2">
                 {content.projectDetailClosing.title}
               </h3>
-              <p className="text-white/75 font-light text-base">{content.projectDetailClosing.subtitle}</p>
+              <p className="text-[var(--muted)] font-light text-base">{content.projectDetailClosing.subtitle}</p>
             </div>
             <div className="flex flex-wrap items-center gap-5">
               <Link
                 to="/#contact"
                 state={{ preselectedServiceIndex: contextualServiceIndex }}
-                className="group inline-flex items-center justify-center gap-2 h-12 px-7 bg-premium-gold text-[#050505] hover:bg-[#76A8FF] transition-all rounded-full font-display font-semibold text-sm tracking-tight shadow-[0_12px_40px_rgba(76,141,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+                className="group inline-flex items-center justify-center gap-2 h-12 px-7 bg-premium-gold text-white hover:bg-[#76A8FF] transition-all rounded-full font-display font-semibold text-sm tracking-tight shadow-[0_12px_40px_rgba(76,141,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
               >
                 <span>{content.projectDetailClosing.primaryCta}</span>
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 to="/archive"
-                className="group inline-flex items-center gap-1.5 py-2 text-sm font-display font-medium text-white/80 hover:text-[#F4F4F0] border-b border-white/25 hover:border-[#F4F4F0] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+                className="group inline-flex items-center gap-1.5 py-2 text-sm font-display font-medium text-[var(--muted)] hover:text-[var(--ink)] border-b border-[var(--line)] hover:border-[var(--ink)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
               >
                 <span>{content.projectDetailClosing.secondaryCta}</span>
-                <ArrowUpRight size={15} className="text-[#F4F4F0]" />
+                <ArrowUpRight size={15} className="text-[var(--ink)]" />
               </Link>
             </div>
           </div>

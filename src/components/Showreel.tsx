@@ -60,13 +60,15 @@ export default function Showreel() {
           <video
             ref={videoRef}
             className="absolute inset-0 w-full h-full object-cover"
-            src="/showreel/showreel.mp4"
-            poster="/showreel/showreel-poster.jpg"
+            poster="/showreel/showreel-v6-poster.jpg"
             muted
             loop
             playsInline
             preload="metadata"
-          />
+          >
+            <source src="/showreel/showreel-v6-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"' />
+            <source src="/showreel/showreel-v6.mp4" type="video/mp4" />
+          </video>
           <div className="absolute left-3 bottom-3 sm:left-6 sm:bottom-6 flex items-center gap-3">
             <button
               type="button"

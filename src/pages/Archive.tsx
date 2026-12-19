@@ -35,7 +35,7 @@ export default function Archive() {
   const filterTabs: { key: FilterKey; label: string }[] = [
     { key: 'all', label: language === 'es' ? 'Todos' : 'All' },
     { key: 'branding', label: 'Branding' },
-    { key: 'video-social', label: language === 'es' ? 'Motion y vídeo' : 'Motion & Video' },
+    { key: 'video-social', label: language === 'es' ? 'Motion y vídeo' : 'Motion and video' },
   ];
 
   return (
@@ -43,13 +43,13 @@ export default function Archive() {
       <SEO
         title={
           language === 'es'
-            ? 'Archivo de Proyectos | Denis Alexandrescu'
-            : 'Project Archive | Denis Alexandrescu'
+            ? 'Archivo de proyectos | Denis Alexandrescu'
+            : 'Project archive | Denis Alexandrescu'
         }
         description={
           language === 'es'
-            ? 'Explora el archivo completo de proyectos de identidad visual, motion graphics y diseño gráfico de Denis Alexandrescu.'
-            : 'Explore the complete archive of visual identity, motion graphics, and graphic design projects by Denis Alexandrescu.'
+            ? 'Proyectos de identidad visual, motion graphics y diseño gráfico de Denis Alexandrescu.'
+            : 'Visual identity, motion graphics and graphic design projects by Denis Alexandrescu.'
         }
         url="https://denisalexandrescu.com/archive"
       />
@@ -58,16 +58,16 @@ export default function Archive() {
           <div className="mb-12">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-white/65 hover:text-[#F4F4F0] transition-colors text-xs font-mono uppercase tracking-wider mb-8"
+              className="inline-flex items-center gap-2 text-[var(--muted)] hover:text-[var(--ink)] transition-colors text-xs font-mono uppercase tracking-wider mb-8"
             >
               <ArrowLeft size={14} />
               <span>{content.ui.backToHome}</span>
             </Link>
-            <h1 className="text-4xl md:text-6xl font-display font-semibold mb-4 text-[#F4F4F0]">
+            <h1 className="text-4xl md:text-6xl font-display font-semibold mb-4 text-[var(--ink)]">
               {content.archive.title}{' '}
-              <span className="text-white/40">{content.archive.titleHighlight}</span>
+              <span className="text-[var(--soft)]">{content.archive.titleHighlight}</span>
             </h1>
-            <p className="text-white/75 text-base sm:text-lg font-light max-w-2xl leading-relaxed">
+            <p className="text-[var(--muted)] text-base sm:text-lg font-light max-w-2xl leading-relaxed">
               {content.archive.subtitle}
             </p>
           </div>
@@ -89,14 +89,14 @@ export default function Archive() {
                   onClick={() => setActiveFilter(tab.key)}
                   className={`relative py-2 text-sm font-display transition-colors duration-150 cursor-pointer whitespace-nowrap flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold ${
                     active
-                      ? 'text-[#F4F4F0] font-semibold'
-                      : 'text-white/55 hover:text-white'
+                      ? 'text-[var(--ink)] font-semibold'
+                      : 'text-[var(--muted)] hover:text-[var(--ink)]'
                   }`}
                 >
                   <span>{tab.label}</span>
                   <span
                     className={`text-xs font-mono tabular-nums ${
-                      active ? 'text-[#F4F4F0]' : 'text-white/35'
+                      active ? 'text-[var(--ink)]' : 'text-[var(--soft)]'
                     }`}
                   >
                     {counts[tab.key]}
@@ -104,7 +104,7 @@ export default function Archive() {
                   {active && (
                     <motion.span
                       layoutId="archiveFilterUnderline"
-                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#F4F4F0]"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[var(--ink)]"
                     />
                   )}
                 </button>
@@ -129,7 +129,7 @@ export default function Archive() {
                   }}
                   className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold rounded-2xl"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl [corner-shape:squircle] bg-[#09090C] ring-1 ring-white/[0.1] group-hover:ring-white/30 transition-all duration-300">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl [corner-shape:squircle] bg-[#e9e9e6] ring-1 ring-[var(--line)] group-hover:ring-[var(--line)] transition-all duration-300">
                     <picture className="contents">
                       <source type="image/webp" srcSet={cardWebpSrcSet(project.image)} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
                       <img
@@ -151,7 +151,7 @@ export default function Archive() {
                       />
                     )}
                     {/v[ií]deo|motion/i.test(project.category) && (
-                      <div className="absolute top-3 right-3 flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-[#F4F4F0] bg-black/70 backdrop-blur-md px-3 py-1 rounded-full">
+                      <div className="absolute top-3 right-3 flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-white bg-black/70 backdrop-blur-md px-3 py-1 rounded-full">
                         <Play size={10} className="fill-current" />
                         <span>Video</span>
                       </div>
@@ -160,20 +160,20 @@ export default function Archive() {
                   <div className="pt-4 flex items-baseline justify-between gap-4">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <h2 className="text-lg sm:text-xl font-display font-semibold text-[#F4F4F0] truncate">
+                        <h2 className="text-lg sm:text-xl font-display font-semibold text-[var(--ink)] truncate">
                           {project.project}
                         </h2>
                         <ArrowUpRight
                           size={16}
-                          className="text-[#F4F4F0] opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
+                          className="text-[var(--ink)] opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
                         />
                       </div>
-                      <p className="mt-1 text-sm text-white/65 font-light truncate">
+                      <p className="mt-1 text-sm text-[var(--muted)] font-light truncate">
                         {project.client !== project.project ? `${project.client}, ` : ''}
                         {project.category}
                       </p>
                     </div>
-                    <span className="text-xs font-mono text-white/60 tabular-nums shrink-0">{project.year}</span>
+                    <span className="text-xs font-mono text-[var(--muted)] tabular-nums shrink-0">{project.year}</span>
                   </div>
                 </Link>
               </motion.article>

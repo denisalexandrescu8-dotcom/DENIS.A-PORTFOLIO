@@ -5,16 +5,16 @@ export default function Process() {
   const { content } = useLanguage();
 
   return (
-    <section id="process" className="section-padding border-t border-white/[0.08]">
+    <section id="process" className="section-padding border-t border-[var(--line)]">
       <div className="editorial-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-10 sm:mb-16">
           <div className="lg:col-span-5">
-            <h2 className="text-3xl sm:text-5xl font-display font-semibold text-[#F4F4F0]">
+            <h2 className="text-3xl sm:text-5xl font-display font-semibold text-[var(--ink)]">
               {content.process.sectionTitle}
             </h2>
           </div>
           <div className="lg:col-span-7">
-            <p className="text-white/75 text-base sm:text-lg font-light leading-relaxed max-w-[58ch]">
+            <p className="text-[var(--muted)] text-base sm:text-lg font-light leading-relaxed max-w-[58ch]">
               {content.process.sectionSubtitle}
             </p>
           </div>
@@ -31,14 +31,14 @@ export default function Process() {
               transition={{ duration: 0.45, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
               className={`group shrink-0 w-[78%] sm:w-auto snap-start ${index % 2 === 1 ? 'lg:mt-12' : ''}`}
             >
-              <div className="text-5xl sm:text-6xl font-display font-light text-white/15 group-hover:text-[#F4F4F0] transition-colors duration-300 mb-5 tabular-nums tracking-tight">
+              <div className="text-5xl sm:text-6xl font-display font-light text-[var(--soft)] group-hover:text-[var(--ink)] transition-colors duration-300 mb-5 tabular-nums tracking-tight">
                 {step.number}
               </div>
-              <div className="h-px w-full bg-white/[0.14] group-hover:bg-[#F4F4F0]/60 transition-colors duration-300 mb-6" />
-              <h3 className="text-xl font-display font-semibold mb-3 text-[#F4F4F0]">
+              <div className="h-px w-full bg-[var(--line)] group-hover:bg-[var(--ink)]/60 transition-colors duration-300 mb-6" />
+              <h3 className="text-xl font-display font-semibold mb-3 text-[var(--ink)]">
                 {step.title}
               </h3>
-              <p className="text-white/70 font-light leading-relaxed text-sm sm:text-[15px]">
+              <p className="text-[var(--muted)] font-light leading-relaxed text-sm sm:text-[15px]">
                 {step.description}
               </p>
             </motion.div>

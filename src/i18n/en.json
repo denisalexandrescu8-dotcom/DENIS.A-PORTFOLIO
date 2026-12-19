@@ -28,22 +28,22 @@
     "about": "About",
     "contact": "Contact",
     "viewArchive": "View full archive",
-    "backToArchive": "Back to Archive",
-    "backToHome": "Back to Home",
+    "backToArchive": "Back to archive",
+    "backToHome": "Back to home",
     "role": "Role",
     "deliverables": "Deliverables",
     "client": "Client",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
     "languageToggle": "ES",
-    "thanks": "Message Received",
+    "thanks": "Message received",
     "backToForm": "Back to form",
     "allRightsReserved": "All rights reserved",
     "videoBadge": "Video"
   },
   "seo": {
-    "title": "Denis Alexandrescu | Motion Graphics & Visual Identity",
-    "description": "Motion graphics and visual identity for businesses, studios, and brands. Trailers, explainer videos, and brand systems with defined scope, written deadlines, and direct collaboration. Replies within 24h."
+    "title": "Denis Alexandrescu | Brand identity and motion designer",
+    "description": "Freelance designer based in Spain. Visual identity, motion graphics and video editing for businesses, startups and studios. See the work and ask for a quote: I reply within 24 hours."
   },
   "hero": {
     "h1": "Brands people recognize.",
@@ -70,19 +70,19 @@
   },
   "services": {
     "sectionTitle": "Services",
-    "sectionSubtitle": "Four ways to work together: build your brand, give it motion, produce its pieces or bring order to what you already have. Always with a clear scope from day one.",
+    "sectionSubtitle": "Pick one and it goes straight into the form. Every project starts with scope, price and dates in writing.",
     "list": [
       {
         "id": "brand-identity",
-        "title": "1. Complete visual identity",
-        "description": "For businesses that are just starting out, or whose image has fallen behind what they actually offer.",
+        "title": "1. Visual identity",
+        "description": "For businesses that are just starting out, or whose look no longer matches what they offer.",
         "icon": "Palette",
         "deliverables": [
           "Primary logo, brand mark and versions for every format",
-          "Color palette and typography system",
-          "Brand guidelines with clear usage rules",
-          "Final folder with editable vectors and exports for print and digital",
-          "Typical turnaround: 3 to 4 weeks"
+          "Color palette and typefaces, with a clear hierarchy",
+          "Brand guidelines anyone on your team can follow",
+          "A final folder with editable vectors and files ready for print and web",
+          "Usual timeline: 3 to 4 weeks"
         ]
       },
       {
@@ -93,33 +93,33 @@
         "deliverables": [
           "Trailers and launch videos",
           "Explainer videos and animated product tutorials",
-          "Reusable motion systems: titles, transitions, and logo animation",
-          "Video editing with integrated graphics",
+          "Reusable motion systems: titles, transitions and logo animations",
+          "Video editing with the graphics built in",
           "Horizontal and vertical versions from the same piece"
         ]
       },
       {
         "id": "graphic-pieces",
-        "title": "3. Graphic pieces & posters",
-        "description": "Posters, thumbnails and ad creatives for launches, events, recurring content or advertising campaigns.",
+        "title": "3. Posters and graphics",
+        "description": "Posters, thumbnails and ad creatives for launches, events, ongoing content or ad campaigns.",
         "icon": "Share2",
         "deliverables": [
           "Print and digital posters for events, venues and promotions",
           "YouTube thumbnails with a recognizable visual style",
           "Static and animated creatives for ads and social media",
-          "Every format adapted and ready to publish or print"
+          "Resized for every format, ready to post or print"
         ]
       },
       {
         "id": "art-direction",
         "title": "4. One-off art direction",
-        "description": "For brands that need to restore order and consistency before producing more, or an expert eye during a launch.",
+        "description": "For brands that need to sort out their look before making more, or a second pair of eyes during a launch.",
         "icon": "Target",
         "deliverables": [
           "Visual audit of your brand and current channels",
-          "Visual references, framing, typography and style rules",
-          "Review of existing pieces with a correction guide for your team",
-          "Hands-on support while the campaign is produced"
+          "Agreed references, framing, typefaces and style rules",
+          "Feedback on existing pieces, with fixes your team can apply",
+          "Hands-on support during production"
         ]
       }
     ]
@@ -147,16 +147,16 @@
   },
   "about": {
     "badge": "About",
-    "headline": "I think like a designer. I cut like an editor.",
+    "headline": "From the logo to the last frame.",
     "paragraphs": [
-      "I'm Denis Alexandrescu, a graphic designer and motion designer based in Spain. Since 2024 I've been creating visual identities and motion graphics for direct clients and studios.",
-      "I work across two worlds that usually stay apart: brand design and video. That's why my identities are built with animation in mind, and my videos respect the brand's typography and color.",
-      "I've worked for digital products, luxury watch dealers, conferences, restaurants, nightlife and personal brands. Every project starts from the client's real problem, never from a template."
+      "I'm Denis Alexandrescu, a graphic and motion designer based in Spain. Since 2024 I've been designing visual identities and motion graphics for direct clients and studios.",
+      "I do brand design and video, which clients usually hire separately. So I design identities knowing how they'll move, and my videos stick to the brand's type and color.",
+      "I've worked with apps, a high-end watch dealer, a conference, hospitality, nightlife venues and personal brands. Every project starts with a conversation about what the business needs."
     ],
-    "photoAlt": "Denis Alexandrescu, graphic designer and motion designer",
+    "photoAlt": "Denis Alexandrescu, graphic and motion designer",
     "agencyBlock": {
-      "title": "Working with agencies, studios and production companies",
-      "description": "I also team up with studios, agencies and production companies as extra hands for visual identity, motion graphics or posters, without lowering the bar. If I fit your team, write to me at",
+      "title": "Are you a studio or an agency?",
+      "description": "I also work as an extra pair of hands for studios, agencies and production companies on visual identity, motion graphics or posters. If it's a fit, email me at",
       "email": "denisalexandrescu8@gmail.com"
     }
   },
@@ -166,58 +166,58 @@
     "steps": [
       {
         "number": "01",
-        "title": "Brief & scope",
-        "description": "We agree on goals, audience, visual references and formats. Budget, deliverables and dates are confirmed in writing before we start."
+        "title": "Scope",
+        "description": "We talk through goals, audience, references and formats. Before anything starts, you get the budget, what you'll receive and the dates in writing."
       },
       {
         "number": "02",
-        "title": "Direction & first draft",
-        "description": "I show you the visual direction applied to real brand pieces, or a full first cut of the video, so we can judge story, pacing and tone before moving on."
+        "title": "First proposal",
+        "description": "You see the visual direction on real pieces of your brand, or a full first cut of the video. We agree on tone and pace before going further."
       },
       {
         "number": "03",
-        "title": "Refinement & revisions",
-        "description": "We fine-tune typography, proportions, color, edit pacing or graphics until every piece works as it should."
+        "title": "Revisions",
+        "description": "We refine type, color, proportions, the pacing of the edit or graphics. You get two rounds of revisions."
       },
       {
         "number": "04",
-        "title": "Organized delivery",
-        "description": "You get everything sorted into folders: editable vectors, fonts and licenses, print and web versions, or video masters ready to publish."
+        "title": "Delivery",
+        "description": "You get everything sorted into folders: editable vectors, a list of fonts with where to license them, print and web versions, or video masters ready to publish."
       }
     ]
   },
   "contact": {
-    "h2": "Let's talk about your next project",
-    "subtitle": "Tell me what you need and when. I'll get back to you with a realistic first assessment and my available dates.",
+    "h2": "Got a project in mind?",
+    "subtitle": "Tell me what you need and when. I'll get back to you with an honest first take and my open dates.",
     "directEmailLabel": "Direct email",
     "directEmail": "denisalexandrescu8@gmail.com",
     "whatsappLabel": "Message me on WhatsApp",
-    "whatsappMessageText": "Hi Denis, I'd like to discuss a project and check your schedule availability.",
-    "successMessage": "Thanks for getting in touch. I'll reply by email within 24 hours with a first take on approach, dates and budget.",
+    "whatsappMessageText": "Hi Denis, I'd like to tell you about a project and see if you have time for it.",
+    "successMessage": "Got it. I'll email you within 24 hours with a first take on approach, dates and budget.",
     "form": {
       "nameLabel": "Name or company",
       "namePlaceholder": "Your name or brand name",
-      "emailLabel": "Email address",
+      "emailLabel": "Email",
       "emailPlaceholder": "name@company.com",
-      "projectTypeLabel": "What do you need to develop?",
+      "projectTypeLabel": "What do you need?",
       "projectTypeOptions": [
-        "Complete visual identity",
+        "Visual identity",
         "Motion graphics",
-        "Graphic piece or campaign",
-        "Art direction / Other"
+        "Posters and graphics",
+        "Art direction or something else"
       ],
-      "budgetLabel": "Estimated budget",
+      "budgetLabel": "Rough budget",
       "budgetOptions": [
         "Under €500",
-        "€500 – €1,000",
-        "€1,000 – €2,500",
+        "€500 to €1,000",
+        "€1,000 to €2,500",
         "Over €2,500",
-        "Still to be defined"
+        "Not sure yet"
       ],
-      "messageLabel": "Project details",
-      "messagePlaceholder": "Briefly describe what you need, deliverables or video formats, reference links if any, and your target deadline.",
-      "submitButton": "Request a quote",
-      "microcopy": "I'll reply by email within 24 hours with my availability and a rough quote."
+      "messageLabel": "Tell me about the project",
+      "messagePlaceholder": "A sentence or two is enough: what you need and by when.",
+      "submitButton": "Get a quote",
+      "microcopy": "No commitment. I'll email you within 24 hours with my availability and a rough quote."
     }
   },
   "footer": {
@@ -225,15 +225,15 @@
     "rights": "All rights reserved."
   },
   "projectDetailClosing": {
-    "title": "Have a similar project in mind?",
-    "subtitle": "Tell me what you need and I'll put together a first assessment with dates and budget.",
-    "primaryCta": "I want something similar",
+    "title": "Is your business in a similar spot?",
+    "subtitle": "Tell me what you need and I'll send a first take with dates and budget.",
+    "primaryCta": "I want something like this",
     "secondaryCta": "See more projects"
   },
   "archive": {
     "title": "Project",
     "titleHighlight": "Archive",
-    "subtitle": "Every project: visual identities, graphic campaigns and video for clients.",
+    "subtitle": "Client work: visual identities, graphic campaigns and video.",
     "projects": [
       {
         "id": "tabletop-creator",
@@ -255,7 +255,17 @@
           "/projects/tabletop-creator/autumn-sale.mp4",
           "/projects/tabletop-creator/black-friday.mp4",
           "/projects/tabletop-creator/contest-cover.jpg",
-          "/projects/tabletop-creator/youtube-thumbnails.jpg"
+          "/projects/tabletop-creator/youtube-thumbnails.jpg",
+          "/projects/tabletop-creator/web-cards-loop.mp4",
+          "/projects/tabletop-creator/web-edit-loop.mp4",
+          "/projects/tabletop-creator/web-import-loop.mp4",
+          "/projects/tabletop-creator/web-export-loop.mp4",
+          "/projects/tabletop-creator/academy-intro-loop.mp4",
+          "/projects/tabletop-creator/howtos-intro-loop.mp4",
+          "/projects/tabletop-creator/tutorial-intro-loop.mp4",
+          "/projects/tabletop-creator/academy-folders-loop.mp4",
+          "/projects/tabletop-creator/academy-oneplace-loop.mp4",
+          "/projects/tabletop-creator/interview-idea-loop.mp4"
         ],
         "sections": [
           {
@@ -275,8 +285,52 @@
             ]
           },
           {
-            "title": "Tutorials",
-            "text": "How-Tos series for YouTube: one task per video, with short-form pacing in long form.",
+            "title": "Website loops",
+            "text": "Loops for the app's website, one gesture each: make cards, edit them, pull data from a sheet and send them to print.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/tabletop-creator/web-cards-loop.mp4",
+                "caption": "Make cards"
+              },
+              {
+                "src": "/projects/tabletop-creator/web-edit-loop.mp4",
+                "caption": "Edit"
+              },
+              {
+                "src": "/projects/tabletop-creator/web-import-loop.mp4",
+                "caption": "Import from a sheet"
+              },
+              {
+                "src": "/projects/tabletop-creator/web-export-loop.mp4",
+                "caption": "Export to print"
+              }
+            ]
+          },
+          {
+            "title": "Series intros",
+            "text": "A few seconds so you know which series is starting: Academy, How-Tos and tutorials.",
+            "layout": "grid",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/tabletop-creator/academy-intro-loop.mp4",
+                "caption": "Academy intro"
+              },
+              {
+                "src": "/projects/tabletop-creator/howtos-intro-loop.mp4",
+                "caption": "How-Tos intro"
+              },
+              {
+                "src": "/projects/tabletop-creator/tutorial-intro-loop.mp4",
+                "caption": "Tutorials intro"
+              }
+            ]
+          },
+          {
+            "title": "One task, one video",
+            "text": "The How-Tos series for YouTube: each video solves one task, at the pace of a short.",
             "layout": "wide",
             "columns": 1,
             "items": [
@@ -287,8 +341,28 @@
             ]
           },
           {
-            "title": "Vertical shorts",
-            "text": "Native pieces for Reels, TikTok and Shorts, made to work with the sound off.",
+            "title": "Graphics inside the videos",
+            "text": "Small animations that explain one idea halfway through a video, without pulling anyone out of it.",
+            "layout": "phones",
+            "columns": 3,
+            "items": [
+              {
+                "src": "/projects/tabletop-creator/academy-folders-loop.mp4",
+                "caption": "Folders that sort themselves"
+              },
+              {
+                "src": "/projects/tabletop-creator/academy-oneplace-loop.mp4",
+                "caption": "Everything in one place"
+              },
+              {
+                "src": "/projects/tabletop-creator/interview-idea-loop.mp4",
+                "caption": "When the idea lands"
+              }
+            ]
+          },
+          {
+            "title": "Made to work on mute",
+            "text": "Made natively for Reels, TikTok and Shorts.",
             "layout": "phones",
             "columns": 2,
             "items": [
@@ -303,8 +377,8 @@
             ]
           },
           {
-            "title": "Seasonal campaigns",
-            "text": "A different identity for every sale, from the video down to the last Steam banner: summer, autumn and Black Friday.",
+            "title": "One identity per campaign",
+            "text": "Each sale gets its own identity, from the video to the last banner: summer, autumn and Black Friday.",
             "layout": "grid",
             "columns": 3,
             "items": [
@@ -318,7 +392,7 @@
               },
               {
                 "src": "/projects/tabletop-creator/black-friday.mp4",
-                "caption": "Black Friday: animated modules"
+                "caption": "Black Friday: animated banners"
               },
               {
                 "src": "/projects/tabletop-creator/summer-sale-post.jpg",
@@ -351,20 +425,21 @@
             ]
           }
         ],
-        "description": "Eight months as the video editor and motion designer of a board game design app: trailer, tutorials, shorts, interviews and seasonal campaigns.",
+        "description": "Weekly video for a board game design app: trailer, tutorials, shorts, interviews and seasonal campaigns.",
         "role": "Video Editor & Motion Designer",
-        "startingPoint": "Tabletop Creator is a desktop app for designing and producing board game components. The product was solid, but it had very little video and a small community. The challenge: build a content system that could publish every week on around 20 hours of work.",
+        "startingPoint": "Tabletop Creator is a desktop app for designing and producing the components of a board game. The product was solid, but it had almost no video and a small community. The challenge was to publish every week on about 20 hours a week.",
+        "idea": "Always show the real app and work from a system: every long video is cut into shorts and every series has its own intro and rules, so no week starts from scratch.",
         "execution": [
-          "A 4K trailer with voiceover and horizontal and vertical app tours, built from real captures of the app instead of mockups.",
-          "Long-form tutorials and the How-Tos series for YouTube, each one cut into vertical shorts. A hook in the first seconds, a visual change every two or three seconds and captions that work on mute.",
-          "An interview series with board game designers, with a cold open, vertical clips for Reels and TikTok and a thumbnail system that keeps the channel consistent.",
+          "A 4K trailer with voiceover, plus horizontal and vertical app tours, built from real screen recordings, not mockups.",
+          "Long-form tutorials and the How-Tos series for YouTube, with vertical shorts cut from them. A hook in the first seconds and captions that work on mute.",
+          "An interview series with board game designers: a cold open, vertical clips for Reels and TikTok, and a thumbnail system that keeps the channel consistent.",
           "Sale campaigns and the Board Game Creation Contest, delivered in every format each platform asks for, from Pinterest to Steam."
         ],
         "deliverables": [
           "4K trailer and app tours in 16:9 and 9:16",
-          "Tutorials and How-Tos series for YouTube",
+          "Tutorials and the How-Tos series for YouTube",
           "Vertical shorts and reels for Instagram and TikTok",
-          "Interviews with cold open and social clips",
+          "Interviews with a cold open and social clips",
           "Campaign videos and statics in every format",
           "YouTube thumbnail and Instagram cover system"
         ]
@@ -382,14 +457,14 @@
           "/projects/cards/vanguard-campaign.jpg",
           "/projects/vanguard-campaign/logo.png",
           "/projects/vanguard-campaign/brand-kit.jpg",
-          "/projects/vanguard-campaign/lheure-stationery.jpg",
+          "/projects/vanguard-campaign/lheure-dor-3d.jpg",
           "/projects/vanguard-campaign/lheure-social.jpg",
           "/projects/vanguard-campaign/lheure-web.jpg"
         ],
         "sections": [
           {
-            "title": "Brand system",
-            "text": "Primary logo and the color combinations from the guidelines.",
+            "title": "Monogram and color",
+            "text": "The main logo and the color combinations from the guidelines.",
             "layout": "grid",
             "columns": 2,
             "items": [
@@ -404,13 +479,13 @@
             ]
           },
           {
-            "title": "Applications",
-            "text": "The system carried into the firm's touchpoints: stationery and certificate, social media and web.",
+            "title": "From certificate to screen",
+            "text": "The system across the firm's touchpoints: stationery, certificate of authenticity, social media and website.",
             "layout": "wide",
             "columns": 1,
             "items": [
               {
-                "src": "/projects/vanguard-campaign/lheure-stationery.jpg",
+                "src": "/projects/vanguard-campaign/lheure-dor-3d.jpg",
                 "caption": "Stationery and certificate of authenticity"
               },
               {
@@ -424,12 +499,12 @@
             ]
           }
         ],
-        "description": "Visual identity for a luxury watch trading firm, where the brand has to build trust before any deal happens.",
+        "description": "Identity for a high-end watch dealer, where trust comes before any deal.",
         "role": "Creative Director & Brand Designer",
-        "startingPoint": "L'Heure d'Or buys and sells collectible watches. In high-value deals a standalone logo is not enough: the brand had to convey solvency, discretion and craft from the very first contact.",
+        "startingPoint": "L'Heure d'Or buys and sells collectible watches. When deals are this big, a logo alone isn't enough: the brand had to signal reliability, discretion and expertise from first contact.",
+        "idea": "Borrow watchmaking's classic cues (a crown, old gold on black, classical proportions) so a brand-new name looks established.",
         "execution": [
           "The system has two parts that work together or apart: a crowned monogram, with an H linked by one continuous curve, and the name in an uppercase serif with strong contrast between stems and serifs.",
-          "In pre-owned watches, trust is everything. So the classic codes of fine watchmaking (crown, old gold on black, classic proportions) were embraced openly, making the brand feel established from day one.",
           "The identity was locked into a set of color combinations so it keeps its character on any surface, from one-color print to photography for collectors."
         ],
         "deliverables": [
@@ -443,7 +518,7 @@
         "year": "2026",
         "client": "Teros",
         "project": "Teros",
-        "category": "Motion graphics",
+        "category": "Motion Graphics",
         "image": "/projects/cards/teros-motion.jpg",
         "hero": "/projects/cards/teros-motion.jpg",
         "share": "/projects/teros-motion/thumb.jpg",
@@ -459,7 +534,11 @@
           "/projects/teros-motion/delegation-flow-loop.mp4",
           "/projects/teros-motion/summary-counters-loop.mp4",
           "/projects/teros-motion/reorder-amounts-loop.mp4",
-          "/projects/teros-motion/weekly-schedule-loop.mp4"
+          "/projects/teros-motion/weekly-schedule-loop.mp4",
+          "/projects/teros-motion/hilvana-voice-tasks-loop.mp4",
+          "/projects/teros-motion/hilvana-agent-cards-loop.mp4",
+          "/projects/teros-motion/hilvana-dependency-graph-loop.mp4",
+          "/projects/teros-motion/hilvana-before-after-loop.mp4"
         ],
         "sections": [
           {
@@ -475,14 +554,38 @@
             ]
           },
           {
+            "title": "A team of agents",
+            "text": "A Christmas campaign split among agents: the brief by voice, each agent's card, the map of what waits on what, and the copy before and after review.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/teros-motion/hilvana-voice-tasks-loop.mp4",
+                "caption": "The brief, by voice"
+              },
+              {
+                "src": "/projects/teros-motion/hilvana-agent-cards-loop.mp4",
+                "caption": "The team cards"
+              },
+              {
+                "src": "/projects/teros-motion/hilvana-dependency-graph-loop.mp4",
+                "caption": "Who waits on whom"
+              },
+              {
+                "src": "/projects/teros-motion/hilvana-before-after-loop.mp4",
+                "caption": "Before and after"
+              }
+            ]
+          },
+          {
             "title": "Voice notes",
-            "text": "Every voice note shows up as a capsule that transcribes while you speak.",
+            "text": "Every voice note shows up as a pill that transcribes while you speak.",
             "layout": "grid",
             "columns": 2,
             "items": [
               {
                 "src": "/projects/teros-motion/voice-note-intro-loop.mp4",
-                "caption": "Introduction"
+                "caption": "Intro"
               },
               {
                 "src": "/projects/teros-motion/voice-note-create-loop.mp4",
@@ -531,18 +634,19 @@
             ]
           }
         ],
-        "description": "A motion graphics system for the tutorials of Teros, an AI agents platform you run with voice notes.",
+        "description": "Animated graphics for the tutorials of Teros, an AI agent platform you run with voice notes.",
         "role": "Motion Designer",
-        "startingPoint": "In Teros almost everything happens out of sight: you talk to an assistant, she hands out the work and an agent gets it done behind the scenes. In a screen recording none of that comes across. It needed graphics that make the invisible visible without covering the app.",
+        "startingPoint": "In Teros most of the work is invisible: you talk to an assistant, she hands out the tasks and an agent does them in the background. A screen recording can't show that. The tutorials needed graphics that show what happens behind the scenes without covering the app.",
+        "idea": "Write the rules first and the pieces second, so every graphic speaks the same language and works in any tutorial.",
         "execution": [
-          "First, a motion manual built on Teros colors, its violet and its light background, with Instrument Serif for figures, Inter for reading and a monospace for labels. Clear rules: connections get drawn, half the screen is never left empty and the real app always wins over the graphic.",
-          "Then the pieces: the voice note transcribed live, each agent card with what it will do, the delegation flow from assistant to agent, the summary counters, the reorder by amount and the calendar for the scheduled task. All of it with a fictional shop as the case.",
-          "Every graphic was delivered with an alpha channel to sit on top of the screen recording and be cut in any editor."
+          "First, a motion manual based on Teros's violet and light background, with Instrument Serif for figures, Inter for body text and a monospace for labels. Clear rules: connections are drawn on, no half of the screen sits empty, and the real app always comes before the graphic.",
+          "Then the pieces: the voice note transcribed live, each agent card with what it will do, the delegation flow from assistant to agent, the summary counters, the list re-sorting by amount and the calendar for the scheduled task. All of it uses a fictional shop as the example.",
+          "I delivered every graphic with an alpha channel, ready to sit over the screen recording in any editor."
         ],
         "deliverables": [
           "Motion graphics and editing manual",
           "Animated graphics with transparency, ready to edit",
-          "System of voice notes, agent cards, flows and counters"
+          "Voice note, agent card, flow and counter graphics"
         ]
       },
       {
@@ -563,7 +667,7 @@
           "/projects/conef-2025/event-photocall.jpg",
           "/projects/conef-2025/conef-social.jpg",
           "/projects/conef-2025/conef-print.jpg",
-          "/projects/conef-2025/badge-mockup.jpg",
+          "/projects/conef-2025/conef-3d.jpg",
           "/projects/conef-2025/identity-board.jpg"
         ],
         "sections": [
@@ -585,7 +689,7 @@
           },
           {
             "title": "At the event",
-            "text": "Photos from the congress: auditorium, registration area and photocall.",
+            "text": "Photos from the conference: auditorium, registration area and photocall.",
             "layout": "grid",
             "columns": 3,
             "items": [
@@ -604,7 +708,7 @@
             ]
           },
           {
-            "title": "Applications",
+            "title": "From program to badge",
             "text": "The system across social media, programme, roll-up banner, tote bag and badges.",
             "layout": "wide",
             "columns": 1,
@@ -618,7 +722,7 @@
                 "caption": "Roll-up, programme and tote bag"
               },
               {
-                "src": "/projects/conef-2025/badge-mockup.jpg",
+                "src": "/projects/conef-2025/conef-3d.jpg",
                 "caption": "Badges"
               },
               {
@@ -628,12 +732,12 @@
             ]
           }
         ],
-        "description": "Visual identity, brand guidelines and applications for the CONEF 2025 congress, from the logo to the stage.",
+        "description": "Visual identity, brand guidelines and applications for the CONEF 2025 conference, from the logo to the stage.",
         "role": "Creative Director & Identity Designer",
         "startingPoint": "CONEF 2025 needed an identity built from scratch: serious for speakers and sponsors, approachable for attendees, and able to cover many print and digital pieces without losing consistency.",
+        "idea": "Clean geometry and a high-contrast blue that holds up as well on the auditorium screen as on a printed roll-up.",
         "execution": [
-          "A system built on clean geometry, clear type hierarchy and a high-contrast blue palette, designed to work just as well on the auditorium screen as in large-format print.",
-          "For the organizers and printers, an identity guide was prepared with grids, safe margins, incorrect uses and templates for badges, stationery, stages, photocalls and digital communication."
+          "I prepared an identity guide for the organizers and printers: grids, safe margins, misuse examples and templates for badges, stationery, stages, photocalls and digital communication."
         ],
         "deliverables": [
           "Complete brand identity guide",
@@ -730,17 +834,18 @@
             ]
           }
         ],
-        "description": "Visual direction, posters and a motion graphics campaign for ARCADE, ShangoClub's retro themed night.",
+        "description": "Visual direction, posters and a motion graphics campaign for ARCADE, ShangoClub's retro-themed night.",
         "role": "Creative Director & Motion Designer",
-        "startingPoint": "ShangoClub was launching ARCADE, a party with a retro-futuristic look. It needed to move past generic club posters and build a visual world of its own that would build hype for weeks on Instagram and TikTok.",
+        "startingPoint": "ShangoClub was launching ARCADE, a party with a retro-futuristic look. It needed to move past generic club posters and create a visual world of its own to build hype for weeks on Instagram and TikTok.",
+        "idea": "A night that reads like an eighties console: CRT screens, neon and arcade sounds in every piece.",
         "execution": [
-          "A visual language inspired by classic consoles, CRT screens and neon type, brought into a modern nightlife setting. The key info (date, lineup and tickets) reads in under two seconds.",
+          "A visual language drawn from classic consoles, CRT screens and neon type, brought up to date for today's nightlife. Date, line-up and tickets read at a glance.",
           "The campaign works as a system: main posters, teasers with percussive pacing and arcade sound effects, and vertical formats for Stories and Reels with one look from the first announcement to the night itself."
         ],
         "deliverables": [
           "ARCADE event visual identity",
-          "Main digital posters and adaptations",
-          "Video and motion graphics pieces for Reels and Stories"
+          "Main digital posters and resizes",
+          "Video and motion graphics for Reels and Stories"
         ]
       },
       {
@@ -758,7 +863,7 @@
           "/projects/creator-pro-assets/anna-logo-system.jpg",
           "/projects/creator-pro-assets/anna-color-type.jpg",
           "/projects/creator-pro-assets/anna-social.jpg",
-          "/projects/creator-pro-assets/anna-stationery.jpg",
+          "/projects/creator-pro-assets/anna-3d.jpg",
           "/projects/creator-pro-assets/anna-web.jpg"
         ],
         "sections": [
@@ -793,7 +898,7 @@
                 "caption": "Social media"
               },
               {
-                "src": "/projects/creator-pro-assets/anna-stationery.jpg",
+                "src": "/projects/creator-pro-assets/anna-3d.jpg",
                 "caption": "Stationery"
               },
               {
@@ -803,13 +908,13 @@
             ]
           }
         ],
-        "description": "Logo and identity for a language coach who wanted to stand apart from traditional academies at first glance.",
+        "description": "Logo and identity for a language coach who wanted to stand out from traditional language schools at first glance.",
         "role": "Brand Identity Designer",
-        "startingPoint": "Anna was launching her own practice as a language coach. She needed a brand of her own, warm and easy to remember, that would not look like an academy.",
+        "startingPoint": "Anna was launching her own practice as a language coach. She needed a brand of her own, warm and easy to remember, that didn't look like a language school.",
+        "idea": "A symbol that joins thinking and speaking: a line-drawn brain that ends in a speech bubble.",
         "execution": [
-          "The symbol joins two ideas in a single read: a line-drawn brain that flows into a speech bubble. Thinking in a language and daring to speak it, which is exactly what a coach brings.",
-          "The name is set in lowercase with a geometric sans with rounded terminals, friendlier than academic. Weights step down from \"anna\" to \"coaching\" so the personal name leads the brand.",
-          "The palette stays in bright violets and pinks, with the lightest tone saved for the bubble. A deliberate break from the institutional blue and red that dominate the sector."
+          "The name is set lowercase in a geometric sans with rounded terminals, friendly rather than academic. Weights step down from \"anna\" to \"coaching\" so her name leads.",
+          "The palette stays in bright violets and pinks, with the lightest tone saved for the bubble. A deliberate break from the institutional blues and reds most schools use."
         ],
         "deliverables": [
           "Primary logo and symbol",
@@ -843,7 +948,7 @@
         "sections": [
           {
             "title": "Video",
-            "text": "A YouTube episode and a vertical reel.",
+            "text": "Editing for YouTube and for vertical formats.",
             "layout": "grid",
             "columns": 2,
             "items": [
@@ -859,7 +964,7 @@
           },
           {
             "title": "Thumbnails",
-            "text": "Channel thumbnails sharing one visual line.",
+            "text": "Channel thumbnails in one visual style.",
             "layout": "grid",
             "columns": 3,
             "items": [
@@ -893,12 +998,13 @@
             ]
           }
         ],
-        "description": "Video editing, visual direction and a thumbnail system for Fernando Hernandez's personal brand channels.",
+        "description": "Editing, art direction and thumbnails for Fernando Hernandez's personal brand channel.",
         "role": "Creative Director, Video Editor & Graphic Designer",
-        "startingPoint": "An executive personal brand cannot rely on the message alone: the content had to look and sound cinematic and keep a recognizable visual line across every video and thumbnail.",
+        "startingPoint": "A personal brand for an executive can't rely on the message alone: every video had to look and sound polished, and every thumbnail had to keep a recognizable style.",
+        "idea": "A restrained edit and thumbnails with their own style, so every video is recognized before anyone reads the title.",
         "execution": [
           "In the edit, a quick but restrained cut, with subtle sound design, a warm color grade and clean graphics that reinforce the key ideas without filling the screen with effects.",
-          "Alongside it, a thumbnail system with editorial composition, high-contrast photography and bold headlines, so the whole channel projects authority and is recognizable at a glance."
+          "Alongside it, a thumbnail system with editorial layouts, high-contrast photography and short headlines, so the whole channel is recognizable at a glance."
         ],
         "deliverables": [
           "Video editing and narrative cut",
@@ -926,7 +1032,7 @@
           "/projects/techflow-web/menu-1.jpg",
           "/projects/techflow-web/menu-2.jpg",
           "/projects/techflow-web/bbt-social.jpg",
-          "/projects/techflow-web/bbt-merch.jpg"
+          "/projects/techflow-web/bbt-otra-3d.jpg"
         ],
         "sections": [
           {
@@ -946,7 +1052,7 @@
             ]
           },
           {
-            "title": "Signage",
+            "title": "From facade to window",
             "text": "Top signs and window graphic.",
             "layout": "wide",
             "columns": 1,
@@ -996,23 +1102,23 @@
                 "caption": "Social media"
               },
               {
-                "src": "/projects/techflow-web/bbt-merch.jpg",
+                "src": "/projects/techflow-web/bbt-otra-3d.jpg",
                 "caption": "Cup, napkin, coasters and table card"
               }
             ]
           }
         ],
-        "description": "Visual identity, menus and signage for BBT Otra restaurant, from the storefront to the table.",
+        "description": "Visual identity, menus and signage for the BBT Otra restaurant, from the storefront to the table.",
         "role": "Brand Designer & Art Director",
         "startingPoint": "In a restaurant, the brand lives inside the venue. BBT Otra needed an identity with personality that would carry through the storefront, the menus and its social media.",
+        "idea": "Two voices in one brand: a classic serif for the name and red script for \"Otra\", on a short palette of black, cream and red.",
         "execution": [
-          "A direct system with character: a classic black serif for the name, red script for \"Otra\" and a short palette of black, cream and red.",
-          "The identity was extended to every touchpoint: storefront signs, window graphics, menus laid out for easy reading, posters and short pieces for social media."
+          "I carried the identity to every touchpoint: storefront signs, window graphics, menus laid out for easy reading, posters and short social posts."
         ],
         "deliverables": [
           "Restaurant visual identity",
           "Menu and poster design",
-          "Signage and print and digital promotional material"
+          "Signage plus print and digital promo materials"
         ]
       },
       {
@@ -1055,14 +1161,15 @@
         "description": "Vertical video walkthroughs that present properties on social media and turn views into viewings.",
         "role": "Video Editor & Scriptwriter",
         "startingPoint": "Templum Real Estate showed its properties with photo galleries. It needed video walkthroughs that hold attention on mobile and bring in real viewings.",
+        "idea": "Make each video a short guided tour with a voiceover, instead of a photo gallery that moves.",
         "execution": [
-          "Each piece is a short guided tour: the shots with the best light and sense of space, cut tight over a voiceover written and recorded to highlight what makes each home stand out.",
-          "Clean music that supports without covering the voice, plus highly legible titles and subtitles so the pitch lands even with the sound off."
+          "Each piece uses the shots with the best light and sense of space, cut tight over a voiceover written and recorded to highlight what makes each home stand out.",
+          "Light music that sits under the voice, plus clear titles and captions so the pitch lands with the sound off."
         ],
         "deliverables": [
           "Short vertical videos",
           "Script and voiceover",
-          "Subtitles and adaptation for Reels and TikTok"
+          "Captions and versions for Reels and TikTok"
         ]
       },
       {
@@ -1070,7 +1177,7 @@
         "year": "2025",
         "client": "Puerta Madriz",
         "project": "Puerta Madriz",
-        "category": "Posters & Animated Pieces",
+        "category": "Posters & Animation",
         "image": "/projects/cards/puerta-madriz.jpg",
         "hero": "/projects/cards/puerta-madriz.jpg",
         "share": "/projects/puerta-madriz/thumb.jpg",
@@ -1120,17 +1227,18 @@
             ]
           }
         ],
-        "description": "Weekly posters and animated pieces for Puerta Madriz club's social media.",
+        "description": "Weekly posters and animated pieces for the Puerta Madriz club's social media.",
         "role": "Graphic Designer & Content Creator",
         "startingPoint": "In nightlife, posting every week usually ends in improvised posters. Puerta Madriz needed a steady flow of eye-catching pieces without losing its identity as a venue.",
+        "idea": "A fixed structure with room for what changes: the party changes every week, but the color, layout and venue's signature look stay the same.",
         "execution": [
-          "A flexible layout system to announce every session, guest artist or special party with instant impact in the feed and Stories, always keeping the venue's colors, composition and stamp.",
-          "High-contrast static posters combined with video adaptations for Stories and Reels: fast, recognizable communication week after week."
+          "A flexible layout to announce each club night, artist or special event on feed and Stories, without losing the venue's color, layout and signature look.",
+          "High-contrast static posters combined with video versions for Stories and Reels, so the venue is recognizable week after week."
         ],
         "deliverables": [
-          "Posters for sessions and special events",
+          "Posters for club nights and special events",
           "Static and animated pieces for feed and Stories",
-          "Consistent visual line for social media"
+          "Consistent visual style for social media"
         ]
       }
     ]
@@ -1139,24 +1247,24 @@
     "lastUpdated": "Last updated: 2026",
     "sections": [
       {
-        "title": "1. Information We Collect",
-        "content": "We collect only the information you provide directly when submitting the contact form or emailing us: your name, email address, project type, estimated budget range, and project description."
+        "title": "1. What I collect",
+        "content": "I only collect what you give me when you fill out the contact form or email me: name, email address, type of project, rough budget and project description."
       },
       {
-        "title": "2. How We Use Your Information",
-        "content": "Your details are used exclusively to reply to your inquiry, assess timeline availability, prepare your project estimate, and maintain professional communication regarding your commission."
+        "title": "2. What I use it for",
+        "content": "I use your details only to reply, assess the project and its dates, prepare your quote and keep in touch about the work."
       },
       {
-        "title": "3. Confidentiality & Third Parties",
-        "content": "We never sell, rent, or share your personal information with third parties for marketing or commercial purposes. All project details shared with us are treated with strict professional confidentiality."
+        "title": "3. Confidentiality and third parties",
+        "content": "I don't sell, rent or share your details with third parties for commercial or advertising purposes. Whatever you tell me about your project or company stays between us."
       },
       {
-        "title": "4. Data Security",
-        "content": "We apply reasonable technical and organizational measures to safeguard received information against unauthorized access, loss, or alteration."
+        "title": "4. Security",
+        "content": "I take reasonable technical and organizational measures to protect your information from unauthorized access, loss or alteration."
       },
       {
-        "title": "5. Contact & Rights",
-        "content": "You may request access, correction, or deletion of your data at any time by writing directly to denisalexandrescu8@gmail.com."
+        "title": "5. Your rights",
+        "content": "You can ask to access, correct or delete your data at any time by writing to denisalexandrescu8@gmail.com."
       }
     ]
   },
@@ -1164,25 +1272,306 @@
     "lastUpdated": "Last updated: 2026",
     "sections": [
       {
-        "title": "1. Scope & Estimates",
+        "title": "1. Scope and quotes",
         "content": "Every brand identity, graphic design, or video editing commission begins with a written proposal detailing deliverables, schedule milestones, and pricing. Issued estimates remain valid for 15 calendar days."
       },
       {
-        "title": "2. Payment Terms",
+        "title": "2. Payments",
         "content": "A 50% deposit of the approved estimate is required to lock dates and commence work. The remaining 50% is due upon approval of the work and prior to delivery of editable master files or final video exports."
       },
       {
-        "title": "3. Revisions & Scope Changes",
-        "content": "Each project or monthly batch includes two revision rounds within the agreed scope. Any additional deliverables or scope expansions requested after kickoff are quoted separately."
+        "title": "3. Revisions and changes",
+        "content": "Each project or batch includes two rounds of revisions within the agreed scope. Extra deliverables or scope added after kickoff are quoted separately."
       },
       {
-        "title": "4. Intellectual Property & Usage Rights",
-        "content": "Upon receipt of full final payment, agreed usage and exploitation rights for the delivered final assets transfer to the client. Denis Alexandrescu retains the right to showcase completed work in his professional portfolio unless a specific non-disclosure agreement is signed."
+        "title": "4. Intellectual property and usage rights",
+        "content": "Once the project is paid in full, the client receives the agreed usage rights to the final pieces. I keep the right to show the work in my portfolio, unless we have signed a confidentiality agreement."
       },
       {
         "title": "5. Contact",
         "content": "For any questions regarding these working terms, reach out directly at denisalexandrescu8@gmail.com."
       }
     ]
+  },
+  "frontier": {
+    "announce": "Available for new projects",
+    "announceCta": "Get in touch",
+    "brandSub": "Motion and visual identity",
+    "nav": {
+      "menu": "Menu",
+      "work": "Work",
+      "services": "Services",
+      "about": "About",
+      "contact": "Get in touch",
+      "archive": "Archive"
+    },
+    "heroTitleA": "I design brands",
+    "heroTitleB": "and make them move.",
+    "heroSub": "Visual identity, motion graphics and video editing for businesses, startups and studios. Based in Spain, working in English and Spanish.",
+    "heroCta": "See the work",
+    "scroll": "Scroll",
+    "based": "Based in Spain",
+    "dragHint": "Drag to explore",
+    "reel": {
+      "title": "Showreel",
+      "subtitle": "The best of my identity, motion and editing work, in one cut.",
+      "tabs": [
+        "Showreel",
+        "Tabletop Creator",
+        "Teros"
+      ],
+      "caption": "Best with sound on: the edit is cut to the music",
+      "sound": "Sound on",
+      "mute": "Mute"
+    },
+    "specimen": {
+      "title": "A brand, piece by piece.",
+      "body": [
+        "An identity is a set of small decisions that, together, make a brand recognizable. This is Anna Language Coaching's, taken apart.",
+        "Because I also animate, I test every decision in motion before it's final: on the website, in a reel or in an ad."
+      ],
+      "ctaA": "See the work",
+      "ctaB": "About me",
+      "boxes": [
+        "PALETTE",
+        "TYPEFACE",
+        "SYMBOL",
+        "VOICE"
+      ],
+      "disciplines": [
+        {
+          "k": "01",
+          "t": "Color",
+          "d": "Violet and orchid: warm and lively without looking childish."
+        },
+        {
+          "k": "02",
+          "t": "Typeface",
+          "d": "Montserrat Alternates: round letters that sound like her."
+        },
+        {
+          "k": "03",
+          "t": "Symbol",
+          "d": "Brain and speech bubble: thinking and speaking, the class in one icon."
+        },
+        {
+          "k": "04",
+          "t": "Voice",
+          "d": "Think it. Say it. A short line that can be animated and repeated."
+        }
+      ],
+      "alt": "Anna Language Coaching identity board",
+      "link": "Read the case study"
+    },
+    "work": {
+      "title": "Selected work",
+      "subtitle": "Client projects, with the reasoning behind each decision.",
+      "viewAll": "See all",
+      "open": "Open project",
+      "prev": "Previous project",
+      "next": "Next project",
+      "archiveTag": "Archive",
+      "viewAllLong": "See all the work"
+    },
+    "decon": {
+      "title": "From sign to cup",
+      "subtitle": "Every piece of a brand has a job. Keep scrolling to take BBT Otra apart.",
+      "alt": "BBT Otra pieces: cup, sign, napkin and sugar packet",
+      "labels": [
+        "CUP",
+        "SIGN",
+        "NAPKIN",
+        "SUGAR"
+      ],
+      "cards": [
+        {
+          "tag": "BBT OTRA",
+          "t": "Café, bar and restaurant",
+          "d": "A brand with two voices, classic and handwritten, from the cup to the sign.",
+          "cta": "Open project",
+          "href": "/project/techflow-web",
+          "img": "/frontier/bbt-cup.webp"
+        },
+        {
+          "tag": "L'HEURE D'OR",
+          "t": "Luxury watch dealer",
+          "d": "Crown, monogram and gold on every piece, from certificate to card.",
+          "cta": "Open project",
+          "href": "/project/vanguard-campaign",
+          "img": "/projects/cards/vanguard-campaign-800.webp"
+        },
+        {
+          "tag": "ANNA LANGUAGE COACHING",
+          "t": "A friendly identity",
+          "d": "Color, type and a tagline for a warm, approachable language coach.",
+          "cta": "Open project",
+          "href": "/project/creator-pro-assets",
+          "img": "/projects/cards/creator-pro-assets-800.webp"
+        }
+      ]
+    },
+    "drag": {
+      "title": "Launching something soon?",
+      "body": "Tell me what you're launching and when. I reply personally within 24 hours.",
+      "cta": "Tell me about your project",
+      "hint": "Drag the details",
+      "labels": [
+        "MONOGRAM",
+        "THUMBNAILS",
+        "AGENT",
+        "FLOWER",
+        "LOGO",
+        "CARDS",
+        "CARNATION",
+        "POST",
+        "FLOWER"
+      ]
+    },
+    "footer": {
+      "partner": "Designed and built in Spain",
+      "cols": [
+        {
+          "h": "Work",
+          "l": [
+            "Selected work",
+            "Archive",
+            "Showreel"
+          ]
+        },
+        {
+          "h": "How I work",
+          "l": [
+            "About",
+            "Services",
+            "Process"
+          ]
+        },
+        {
+          "h": "Contact",
+          "l": [
+            "Email",
+            "WhatsApp",
+            "Instagram"
+          ]
+        }
+      ],
+      "name": "Denis Alexandrescu",
+      "credit": "Design inspired by editorial interfaces",
+      "legal": [
+        "Privacy",
+        "Terms"
+      ]
+    },
+    "ink": {
+      "passages": [
+        "A brand is a promise you can see. The logo is the first frame and the rest is how it moves when nobody is holding it still.",
+        "Every cut is a decision. Hold a shot one second too long and the viewer leaves. Cut it one frame early and the joke never lands.",
+        "Kerning is invisible until it is wrong. Then it is the only thing anyone sees and the whole page feels slightly out of tune.",
+        "Color tells you where to look first, what to trust and when the story has changed its mind.",
+        "Motion needs a reason. Nothing moves unless something pushed it: a beat in the music, a word in the voice, a finger on the glass.",
+        "The grid is quiet on purpose. It holds the page together so the one loud thing can be loud without breaking anything.",
+        "Good identities are designed with the second frame in mind. A logo that only works standing still has done half the job.",
+        "Painters solved composition four hundred years ago. Light from one side, a diagonal to follow, one flower brighter than the rest."
+      ],
+      "code": [
+        "ease: cubic-bezier(0.16, 1, 0.3, 1);",
+        "--accent: #3360FF;",
+        "letter-spacing: -0.035em;",
+        "fps: 25  TC 00:00:12:08",
+        "@keyframes reveal { from { clip-path: inset(0 100% 0 0) } }",
+        "logo.svg  palette.ase  guidelines.pdf",
+        "render --codec prores --quality max",
+        "if (beat) cut(); else hold();",
+        "grid { cols: 12; gutter: 24px; margin: 40px; }",
+        "TC 00:01:04:16  CUT  B-ROLL  HOOK",
+        "// ask the client before adding a third typeface",
+        "kerning(\"AV\") = -40"
+      ]
+    },
+    "tip": {
+      "open": "Click to open",
+      "drag": "Dragging"
+    },
+    "timeline": {
+      "title": "How a showreel is cut",
+      "subtitle": "Scroll and cut it yourself: clips, music, sound effects and logos drop in until the showreel is complete.",
+      "clips": {
+        "cabify": {
+          "client": "Cabify",
+          "t": "Social videos",
+          "d": "An isometric city and the driver's point of view."
+        },
+        "laliga": {
+          "client": "LaLiga Fantasy",
+          "t": "App launch",
+          "d": "Player cards, one after another."
+        },
+        "ciber": {
+          "client": "Secture",
+          "t": "Cybersecurity series",
+          "d": "Four vertical videos in 3D."
+        },
+        "bmad": {
+          "client": "BMAD-S",
+          "t": "Explaining a method",
+          "d": "A team of agents, each with one job."
+        },
+        "teros": {
+          "client": "Teros",
+          "t": "Tutorial and support motion",
+          "d": "Small graphics over the real interface."
+        },
+        "ttc": {
+          "client": "Tabletop Creator",
+          "t": "App trailer",
+          "d": "The busiest moments of the trailer."
+        },
+        "chicle": {
+          "client": "Estirando el Chicle",
+          "t": "Podcast web and social",
+          "d": "One video, four formats."
+        },
+        "servers": {
+          "client": "LaLiga Fantasy",
+          "t": "3D servers",
+          "d": "Cyan to red right before the drop."
+        }
+      },
+      "bin": "Project",
+      "noSignal": "No signal",
+      "phases": {
+        "import": "Empty timeline",
+        "place": "Placing clips",
+        "music": "Music",
+        "fx": "Sound effects",
+        "titles": "Logos",
+        "done": "Edit complete"
+      },
+      "audio": "Audio and logos",
+      "audioItems": {
+        "music": "Music (mix)",
+        "fx": "Sound effects (30)",
+        "logos": "Logos (5)"
+      }
+    },
+    "teasers": {
+      "services": {
+        "more": "Services in detail",
+        "ask": "Ask about it"
+      },
+      "about": {
+        "more": "More about me"
+      }
+    },
+    "pages": {
+      "services": {
+        "seoTitle": "Visual identity and motion graphics services | Denis Alexandrescu",
+        "seoDescription": "Visual identity, motion graphics, graphic pieces and art direction for businesses, startups and studios. What each service includes, timelines and how I work. Reply within 24 h."
+      },
+      "about": {
+        "seoTitle": "About | Denis Alexandrescu, designer and motion designer",
+        "seoDescription": "Graphic and motion designer based in Spain. Visual identity and motion graphics for direct clients and studios since 2024."
+      }
+    }
   }
 }

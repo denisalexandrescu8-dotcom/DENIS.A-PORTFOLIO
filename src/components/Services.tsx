@@ -11,9 +11,12 @@ const serviceToFormOptionIndex: Record<string, number> = {
 
 interface ServicesProps {
   onSelectService?: (optionIndex: number) => void;
+  /** En su propia página el título es el h1 */
+  asPage?: boolean;
 }
 
-export default function Services({ onSelectService }: ServicesProps) {
+export default function Services({ onSelectService, asPage = false }: ServicesProps) {
+  const Title = asPage ? 'h1' : 'h2';
   const { content, language } = useLanguage();
 
   const handleServiceSelect = (serviceId: string, index: number) => {
@@ -26,16 +29,16 @@ export default function Services({ onSelectService }: ServicesProps) {
   };
 
   return (
-    <section id="services" className="section-padding border-t border-white/[0.08]">
+    <section id="services" className={asPage ? 'pt-32 sm:pt-36 pb-16 sm:pb-24' : 'section-padding border-t border-[var(--line)]'}>
       <div className="editorial-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12">
           <div className="lg:col-span-5">
-            <h2 className="text-3xl sm:text-5xl font-display font-semibold text-[#F4F4F0]">
+            <Title className="text-3xl sm:text-5xl font-display font-semibold text-[var(--ink)]">
               {content.services.sectionTitle}
-            </h2>
+            </Title>
           </div>
           <div className="lg:col-span-7">
-            <p className="text-white/75 text-base sm:text-lg font-light leading-relaxed max-w-[58ch]">
+            <p className="text-[var(--muted)] text-base sm:text-lg font-light leading-relaxed max-w-[58ch]">
               {content.services.sectionSubtitle}
             </p>
           </div>
@@ -45,7 +48,7 @@ export default function Services({ onSelectService }: ServicesProps) {
           {content.services.list.map((service, index) => {
             const cleanTitle = service.title.replace(/^\d+\.\s*/, '');
             const deliverables = service.deliverables.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-sm text-white/80 font-light leading-relaxed">
+              <li key={item} className="flex items-start gap-3 text-sm text-[var(--muted)] font-light leading-relaxed">
                 <span aria-hidden="true" className="w-3 h-px shrink-0 mt-2.5 bg-white/40" />
                 <span>{item}</span>
               </li>
@@ -57,24 +60,24 @@ export default function Services({ onSelectService }: ServicesProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.4, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="group shrink-0 w-[84%] sm:w-[60%] md:w-auto snap-start flex flex-col p-6 sm:p-8 rounded-[2rem] [corner-shape:squircle] bg-white/[0.035] ring-1 ring-white/[0.09] hover:bg-white/[0.06] hover:ring-white/20 transition-colors duration-200"
+                className="group shrink-0 w-[84%] sm:w-[60%] md:w-auto snap-start flex flex-col p-6 sm:p-8 rounded-[2rem] [corner-shape:squircle] bg-white ring-1 ring-[var(--line)] hover:bg-white hover:ring-[var(--line)] transition-colors duration-200"
               >
-                <span className="text-sm font-mono tabular-nums text-white/60 mb-5">0{index + 1}</span>
-                <h3 className="text-2xl sm:text-[1.7rem] font-display font-semibold text-[#F4F4F0] mb-3">{cleanTitle}</h3>
-                <p className="text-white/75 font-light leading-relaxed text-[15px] sm:text-base mb-6">{service.description}</p>
+                <span className="text-sm font-mono tabular-nums text-[var(--muted)] mb-5">0{index + 1}</span>
+                <h3 className="text-2xl sm:text-[1.7rem] font-display font-semibold text-[var(--ink)] mb-3">{cleanTitle}</h3>
+                <p className="text-[var(--muted)] font-light leading-relaxed text-[15px] sm:text-base mb-6">{service.description}</p>
                 {/* Mobile folds the deliverables to keep the page short; desktop shows them */}
-                <details className="md:hidden mb-6 pt-4 border-t border-white/[0.08] group/inc">
-                  <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-display font-medium text-white/80 flex items-center justify-between">
+                <details className="md:hidden mb-6 pt-4 border-t border-[var(--line)] group/inc">
+                  <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-display font-medium text-[var(--muted)] flex items-center justify-between">
                     <span>{language === 'es' ? 'Qué incluye' : "What's included"}</span>
-                    <span aria-hidden="true" className="text-white/60 transition-transform group-open/inc:rotate-45 text-lg leading-none">+</span>
+                    <span aria-hidden="true" className="text-[var(--muted)] transition-transform group-open/inc:rotate-45 text-lg leading-none">+</span>
                   </summary>
                   <ul className="space-y-2 pt-4">{deliverables}</ul>
                 </details>
-                <ul className="hidden md:block space-y-2 mb-7 pt-5 border-t border-white/[0.08]">{deliverables}</ul>
+                <ul className="hidden md:block space-y-2 mb-7 pt-5 border-t border-[var(--line)]">{deliverables}</ul>
                 <button
                   type="button"
                   onClick={() => handleServiceSelect(service.id, index)}
-                  className="mt-auto self-start inline-flex items-center gap-2 text-sm font-display font-medium text-[#F4F4F0] border-b border-white/25 hover:border-[#F4F4F0] py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+                  className="mt-auto self-start inline-flex items-center gap-2 text-sm font-display font-medium text-[var(--ink)] border-b border-[var(--line)] hover:border-[var(--ink)] py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
                 >
                   <span>{language === 'es' ? 'Consultar este servicio' : 'Ask about this service'}</span>
                   <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />

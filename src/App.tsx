@@ -4,44 +4,63 @@
  */
 
 import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
+import { Header, Footer } from './components/frontier/Chrome';
 import { LanguageProvider } from './context/LanguageContext';
 import ScrollToTop from './components/ScrollToTop';
 import BackToTop from './components/BackToTop';
-import { GradientBackground } from './components/ui/paper-design-shader-background';
+import '@fontsource-variable/geist';
+import './pages/frontier.css';
 
-import Home from './pages/Home';
+const Frontier = lazy(() => import('./pages/Frontier'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const Archive = lazy(() => import('./pages/Archive'));
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
 
+// Only opacity animates between routes: a transformed parent would break the
+// fixed canvas and sticky sections of the home page.
 function AnimatedRoutes() {
   const location = useLocation();
-
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={location.pathname}
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -6 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
         transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
       >
         <Suspense fallback={<div className="min-h-screen" />}>
-        <Routes location={location}>
-          <Route path="/" element={<Home />} />
-          <Route path="/privacy" element={<PrivacyPolicy />} />
-          <Route path="/terms" element={<TermsOfService />} />
-          <Route path="/archive" element={<Archive />} />
-          <Route path="/project/:id" element={<ProjectDetail />} />
-        </Routes>
+          <Routes location={location}>
+            <Route path="/" element={<Frontier />} />
+            <Route path="/frontier" element={<Navigate to="/" replace />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<TermsOfService />} />
+            <Route path="/archive" element={<Archive />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/project/:id" element={<ProjectDetail />} />
+          </Routes>
         </Suspense>
       </motion.div>
     </AnimatePresence>
+  );
+}
+
+function Shell() {
+  return (
+    <div className="fr">
+      <BackToTop />
+      <Header />
+      <main className="relative">
+        <AnimatedRoutes />
+      </main>
+      <Footer />
+    </div>
   );
 }
 
@@ -51,15 +70,7 @@ export default function App() {
       <LanguageProvider>
         <Router>
           <ScrollToTop />
-          <BackToTop />
-          <main className="relative min-h-screen bg-[#050505] text-[#F4F4F0] selection:bg-[#F4F4F0] selection:text-[#050505]">
-            <GradientBackground />
-            <div className="relative z-10">
-              <Navbar />
-              <AnimatedRoutes />
-              <Footer />
-            </div>
-          </main>
+          <Shell />
         </Router>
       </LanguageProvider>
     </MotionConfig>

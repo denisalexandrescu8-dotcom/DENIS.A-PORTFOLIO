@@ -35,7 +35,7 @@ export default function BackToTop() {
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.94 }}
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-sm bg-[#F4F4F0] text-[#050505] hover:bg-white shadow-lg shadow-black/50 flex items-center justify-center group border border-white/20 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+          className="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-sm bg-[var(--ink)] text-white hover:bg-[var(--blue)] shadow-lg shadow-black/10 flex items-center justify-center group border border-[var(--line)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
           aria-label={language === 'es' ? 'Volver arriba' : 'Back to top'}
         >
           <ArrowUp size={16} className="group-hover:-translate-y-0.5 transition-transform" />
