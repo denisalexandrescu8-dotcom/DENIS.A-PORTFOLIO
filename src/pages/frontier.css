@@ -110,7 +110,3 @@
 /* Light page behind every route, also during overscroll. */
 html:has(.fr), html:has(.fr) body { background: #f4f4f2; }
 .fr footer h1, .fr footer h2, .fr footer h3 { color: #fff; }
-
-/* La intro sobra si ya se vio en esta sesión o si se pide menos movimiento */
-.fr-loaded .fr-preloader { display: none; }
-@media (prefers-reduced-motion: reduce) { .fr-preloader { display: none; } }

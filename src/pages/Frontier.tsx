@@ -79,36 +79,6 @@ function CoverScene({ children, className = '' }: { children: React.ReactNode; c
 }
 
 /* ------------------------------------------------------------------ */
-/* Preloader: the still life gets scanned, then opens onto the canvas */
-/* ------------------------------------------------------------------ */
-
-function Preloader({ onDone }: { onDone: () => void }) {
-  const { content } = useLanguage();
-  const list = lead(content.archive.projects as unknown as Project[]).slice(0, 5);
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (i >= list.length) { const t = setTimeout(onDone, 600); return () => clearTimeout(t); }
-    const t = setTimeout(() => setI(i + 1), i === 0 ? 420 : 260);
-    return () => clearTimeout(t);
-  }, [i, list.length, onDone]);
-  const p = list[Math.min(i, list.length - 1)];
-  return (
-    <motion.div className="fr-preloader fixed inset-0 z-[60] overflow-hidden bg-[#0a0a0a]"
-      initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-      animate={i >= list.length ? { clipPath: 'inset(36% 34% 36% 34%)', opacity: 0 } : {}}
-      transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}>
-      {list.map((q, k) => (
-        <img key={q.id} src={webp(q.image, 1600)} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ opacity: k === Math.min(i, list.length - 1) ? 1 : 0 }} />
-      ))}
-      <div className="absolute left-6 bottom-6 mono text-[11px] text-white flex gap-3 items-center">
-        <span className="chip">{String(Math.min(i + 1, list.length)).padStart(2, '0')}</span>
-        <span>{p.client}</span>
-      </div>
-    </motion.div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* Hero: an endless, draggable map of the work                        */
 /* ------------------------------------------------------------------ */
 
@@ -839,9 +809,9 @@ export default function Frontier() {
   const { content } = useLanguage();
   const location = useLocation();
   const projects = content.archive.projects as unknown as Project[];
-  const [ready, setReady] = useState(false); // igual en el HTML escrito y en el navegador
-  useLayoutEffect(() => { if (reduceMotion() || sessionStorage.getItem('fr-loaded') === '1') setReady(true); }, []);
-  const done = useCallback(() => { sessionStorage.setItem('fr-loaded', '1'); setReady(true); }, []);
+  // Las tarjetas del mapa se colocan con JS: entran al montar, no van en el HTML escrito.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [preselected, setPreselected] = useState<{ index: number; nonce: number } | null>(null);
 
   // A service picked on another page arrives through router state.
@@ -859,7 +829,6 @@ export default function Frontier() {
     <>
       <SEO title={content.seo.title} description={content.seo.description} to="/" />
       <InkField passages={content.frontier.ink.passages} code={content.frontier.ink.code} />
-      {!ready && <Preloader onDone={done} />}
       <div className="relative z-[1]">
         <Hero projects={projects} ready={ready} />
         <Reel />
