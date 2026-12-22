@@ -4,10 +4,11 @@
  */
 
 import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Header, Footer } from './components/frontier/Chrome';
 import { LanguageProvider } from './context/LanguageContext';
+import { LEGACY, localize } from './lib/routes';
 import ScrollToTop from './components/ScrollToTop';
 import BackToTop from './components/BackToTop';
 import '@fontsource-variable/geist';
@@ -19,6 +20,8 @@ const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const Archive = lazy(() => import('./pages/Archive'));
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const ServicePage = lazy(() => import('./pages/ServicePage'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 
 // Only opacity animates between routes: a transformed parent would break the
@@ -36,14 +39,21 @@ function AnimatedRoutes() {
       >
         <Suspense fallback={<div className="min-h-screen" />}>
           <Routes location={location}>
-            <Route path="/" element={<Frontier />} />
-            <Route path="/frontier" element={<Navigate to="/" replace />} />
-            <Route path="/privacy" element={<PrivacyPolicy />} />
-            <Route path="/terms" element={<TermsOfService />} />
-            <Route path="/archive" element={<Archive />} />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/project/:id" element={<ProjectDetail />} />
+            {(['es', 'en'] as const).flatMap((lang) => [
+              <Route key={`${lang}-home`} path={localize('/', lang)} element={<Frontier />} />,
+              <Route key={`${lang}-services`} path={localize('/services', lang)} element={<ServicesPage />} />,
+              ...(['motion', 'identity', 'editing'] as const).map((k) => (
+                <Route key={`${lang}-${k}`} path={localize(`/services/${k}`, lang)} element={<ServicePage key={k} service={k} />} />
+              )),
+              <Route key={`${lang}-archive`} path={localize('/archive', lang)} element={<Archive />} />,
+              <Route key={`${lang}-project`} path={`${localize('/archive', lang)}:slug`} element={<ProjectDetail />} />,
+              <Route key={`${lang}-about`} path={localize('/about', lang)} element={<AboutPage />} />,
+              <Route key={`${lang}-privacy`} path={localize('/privacy', lang)} element={<PrivacyPolicy />} />,
+              <Route key={`${lang}-terms`} path={localize('/terms', lang)} element={<TermsOfService />} />,
+            ])}
+            {/* URLs anteriores; en producción además hay una página de redirección por cada una */}
+            {Object.entries(LEGACY).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </motion.div>
@@ -64,14 +74,13 @@ function Shell() {
   );
 }
 
-export default function App() {
+// El Router lo pone cada entrada: main.tsx en el navegador, entry-server.tsx al escribir el HTML.
+export function AppShell() {
   return (
     <MotionConfig reducedMotion="user">
       <LanguageProvider>
-        <Router>
-          <ScrollToTop />
-          <Shell />
-        </Router>
+        <ScrollToTop />
+        <Shell />
       </LanguageProvider>
     </MotionConfig>
   );

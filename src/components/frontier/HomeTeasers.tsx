@@ -1,7 +1,8 @@
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '../LocalLink';
 import { useLanguage } from '../../context/LanguageContext';
+import { SERVICE_PAGES } from '../../lib/routes';
 
 // Versiones cortas para la home: lo justo para decidir, y el detalle en su página.
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -85,17 +86,17 @@ export function ServicesAndAbout({ onSelectService }: { onSelectService: (i: num
             {content.services.list.map((s, i) => (
               <motion.li key={s.id} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.4, delay: i * 0.05, ease }} className="border-b border-[var(--line)]">
-                <button type="button" onClick={() => onSelectService(Math.min(i, 3))}
-                  className="group grid w-full grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-3 py-4 sm:py-5 text-left cursor-pointer">
+                <div className="group grid w-full grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-3 py-4 sm:py-5">
                   <span className="text-sm font-mono tabular-nums text-[var(--muted)]">0{i + 1}</span>
-                  <span>
-                    <span className="block text-lg sm:text-xl font-display font-semibold text-[var(--ink)]">{s.title.replace(/^\d+\.\s*/, '')}</span>
+                  <Link to={SERVICE_PAGES[s.id] ?? '/services'}>
+                    <span className="block text-lg sm:text-xl font-display font-semibold text-[var(--ink)] group-hover:underline underline-offset-4 decoration-1">{s.title.replace(/^\d+\.\s*/, '')}</span>
                     <span className="mt-1 block text-[14px] sm:text-[15px] font-light text-[var(--muted)]">{firstSentence(s.description)}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-display text-[var(--muted)] group-hover:text-[var(--ink)] transition-colors">
+                  </Link>
+                  <button type="button" onClick={() => onSelectService(Math.min(i, 3))} aria-label={`${ts.ask}: ${s.title.replace(/^\d+\.\s*/, '')}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-display text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer">
                     <span className="hidden sm:inline">{ts.ask}</span> <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </button>
+                  </button>
+                </div>
               </motion.li>
             ))}
           </ul>

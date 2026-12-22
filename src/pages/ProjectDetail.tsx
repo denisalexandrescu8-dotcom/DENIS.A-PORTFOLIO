@@ -1,9 +1,13 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, X, Maximize2, ChevronLeft, ChevronRight, Play, Volume2, VolumeX } from 'lucide-react';
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { Link, useParams, Navigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LocalLink';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '../components/SEO';
+import NotFound from './NotFound';
+import { breadcrumbs, personRef } from '../lib/head';
+import { PROJECT_SERVICE, SITE, localize } from '../lib/routes';
 import { cardWebpSrcSet } from '../lib/utils';
 
 const isVideoMedia = (url: string) =>
@@ -154,6 +158,7 @@ function MediaFrame({
   imageIndex,
   imageTotal,
   className = '',
+  priority = false,
 }: {
   src: string;
   label: string;
@@ -162,6 +167,8 @@ function MediaFrame({
   imageIndex: number;
   imageTotal: number;
   className?: string;
+  /** La imagen de cabecera se pide ya, sin esperar al scroll */
+  priority?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   const frame = `relative w-full overflow-hidden rounded-2xl ${SQUIRCLE} ring-1 ring-[var(--line)] bg-[#e9e9e6] shadow-[0_24px_70px_rgba(0,0,0,0.09)] ${className}`;
@@ -203,7 +210,8 @@ function MediaFrame({
           src={src}
           alt={label}
           className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.015]"
-          loading="lazy"
+          loading={priority ? undefined : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
           onError={() => setFailed(true)}
         />
       </picture>
@@ -223,12 +231,12 @@ function Caption({ text }: { text?: string }) {
 }
 
 export default function ProjectDetail() {
-  const { id } = useParams();
+  const { slug } = useParams();
   const { content, language } = useLanguage();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const projects = content.archive.projects;
-  const projectIndex = projects.findIndex((p) => p.id === id);
+  const projectIndex = projects.findIndex((p) => p.slug === slug);
   const project = projectIndex >= 0 ? projects[projectIndex] : undefined;
   const nextProject =
     projectIndex >= 0 && projects.length > 1
@@ -285,10 +293,10 @@ export default function ProjectDetail() {
 
   useEffect(() => {
     setLightboxIndex(null);
-  }, [id]);
+  }, [slug]);
 
   if (!project) {
-    return <Navigate to="/archive" replace />;
+    return <NotFound />;
   }
 
   const startingPoint = projectAny.startingPoint;
@@ -307,24 +315,22 @@ export default function ProjectDetail() {
 
   const shareImage = project.share ? project.share : !isVideoMedia(project.image) ? project.image : hero && !isVideoMedia(hero) ? hero : project.image;
 
-  const projectJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    name: project.client !== project.project ? `${project.project}, ${project.client}` : project.project,
-    headline:
-      language === 'es'
-        ? `${project.project}: ${project.category}${project.client !== project.project ? ` para ${project.client}` : ''}`
-        : `${project.project}: ${project.category}${project.client !== project.project ? ` for ${project.client}` : ''}`,
-    image: absoluteUrl(shareImage),
-    creator: {
-      '@type': 'Person',
-      name: 'Denis Alexandrescu',
-      url: 'https://denisalexandrescu.com',
+  const servicePage = PROJECT_SERVICE[project.id];
+  const to = `/project/${project.id}`;
+  const jsonLd = [
+    {
+      '@type': 'CreativeWork',
+      name: project.project,
+      url: SITE + localize(to, language),
+      image: absoluteUrl(shareImage),
+      creator: personRef,
+      dateCreated: project.year,
+      genre: project.category,
+      inLanguage: language,
+      description: project.description,
     },
-    dateCreated: project.year,
-    genre: project.category,
-    description: project.description,
-  };
+    breadcrumbs(language, [{ name: 'Denis Alexandrescu', to: '/' }, { name: content.ui.work, to: '/archive' }, { name: project.project, to }]),
+  ];
 
   const openImage = (src: string) => {
     const idx = imageItems.indexOf(src);
@@ -332,8 +338,9 @@ export default function ProjectDetail() {
   };
 
   const activeLightboxSrc = lightboxIndex !== null ? imageItems[lightboxIndex] : null;
-  const label = (caption: string | undefined, n: number) =>
-    caption ? `${project.project}: ${caption}` : `${project.project} (${n})`;
+  // Sin pie de foto, el alt dice de qué sección es la imagen.
+  const label = (caption: string | undefined, n: number, fallback = project.category.toLowerCase()) =>
+    caption ? `${project.project}: ${caption}` : `${project.project}: ${fallback}${n > 1 ? ` (${n})` : ''}`;
 
   const gridCols = (cols = 2) =>
     cols >= 3 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1 md:grid-cols-2';
@@ -341,16 +348,12 @@ export default function ProjectDetail() {
   return (
     <>
       <SEO
-        title={`${project.project}: ${project.category.toLowerCase()} | Denis Alexandrescu`}
-        description={
-          language === 'es'
-            ? `${project.description} Caso de estudio de Denis Alexandrescu.`
-            : `${project.description} A case study by Denis Alexandrescu.`
-        }
+        title={project.seoTitle}
+        description={project.seoDescription}
         image={absoluteUrl(shareImage)}
-        url={`https://denisalexandrescu.com/project/${project.id}`}
+        to={to}
         type="article"
-        jsonLd={projectJsonLd}
+        jsonLd={jsonLd}
       />
 
       <section className="pt-32 sm:pt-36 pb-24 min-h-screen">
@@ -382,8 +385,8 @@ export default function ProjectDetail() {
           {/* Hero */}
           {hero && (
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 18 }}
+              animate={{ y: 0 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="mb-14 sm:mb-16"
             >
@@ -395,6 +398,7 @@ export default function ProjectDetail() {
                 imageIndex={imageItems.indexOf(hero)}
                 imageTotal={imageItems.length}
                 className="rounded-3xl"
+                priority
               />
             </motion.div>
           )}
@@ -411,7 +415,9 @@ export default function ProjectDetail() {
               <div className="text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-1.5">
                 {language === 'es' ? 'Categoría' : 'Category'}
               </div>
-              <div className="text-sm sm:text-base text-[var(--ink)]">{project.category}</div>
+              <div className="text-sm sm:text-base text-[var(--ink)]">
+                {servicePage ? <Link to={servicePage} className="underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--ink)]">{project.category}</Link> : project.category}
+              </div>
             </div>
             <div>
               <div className="text-xs font-mono uppercase tracking-wider text-[var(--muted)] mb-1.5">{content.ui.client}</div>
@@ -528,11 +534,11 @@ export default function ProjectDetail() {
                         {section.items.map((item, i) => (
                           <figure key={item.src} className="snap-center shrink-0 w-[62vw] max-w-[260px] sm:w-[220px] lg:w-[250px]">
                             {isVideoFile(item.src) ? (
-                              <PhoneVideo src={item.src} label={label(item.caption, i + 1)} lang={language} />
+                              <PhoneVideo src={item.src} label={label(item.caption, i + 1, section.title)} lang={language} />
                             ) : (
                               <MediaFrame
                                 src={item.src}
-                                label={label(item.caption, i + 1)}
+                                label={label(item.caption, i + 1, section.title)}
                                 lang={language}
                                 onOpen={() => openImage(item.src)}
                                 imageIndex={imageItems.indexOf(item.src)}
@@ -552,7 +558,7 @@ export default function ProjectDetail() {
                         <figure key={item.src}>
                           <MediaFrame
                             src={item.src}
-                            label={label(item.caption, i + 1)}
+                            label={label(item.caption, i + 1, section.title)}
                             lang={language}
                             onOpen={() => openImage(item.src)}
                             imageIndex={imageItems.indexOf(item.src)}

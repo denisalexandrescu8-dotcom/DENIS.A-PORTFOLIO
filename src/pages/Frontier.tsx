@@ -1,5 +1,6 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from '../components/LocalLink';
 import { motion, useScroll, useTransform, useMotionValueEvent, AnimatePresence } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Volume2, VolumeX } from 'lucide-react';
 import '@fontsource-variable/geist';
@@ -92,7 +93,7 @@ function Preloader({ onDone }: { onDone: () => void }) {
   }, [i, list.length, onDone]);
   const p = list[Math.min(i, list.length - 1)];
   return (
-    <motion.div className="fixed inset-0 z-[60] overflow-hidden bg-[#0a0a0a]"
+    <motion.div className="fr-preloader fixed inset-0 z-[60] overflow-hidden bg-[#0a0a0a]"
       initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
       animate={i >= list.length ? { clipPath: 'inset(36% 34% 36% 34%)', opacity: 0 } : {}}
       transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}>
@@ -323,14 +324,14 @@ function Hero({ projects, ready }: { projects: Project[]; ready: boolean }) {
       <div className="absolute inset-x-0 bottom-0 z-[4] pointer-events-none">
         <div className="px-5 lg:px-10 pb-6">
           <div data-quiet className="inline-block">
-            <motion.h1 initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            <motion.h1 initial={{ y: 20 }} animate={ready ? { y: 0 } : {}} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="text-[42px] sm:text-[56px] lg:text-[68px] leading-[1.04] font-[300] tracking-[-0.035em] max-w-[13ch]">
               {t.heroTitleA} <span className="text-[var(--blue)]">{t.heroTitleB}</span>
             </motion.h1>
-            <motion.p initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ duration: 0.6, delay: 0.15 }}
+            <p
               className="mt-5 max-w-[42ch] text-[16px] lg:text-[17px] leading-[1.45] text-[var(--muted)]">
               {t.heroSub}
-            </motion.p>
+            </p>
             <motion.div initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ delay: 0.25 }} className="mt-6 pointer-events-auto">
               <a href="#work" className="btn btn-dark">{t.heroCta}</a>
             </motion.div>
@@ -624,7 +625,7 @@ function Work({ projects }: { projects: Project[] }) {
           <Link key={p.id} to={`/project/${p.id}`}
             className="group sq snap-start shrink-0 w-[88%] md:w-[74%] lg:w-[68%] rounded-[18px] bg-white p-2.5 lg:p-3 shadow-[inset_0_0_0_1px_transparent] hover:shadow-[inset_0_0_0_1.5px_var(--blue)] transition-shadow">
             <div className="sq relative aspect-[16/10] lg:aspect-[16/9] overflow-hidden rounded-[12px] bg-[#e8e8e6]">
-              <img src={webp(p.image, 1600)} alt={p.project} loading={i ? 'lazy' : undefined} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+              <img src={webp(p.image, 1600)} alt={`${p.project}, ${p.category.toLowerCase()}`} loading={i ? 'lazy' : undefined} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
               {PROJECT_PREVIEWS[p.id] && (
                 <FeaturedPreview src={PROJECT_PREVIEWS[p.id]} on={active === i} />
               )}
@@ -838,7 +839,8 @@ export default function Frontier() {
   const { content } = useLanguage();
   const location = useLocation();
   const projects = content.archive.projects as unknown as Project[];
-  const [ready, setReady] = useState(() => reduceMotion() || sessionStorage.getItem('fr-loaded') === '1');
+  const [ready, setReady] = useState(false); // igual en el HTML escrito y en el navegador
+  useLayoutEffect(() => { if (reduceMotion() || sessionStorage.getItem('fr-loaded') === '1') setReady(true); }, []);
   const done = useCallback(() => { sessionStorage.setItem('fr-loaded', '1'); setReady(true); }, []);
   const [preselected, setPreselected] = useState<{ index: number; nonce: number } | null>(null);
 
@@ -855,7 +857,7 @@ export default function Frontier() {
 
   return (
     <>
-      <SEO url="https://denisalexandrescu.com" />
+      <SEO title={content.seo.title} description={content.seo.description} to="/" />
       <InkField passages={content.frontier.ink.passages} code={content.frontier.ink.code} />
       {!ready && <Preloader onDone={done} />}
       <div className="relative z-[1]">

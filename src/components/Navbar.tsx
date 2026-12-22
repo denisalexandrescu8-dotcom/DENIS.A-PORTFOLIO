@@ -9,7 +9,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const { content, language, toggleLanguage } = useLanguage();
+  const { content, language, alternatePath } = useLanguage();
+  const toggleLanguage = () => navigate(alternatePath);
 
   useEffect(() => {
     setIsOpen(false);

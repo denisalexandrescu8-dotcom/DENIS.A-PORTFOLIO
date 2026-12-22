@@ -6,9 +6,11 @@ import CopyToClipboard from './CopyToClipboard';
 
 interface FinalCTAProps {
   preselectedService?: { index: number; nonce: number } | null;
+  /** Servicio marcado de entrada, en las páginas de un solo servicio */
+  initialService?: number;
 }
 
-export default function FinalCTA({ preselectedService }: FinalCTAProps) {
+export default function FinalCTA({ preselectedService, initialService = -1 }: FinalCTAProps) {
   const { content, language } = useLanguage();
   const [deliveryState, setDeliveryState] = useState<'idle' | 'server' | 'fallback'>('idle');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -18,7 +20,7 @@ export default function FinalCTA({ preselectedService }: FinalCTAProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   // Sin nada marcado de serie: si viene marcado, la gente lo deja así y el dato no sirve
-  const [projectTypeIndex, setProjectTypeIndex] = useState(-1);
+  const [projectTypeIndex, setProjectTypeIndex] = useState(initialService);
   const [budgetIndex, setBudgetIndex] = useState(-1);
   const [message, setMessage] = useState('');
   const [website, setWebsite] = useState(''); // Honeypot

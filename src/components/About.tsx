@@ -41,7 +41,7 @@ export default function About({ asPage = false }: { asPage?: boolean }) {
                   alt={content.about.photoAlt || 'Denis Alexandrescu'}
                   width={800}
                   height={1000}
-                  loading="lazy"
+                  loading={asPage ? undefined : 'lazy'}
                   className="w-full h-auto aspect-[4/5] object-cover rounded-3xl [corner-shape:squircle] ring-1 ring-[var(--line)] grayscale-[15%]"
                 />
               </picture>

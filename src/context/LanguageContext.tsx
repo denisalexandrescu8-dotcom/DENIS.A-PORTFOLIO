@@ -1,51 +1,36 @@
-import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
+import React, { createContext, useContext, ReactNode, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import enContent from '../i18n/en.json';
 import esContent from '../i18n/es.json';
+import { internalOf, langOf, localize, type Lang } from '../lib/routes';
 
-type Language = 'en' | 'es';
 type ContentType = typeof enContent;
 
 interface LanguageContextType {
-  language: Language;
-  toggleLanguage: () => void;
+  language: Lang;
+  /** La misma página en el otro idioma */
+  alternatePath: string;
   content: ContentType;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+// El idioma sale de la URL (/ español, /en/ inglés) y no del navegador ni de localStorage:
+// cada versión tiene su dirección y Google puede indexar las dos.
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  // Check local storage or default to 'es'
-  const [language, setLanguage] = useState<Language>(() => {
-    const saved = localStorage.getItem('language');
-    if (saved === 'en' || saved === 'es') {
-      return saved;
-    }
-    
-    // Auto-detect based on browser language/region
-    if (typeof navigator !== 'undefined' && navigator.language) {
-      if (navigator.language.toLowerCase().startsWith('es')) {
-        return 'es';
-      }
-    }
-    
-    return 'es';
-  });
+  const { pathname } = useLocation();
+  const language = langOf(pathname);
+  const other: Lang = language === 'es' ? 'en' : 'es';
+  const alternatePath = localize(internalOf(pathname) ?? '/', other);
 
   useEffect(() => {
-    localStorage.setItem('language', language);
-    if (typeof document !== 'undefined') {
-      document.documentElement.lang = language;
-    }
+    document.documentElement.lang = language;
   }, [language]);
 
-  const toggleLanguage = () => {
-    setLanguage((prev) => (prev === 'en' ? 'es' : 'en'));
-  };
-
-  const content = language === 'en' ? enContent : esContent;
+  const content = (language === 'en' ? enContent : esContent) as ContentType;
 
   return (
-    <LanguageContext.Provider value={{ language, toggleLanguage, content }}>
+    <LanguageContext.Provider value={{ language, alternatePath, content }}>
       {children}
     </LanguageContext.Provider>
   );

@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { ArrowLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LocalLink';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '../components/SEO';
 
@@ -30,7 +30,7 @@ export default function PrivacyPolicy() {
             ? 'Política de privacidad y tratamiento de datos del sitio web de Denis Alexandrescu.'
             : 'Privacy policy and data handling information for Denis Alexandrescu.'
         }
-        url="https://denisalexandrescu.com/privacy"
+        to="/privacy"
       />
       <section className="pt-32 sm:pt-36 pb-24 min-h-screen">
         <div className="editorial-container">

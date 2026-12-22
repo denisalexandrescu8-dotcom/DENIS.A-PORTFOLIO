@@ -42,8 +42,8 @@
     "videoBadge": "Vídeo"
   },
   "seo": {
-    "title": "Denis Alexandrescu | Diseño de identidad visual y motion graphics",
-    "description": "Diseñador freelance en España. Identidad visual, motion graphics y edición de vídeo para negocios, startups y estudios. Mira los proyectos y pide presupuesto: respondo en 24 h."
+    "title": "Motion graphics e identidad visual freelance | Denis Alexandrescu",
+    "description": "Diseñador freelance en España. Identidad visual, motion graphics y edición de vídeo para negocios, startups y estudios. Respondo en menos de 24 h."
   },
   "hero": {
     "h1": "Marcas que se reconocen.",
@@ -237,6 +237,7 @@
     "projects": [
       {
         "id": "tabletop-creator",
+        "slug": "tabletop-creator",
         "year": "2026",
         "client": "Tabletop Creator",
         "project": "Tabletop Creator",
@@ -442,10 +443,13 @@
           "Entrevistas con apertura en frío y clips para redes",
           "Vídeos y estáticos de campaña en todos los formatos",
           "Sistema de miniaturas de YouTube y portadas de Instagram"
-        ]
+        ],
+        "seoTitle": "Tabletop Creator: motion graphics para una app | Denis Alexandrescu",
+        "seoDescription": "Tráiler, tutoriales, shorts, entrevistas y campañas para una app de diseño de juegos de mesa. Cómo se organiza el vídeo de un producto semana a semana."
       },
       {
         "id": "vanguard-campaign",
+        "slug": "lheure-dor",
         "year": "2026",
         "client": "L'Heure d'Or",
         "project": "L'Heure d'Or",
@@ -511,10 +515,13 @@
           "Manual de identidad de marca",
           "Logotipo, monograma y variantes de composición",
           "Sistema cromático y combinaciones de color"
-        ]
+        ],
+        "seoTitle": "L'Heure d'Or: identidad visual de relojería | Denis Alexandrescu",
+        "seoDescription": "Identidad visual para una casa de compraventa de relojes de lujo: monograma coronado, oro viejo sobre negro y un sistema del certificado a la web."
       },
       {
         "id": "teros-motion",
+        "slug": "teros",
         "year": "2026",
         "client": "Teros",
         "project": "Teros",
@@ -647,10 +654,13 @@
           "Manual de motion graphics y montaje",
           "Gráficos animados con transparencia listos para montaje",
           "Sistema de notas de voz, fichas de agente, flujos y contadores"
-        ]
+        ],
+        "seoTitle": "Teros: motion graphics para una app de IA | Denis Alexandrescu",
+        "seoDescription": "Gráficos animados para los tutoriales de Teros, una plataforma de agentes de IA: notas de voz, fichas de agente y flujos que explican lo que no se ve."
       },
       {
         "id": "conef-2025",
+        "slug": "conef-2025",
         "year": "2025",
         "client": "CONEF 2025",
         "project": "CONEF 2025",
@@ -744,10 +754,13 @@
           "Manual de estilo y normativa gráfica",
           "Papelería, acreditaciones y señalética",
           "Diseño de aplicaciones para escenarios y photocalls"
-        ]
+        ],
+        "seoTitle": "CONEF 2025: identidad visual de un congreso | Denis Alexandrescu",
+        "seoDescription": "Logotipo, manual de marca, acreditaciones, escenario y photocall para el congreso CONEF 2025. Una identidad pensada para pantalla y para imprenta."
       },
       {
         "id": "arcade-shangoclub",
+        "slug": "arcade-shangoclub",
         "year": "2026",
         "client": "ShangoClub",
         "project": "ARCADE",
@@ -846,10 +859,13 @@
           "Identidad gráfica del evento ARCADE",
           "Cartelería digital principal y adaptaciones",
           "Piezas de vídeo y motion graphics para Reels y Stories"
-        ]
+        ],
+        "seoTitle": "ARCADE: motion graphics para una fiesta | Denis Alexandrescu",
+        "seoDescription": "Dirección visual, cartelería y teasers animados para ARCADE, la noche retro de ShangoClub, con pantallas CRT, neón y sonido de recreativa."
       },
       {
         "id": "creator-pro-assets",
+        "slug": "anna-language-coaching",
         "year": "2025",
         "client": "Anna Language Coaching",
         "project": "Anna Language Coaching",
@@ -920,10 +936,13 @@
           "Logotipo principal y símbolo",
           "Versiones para fondo oscuro y claro",
           "Paleta cromática y pauta tipográfica"
-        ]
+        ],
+        "seoTitle": "Anna Language Coaching: logo e identidad | Denis Alexandrescu",
+        "seoDescription": "Logotipo, paleta y tipografía para una coach de idiomas que no quería parecer una academia. Un cerebro que termina en bocadillo de diálogo."
       },
       {
         "id": "luxe-wear-launch",
+        "slug": "fernando-hernandez",
         "year": "2025",
         "client": "Fernando Hernandez CEO",
         "project": "Fernando Hernandez CEO",
@@ -1010,10 +1029,13 @@
           "Edición de vídeo y montaje narrativo",
           "Diseño de sonido y gradación de color",
           "Sistema de miniaturas y piezas gráficas para redes"
-        ]
+        ],
+        "seoTitle": "Fernando Hernandez: vídeo de marca personal | Denis Alexandrescu",
+        "seoDescription": "Edición de vídeo, sonido, color y miniaturas para un canal de marca personal con perfil directivo. Montaje sobrio y línea gráfica propia."
       },
       {
         "id": "techflow-web",
+        "slug": "bbt-otra",
         "year": "2025",
         "client": "BBT Otra",
         "project": "BBT Otra",
@@ -1119,10 +1141,13 @@
           "Identidad visual del restaurante",
           "Diseño de cartas, menús y cartelería",
           "Rotulación y material promocional impreso y digital"
-        ]
+        ],
+        "seoTitle": "BBT Otra: identidad visual de restaurante | Denis Alexandrescu",
+        "seoDescription": "Identidad visual, diseño de cartas y rotulación para el restaurante BBT Otra. Una serif clásica y una caligrafía roja, de la fachada a la mesa."
       },
       {
         "id": "templum-social",
+        "slug": "templum-real-estate",
         "year": "2025",
         "client": "Templum Real Estate",
         "project": "Templum Real Estate",
@@ -1170,10 +1195,13 @@
           "Vídeos verticales en formato corto",
           "Guion y locución en off",
           "Subtitulado y adaptación para Reels y TikTok"
-        ]
+        ],
+        "seoTitle": "Templum Real Estate: vídeo inmobiliario | Denis Alexandrescu",
+        "seoDescription": "Vídeos verticales para una inmobiliaria, con guion, locución y subtítulos. Cada vivienda se enseña como una visita guiada corta para Reels y TikTok."
       },
       {
         "id": "puerta-madriz",
+        "slug": "puerta-madriz",
         "year": "2025",
         "client": "Puerta Madriz",
         "project": "Puerta Madriz",
@@ -1239,9 +1267,13 @@
           "Cartelería para sesiones y eventos especiales",
           "Piezas gráficas y animadas para feed y Stories",
           "Línea visual continua para redes sociales"
-        ]
+        ],
+        "seoTitle": "Puerta Madriz: cartelería para una discoteca | Denis Alexandrescu",
+        "seoDescription": "Cartelería semanal y piezas animadas para las redes de la sala Puerta Madriz, con una estructura fija que cambia con cada fiesta."
       }
-    ]
+    ],
+    "seoTitle": "Proyectos de branding, motion graphics y vídeo | Denis Alexandrescu",
+    "seoDescription": "Casos de identidad visual, motion graphics y edición de vídeo para apps, restaurantes, relojería, inmobiliarias y eventos, con el porqué de cada decisión."
   },
   "privacyPolicyContent": {
     "lastUpdated": "Última actualización: 2026",
@@ -1566,10 +1598,10 @@
     "pages": {
       "services": {
         "seoTitle": "Servicios de identidad visual y motion graphics | Denis Alexandrescu",
-        "seoDescription": "Identidad visual, motion graphics, piezas gráficas y dirección de arte para negocios, startups y estudios. Qué incluye cada servicio, plazos y cómo trabajo. Respuesta en 24 h."
+        "seoDescription": "Identidad visual, motion graphics, edición de vídeo y dirección de arte. Qué incluye cada servicio, plazos y cómo trabajo. Respuesta en menos de 24 h."
       },
       "about": {
-        "seoTitle": "Sobre mí | Denis Alexandrescu, diseñador y motion designer",
+        "seoTitle": "Denis Alexandrescu, diseñador gráfico y motion designer",
         "seoDescription": "Diseñador gráfico y motion designer en España. Identidad visual y motion graphics para clientes directos y estudios desde 2024."
       }
     }

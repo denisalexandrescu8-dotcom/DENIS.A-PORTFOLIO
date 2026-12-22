@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig, loadEnv} from 'vite';
 
-export default defineConfig(({mode}) => {
+export default defineConfig(({mode, isSsrBuild}) => {
   const env = loadEnv(mode, '.', '');
   return {
     base: env.VITE_BASE_PATH || '/',
@@ -11,6 +11,8 @@ export default defineConfig(({mode}) => {
     define: {
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
     },
+    // La compilación de servidor solo sirve al prerender: no copia public/
+    build: {copyPublicDir: !isSsrBuild},
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),

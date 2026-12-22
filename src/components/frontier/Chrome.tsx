@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from '../LocalLink';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Link as RouterLink } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
+import { internalOf } from '../../lib/routes';
+import { SERVICE_CONTENT } from '../../content-services';
 
 type Project = { id: string; project: string; category: string; image: string };
 
@@ -19,10 +23,11 @@ const LEAD = ['tabletop-creator', 'vanguard-campaign', 'creator-pro-assets', 'te
 /* Header, shared by every page                                       */
 /* ------------------------------------------------------------------ */
 export function Header() {
-  const { content, language, toggleLanguage } = useLanguage();
+  const { content, language, alternatePath } = useLanguage();
   const t = content.frontier;
   const { pathname } = useLocation();
-  const home = pathname === '/';
+  const page = internalOf(pathname);
+  const home = page === '/';
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -65,15 +70,16 @@ export function Header() {
           {links.map((l, i) => (
             <span key={l.to} className="flex items-center">
               {i > 0 && <span className="w-px h-4 bg-white/20" />}
-              <Link to={l.to} className={`px-4 h-8 flex items-center rounded-full hover:bg-white/10 ${pathname === l.to ? 'bg-white/10' : ''}`}>{l.label}</Link>
+              <Link to={l.to} className={`px-4 h-8 flex items-center rounded-full hover:bg-white/10 ${page === l.to ? 'bg-white/10' : ''}`}>{l.label}</Link>
             </span>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          <button type="button" onClick={toggleLanguage} className="btn btn-light !h-9 !px-3 mono !text-[11px]">
+          <RouterLink to={alternatePath} hrefLang={language === 'en' ? 'es' : 'en'} lang={language === 'en' ? 'es' : 'en'}
+            aria-label={language === 'en' ? 'Ver en español' : 'View in English'} className="btn btn-light !h-9 !px-3 mono !text-[11px]">
             {language === 'en' ? 'ES' : 'EN'}
-          </button>
+          </RouterLink>
           <span className="hidden sm:contents"><Link to="/#contact" className="btn btn-dark !h-9 !px-4 !text-[13px]">{t.nav.contact}</Link></span>
           <span className="contents md:hidden">
             <button type="button" aria-label={t.nav.menu} aria-expanded={open} onClick={() => setOpen((o) => !o)} className="btn btn-dark !h-9 !w-9 !px-0">
@@ -108,7 +114,7 @@ export function Header() {
 /* Footer, shared by every page                                       */
 /* ------------------------------------------------------------------ */
 export function Footer() {
-  const { content } = useLanguage();
+  const { content, language } = useLanguage();
   const t = content.frontier.footer;
   const g = content.global;
   // Todos los proyectos, los destacados primero
@@ -124,7 +130,7 @@ export function Footer() {
   const targets = [
     ['/#work', '/archive', '/#reel'],
     ['/about', '/services', '/services#process'],
-    [`mailto:${g.email}`, `https://wa.me/${g.whatsapp.replace(/\D/g, '')}`, 'https://www.instagram.com/'],
+    [`mailto:${g.email}`, `https://wa.me/${g.whatsapp.replace(/\D/g, '')}`, ''], // Instagram: pendiente de usuario, no se enseña hasta tenerlo
   ];
   return (
     <footer data-quiet className="relative overflow-hidden bg-[#0a0a0a] text-white">
@@ -132,13 +138,14 @@ export function Footer() {
         <div className="flex items-center gap-2 text-[13px] text-white/80">
           <span className="sq h-4 w-4 rounded-[4px] bg-[var(--blue)]" /> {t.partner}
         </div>
-        <div className="mt-10 grid grid-cols-2 gap-8 sm:grid-cols-3 max-w-[760px]">
+        <div className="mt-10 grid grid-cols-2 gap-8 sm:grid-cols-4 max-w-[980px]">
           {t.cols.map((c: { h: string; l: string[] }, ci: number) => (
             <div key={c.h}>
               <div className="text-[12px] text-white/45">{c.h}</div>
               <ul className="mt-3 space-y-1.5 text-[14px]">
                 {c.l.map((l, li) => {
                   const to = targets[ci]?.[li] ?? '/#work';
+                  if (!to) return null;
                   return (
                     <li key={l}>
                       {to.startsWith('/') ? (
@@ -152,6 +159,14 @@ export function Footer() {
               </ul>
             </div>
           ))}
+          <div>
+            <div className="text-[12px] text-white/45">{content.services.sectionTitle}</div>
+            <ul className="mt-3 space-y-1.5 text-[14px]">
+              {(['motion', 'identity', 'editing'] as const).map((k) => (
+                <li key={k}><Link to={`/services/${k}`} className="hover:text-[var(--blue)]">{SERVICE_CONTENT[k].copy[language].name}</Link></li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 

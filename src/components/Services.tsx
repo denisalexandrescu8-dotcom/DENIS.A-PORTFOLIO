@@ -1,6 +1,9 @@
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { Link } from './LocalLink';
+import { SERVICE_PAGES } from '../lib/routes';
+import { SERVICE_CONTENT } from '../content-services';
 
 const serviceToFormOptionIndex: Record<string, number> = {
   'brand-identity': 0,
@@ -74,6 +77,15 @@ export default function Services({ onSelectService, asPage = false }: ServicesPr
                   <ul className="space-y-2 pt-4">{deliverables}</ul>
                 </details>
                 <ul className="hidden md:block space-y-2 mb-7 pt-5 border-t border-[var(--line)]">{deliverables}</ul>
+                {SERVICE_PAGES[service.id] && (
+                  <p className="mb-6 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                    {(service.id === 'video-editing' ? (['motion', 'editing'] as const) : (['identity'] as const)).map((k) => (
+                      <Link key={k} to={`/services/${k}`} className="text-[var(--blue)] hover:underline underline-offset-4">
+                        {language === 'es' ? 'Más sobre' : 'More about'} {SERVICE_CONTENT[k].copy[language].name.toLowerCase()}
+                      </Link>
+                    ))}
+                  </p>
+                )}
                 <button
                   type="button"
                   onClick={() => handleServiceSelect(service.id, index)}

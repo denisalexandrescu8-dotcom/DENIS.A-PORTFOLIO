@@ -42,8 +42,8 @@
     "videoBadge": "Video"
   },
   "seo": {
-    "title": "Denis Alexandrescu | Brand identity and motion designer",
-    "description": "Freelance designer based in Spain. Visual identity, motion graphics and video editing for businesses, startups and studios. See the work and ask for a quote: I reply within 24 hours."
+    "title": "Freelance motion and brand identity designer | Denis Alexandrescu",
+    "description": "Freelance designer in Spain. Visual identity, motion graphics and video editing for businesses, startups and studios. I reply within 24 hours."
   },
   "hero": {
     "h1": "Brands people recognize.",
@@ -237,6 +237,7 @@
     "projects": [
       {
         "id": "tabletop-creator",
+        "slug": "tabletop-creator",
         "year": "2026",
         "client": "Tabletop Creator",
         "project": "Tabletop Creator",
@@ -442,10 +443,13 @@
           "Interviews with a cold open and social clips",
           "Campaign videos and statics in every format",
           "YouTube thumbnail and Instagram cover system"
-        ]
+        ],
+        "seoTitle": "Tabletop Creator: motion graphics for an app | Denis Alexandrescu",
+        "seoDescription": "Trailer, tutorials, shorts, interviews and campaigns for a board game design app, and how a product keeps publishing video week after week."
       },
       {
         "id": "vanguard-campaign",
+        "slug": "lheure-dor",
         "year": "2026",
         "client": "L'Heure d'Or",
         "project": "L'Heure d'Or",
@@ -511,10 +515,13 @@
           "Brand identity guidelines",
           "Logo, monogram and layout variants",
           "Color system and combinations"
-        ]
+        ],
+        "seoTitle": "L'Heure d'Or: luxury watch brand identity | Denis Alexandrescu",
+        "seoDescription": "Visual identity for a luxury watch dealer: a crowned monogram, old gold on black and one system that runs from the certificate to the website."
       },
       {
         "id": "teros-motion",
+        "slug": "teros",
         "year": "2026",
         "client": "Teros",
         "project": "Teros",
@@ -647,10 +654,13 @@
           "Motion graphics and editing manual",
           "Animated graphics with transparency, ready to edit",
           "Voice note, agent card, flow and counter graphics"
-        ]
+        ],
+        "seoTitle": "Teros: motion graphics for an AI product | Denis Alexandrescu",
+        "seoDescription": "Animated graphics for the tutorials of Teros, an AI agent platform: voice notes, agent cards and flows that explain what you can’t see on screen."
       },
       {
         "id": "conef-2025",
+        "slug": "conef-2025",
         "year": "2025",
         "client": "CONEF 2025",
         "project": "CONEF 2025",
@@ -744,10 +754,13 @@
           "Style manual and graphic standards",
           "Stationery, badges and signage",
           "Stage and photocall applications"
-        ]
+        ],
+        "seoTitle": "CONEF 2025: conference brand identity | Denis Alexandrescu",
+        "seoDescription": "Logo, brand guidelines, badges, stage and photocall for the CONEF 2025 conference. An identity designed for both screen and print."
       },
       {
         "id": "arcade-shangoclub",
+        "slug": "arcade-shangoclub",
         "year": "2026",
         "client": "ShangoClub",
         "project": "ARCADE",
@@ -846,10 +859,13 @@
           "ARCADE event visual identity",
           "Main digital posters and resizes",
           "Video and motion graphics for Reels and Stories"
-        ]
+        ],
+        "seoTitle": "ARCADE: motion graphics for a club night | Denis Alexandrescu",
+        "seoDescription": "Art direction, posters and animated teasers for ARCADE, the retro night at ShangoClub, with CRT screens, neon and arcade sound."
       },
       {
         "id": "creator-pro-assets",
+        "slug": "anna-language-coaching",
         "year": "2025",
         "client": "Anna Language Coaching",
         "project": "Anna Language Coaching",
@@ -920,10 +936,13 @@
           "Primary logo and symbol",
           "Dark and light background versions",
           "Color palette and type guidelines"
-        ]
+        ],
+        "seoTitle": "Anna Language Coaching: logo and identity | Denis Alexandrescu",
+        "seoDescription": "Logo, palette and type for a language coach who didn’t want to look like a school. A line-drawn brain that ends in a speech bubble."
       },
       {
         "id": "luxe-wear-launch",
+        "slug": "fernando-hernandez",
         "year": "2025",
         "client": "Fernando Hernandez CEO",
         "project": "Fernando Hernandez CEO",
@@ -1010,10 +1029,13 @@
           "Video editing and narrative cut",
           "Sound design and color grading",
           "Thumbnail system and social graphics"
-        ]
+        ],
+        "seoTitle": "Fernando Hernandez: personal brand video | Denis Alexandrescu",
+        "seoDescription": "Video editing, sound, color and thumbnails for an executive’s personal brand channel. Restrained editing and a consistent visual style."
       },
       {
         "id": "techflow-web",
+        "slug": "bbt-otra",
         "year": "2025",
         "client": "BBT Otra",
         "project": "BBT Otra",
@@ -1119,10 +1141,13 @@
           "Restaurant visual identity",
           "Menu and poster design",
           "Signage plus print and digital promo materials"
-        ]
+        ],
+        "seoTitle": "BBT Otra: restaurant brand identity | Denis Alexandrescu",
+        "seoDescription": "Visual identity, menu design and signage for the BBT Otra restaurant. A classic serif and red brush lettering, from the storefront to the table."
       },
       {
         "id": "templum-social",
+        "slug": "templum-real-estate",
         "year": "2025",
         "client": "Templum Real Estate",
         "project": "Templum Real Estate",
@@ -1170,10 +1195,13 @@
           "Short vertical videos",
           "Script and voiceover",
           "Captions and versions for Reels and TikTok"
-        ]
+        ],
+        "seoTitle": "Templum Real Estate: property videos | Denis Alexandrescu",
+        "seoDescription": "Vertical videos for a real estate agency, with script, voiceover and captions. Each home is shown as a short guided tour for Reels and TikTok."
       },
       {
         "id": "puerta-madriz",
+        "slug": "puerta-madriz",
         "year": "2025",
         "client": "Puerta Madriz",
         "project": "Puerta Madriz",
@@ -1239,9 +1267,13 @@
           "Posters for club nights and special events",
           "Static and animated pieces for feed and Stories",
           "Consistent visual style for social media"
-        ]
+        ],
+        "seoTitle": "Puerta Madriz: nightclub poster design | Denis Alexandrescu",
+        "seoDescription": "Weekly posters and animated pieces for the Puerta Madriz club’s social media, built on a fixed layout that changes with every party."
       }
-    ]
+    ],
+    "seoTitle": "Branding, motion graphics and video projects | Denis Alexandrescu",
+    "seoDescription": "Visual identity, motion graphics and video editing case studies for apps, restaurants, watch dealers, real estate and events, with the thinking behind each one."
   },
   "privacyPolicyContent": {
     "lastUpdated": "Last updated: 2026",
@@ -1566,10 +1598,10 @@
     "pages": {
       "services": {
         "seoTitle": "Visual identity and motion graphics services | Denis Alexandrescu",
-        "seoDescription": "Visual identity, motion graphics, graphic pieces and art direction for businesses, startups and studios. What each service includes, timelines and how I work. Reply within 24 h."
+        "seoDescription": "Visual identity, motion graphics, video editing and art direction. What each service includes, timelines and how I work. I reply within 24 hours."
       },
       "about": {
-        "seoTitle": "About | Denis Alexandrescu, designer and motion designer",
+        "seoTitle": "Denis Alexandrescu, graphic and motion designer in Spain",
         "seoDescription": "Graphic and motion designer based in Spain. Visual identity and motion graphics for direct clients and studios since 2024."
       }
     }

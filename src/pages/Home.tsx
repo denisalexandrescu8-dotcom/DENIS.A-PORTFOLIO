@@ -1,3 +1,4 @@
+import esContent from '../i18n/es.json';
 import { useState, useCallback, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Hero from '../components/Hero';
@@ -33,7 +34,7 @@ export default function Home() {
 
   return (
     <>
-      <SEO url="https://denisalexandrescu.com" />
+      <SEO title={esContent.seo.title} description={esContent.seo.description} to="/" />
       {/* Act 1 [DARK]: Monumental Hero + Cursor-Reactive Particle Trail */}
       <Hero />
       {/* Act 2 [TRANSITION]: Showreel stage + Client Marquee */}

@@ -1,9 +1,10 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowUpRight, Play } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LocalLink';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '../components/SEO';
+import { breadcrumbs } from '../lib/head';
 import { cardWebpSrcSet } from '../lib/utils';
 import { PROJECT_PREVIEWS } from '../lib/previews';
 
@@ -41,17 +42,10 @@ export default function Archive() {
   return (
     <>
       <SEO
-        title={
-          language === 'es'
-            ? 'Archivo de proyectos | Denis Alexandrescu'
-            : 'Project archive | Denis Alexandrescu'
-        }
-        description={
-          language === 'es'
-            ? 'Proyectos de identidad visual, motion graphics y diseño gráfico de Denis Alexandrescu.'
-            : 'Visual identity, motion graphics and graphic design projects by Denis Alexandrescu.'
-        }
-        url="https://denisalexandrescu.com/archive"
+        title={content.archive.seoTitle}
+        description={content.archive.seoDescription}
+        to="/archive"
+        jsonLd={[breadcrumbs(language, [{ name: 'Denis Alexandrescu', to: '/' }, { name: content.ui.work, to: '/archive' }])]}
       />
       <section className="pt-32 sm:pt-36 pb-24 min-h-screen">
         <div className="editorial-container">
