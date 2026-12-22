@@ -130,7 +130,7 @@ export function Footer() {
   const targets = [
     ['/#work', '/archive', '/#reel'],
     ['/about', '/services', '/services#process'],
-    [`mailto:${g.email}`, `https://wa.me/${g.whatsapp.replace(/\D/g, '')}`, ''], // Instagram: pendiente de usuario, no se enseña hasta tenerlo
+    [`mailto:${g.email}`, `https://wa.me/${g.whatsapp.replace(/\D/g, '')}`, g.linkedin],
   ];
   return (
     <footer data-quiet className="relative overflow-hidden bg-[#0a0a0a] text-white">
@@ -141,7 +141,7 @@ export function Footer() {
         <div className="mt-10 grid grid-cols-2 gap-8 sm:grid-cols-4 max-w-[980px]">
           {t.cols.map((c: { h: string; l: string[] }, ci: number) => (
             <div key={c.h}>
-              <div className="text-[12px] text-white/45">{c.h}</div>
+              <div className="text-[12px] text-white/60">{c.h}</div>
               <ul className="mt-3 space-y-1.5 text-[14px]">
                 {c.l.map((l, li) => {
                   const to = targets[ci]?.[li] ?? '/#work';
@@ -160,7 +160,7 @@ export function Footer() {
             </div>
           ))}
           <div>
-            <div className="text-[12px] text-white/45">{content.services.sectionTitle}</div>
+            <div className="text-[12px] text-white/60">{content.services.sectionTitle}</div>
             <ul className="mt-3 space-y-1.5 text-[14px]">
               {(['motion', 'identity', 'editing'] as const).map((k) => (
                 <li key={k}><Link to={`/services/${k}`} className="hover:text-[var(--blue)]">{SERVICE_CONTENT[k].copy[language].name}</Link></li>

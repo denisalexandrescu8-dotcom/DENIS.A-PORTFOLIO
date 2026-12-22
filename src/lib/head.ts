@@ -1,5 +1,6 @@
 // Etiquetas SEO de una página como datos. El prerender las escribe en el HTML y,
 // al navegar dentro de la web, el componente SEO las cambia en el navegador.
+import es from '../i18n/es.json';
 import { SITE, localize, type Lang } from './routes';
 
 export interface HeadInput {
@@ -31,6 +32,8 @@ const siteGraph = (language: Lang) => [
       ? ['Motion graphics', 'Identidad visual', 'Branding', 'Edición de vídeo']
       : ['Motion graphics', 'Visual identity', 'Branding', 'Video editing'],
     knowsLanguage: ['es', 'en'],
+    address: { '@type': 'PostalAddress', addressCountry: 'ES' },
+    sameAs: [es.global.linkedin],
   },
   {
     '@type': 'WebSite',

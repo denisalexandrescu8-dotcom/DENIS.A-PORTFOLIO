@@ -7,6 +7,7 @@ import '@fontsource-variable/geist';
 import './frontier.css';
 import { useLanguage } from '../context/LanguageContext';
 import { PROJECT_PREVIEWS } from '../lib/previews';
+import { cardWebpSrcSet } from '../lib/utils';
 import SEO from '../components/SEO';
 import InkField, { world } from '../components/frontier/InkField';
 import EditTimeline from '../components/frontier/EditTimeline';
@@ -321,7 +322,7 @@ function Hero({ projects, ready }: { projects: Project[]; ready: boolean }) {
 /* ------------------------------------------------------------------ */
 
 const REELS = [
-  { src: '/showreel/showreel-v6.mp4', av1: '/showreel/showreel-v6-av1.mp4', poster: '/showreel/showreel-v6-poster.jpg', fit: 'cover' },
+  { src: '/showreel/showreel-v6.mp4', av1: '/showreel/showreel-v6-av1.mp4', poster: '/showreel/showreel-v6-poster.webp', fit: 'cover' },
   { src: '/projects/tabletop-creator/trailer.mp4', poster: '/projects/tabletop-creator/trailer.jpg', fit: 'cover' },
   { src: '/projects/teros-motion/delegation-flow-loop.mp4', poster: '/projects/teros-motion/delegation-flow-loop.jpg', fit: 'contain' },
 ] as const;
@@ -385,7 +386,7 @@ function Reel() {
             </motion.video>
           </AnimatePresence>
           {!playing && (
-            <button type="button" onClick={() => v.current?.play()} className="absolute inset-0 grid place-items-center">
+            <button type="button" aria-label={`Play: ${t.title}`} onClick={() => v.current?.play()} className="absolute inset-0 grid place-items-center">
               <span className="grid h-16 w-16 place-items-center rounded-full bg-white text-black"><Play size={22} className="fill-current ml-1" /></span>
             </button>
           )}
@@ -595,7 +596,7 @@ function Work({ projects }: { projects: Project[] }) {
           <Link key={p.id} to={`/project/${p.id}`}
             className="group sq snap-start shrink-0 w-[88%] md:w-[74%] lg:w-[68%] rounded-[18px] bg-white p-2.5 lg:p-3 shadow-[inset_0_0_0_1px_transparent] hover:shadow-[inset_0_0_0_1.5px_var(--blue)] transition-shadow">
             <div className="sq relative aspect-[16/10] lg:aspect-[16/9] overflow-hidden rounded-[12px] bg-[#e8e8e6]">
-              <img src={webp(p.image, 1600)} alt={`${p.project}, ${p.category.toLowerCase()}`} loading={i ? 'lazy' : undefined} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+              <img src={webp(p.image, 1600)} srcSet={cardWebpSrcSet(p.image)} sizes="(min-width: 1024px) 68vw, 88vw" alt={`${p.project}, ${p.category.toLowerCase()}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
               {PROJECT_PREVIEWS[p.id] && (
                 <FeaturedPreview src={PROJECT_PREVIEWS[p.id]} on={active === i} />
               )}
@@ -640,11 +641,14 @@ function FeaturedPreview({ src, on }: { src: string; on: boolean }) {
   useEffect(() => {
     const el = v.current;
     if (!el) return;
-    if (on) el.play().catch(() => {});
-    else el.pause();
+    if (!on) { el.pause(); return; }
+    // Solo se descarga cuando la galería está a punto de verse
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? el.play().catch(() => {}) : el.pause()), { rootMargin: '200px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
   }, [on]);
   return (
-    <video ref={v} src={src} muted loop playsInline preload={on ? 'auto' : 'none'}
+    <video ref={v} src={src} muted loop playsInline preload="none"
       className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${on ? 'opacity-100' : 'opacity-0'}`} />
   );
 }

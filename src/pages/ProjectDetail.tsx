@@ -44,6 +44,7 @@ const VideoSources = ({ src }: { src: string }) => (
     <source src={src} type="video/mp4" />
   </>
 );
+const HERO_POSTER: Record<string, string> = { '/projects/tabletop-creator/trailer.mp4': '/projects/tabletop-creator/trailer.webp' };
 const isLoopFile = (url: string) => /-loop\.(mp4|webm)$/i.test(url);
 const absoluteUrl = (url: string) =>
   url.startsWith('/') ? `https://denisalexandrescu.com${url}` : url;
@@ -120,7 +121,7 @@ function PhoneVideo({ src, label, lang }: { src: string; label: string; lang: st
       }
     >
       {/* Real iPhone 16 Pro mockup: screen at 33,33 (1009 x 2164, radius 138) of 1076 x 2231 */}
-      <img src="/mockups/iphone-16-pro.png" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full select-none pointer-events-none" />
+      <img src="/mockups/iphone-16-pro.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full select-none pointer-events-none" />
       <div
         className="absolute overflow-hidden bg-black"
         style={{ left: '3.067%', top: '1.479%', width: '93.773%', height: '96.997%', borderRadius: '13.677% / 6.377%' }}
@@ -145,8 +146,23 @@ function PhoneVideo({ src, label, lang }: { src: string; label: string; lang: st
           </div>
         )}
       </div>
-      <img src="/mockups/iphone-camara.png" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full select-none pointer-events-none" />
+      <img src="/mockups/iphone-camara.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full select-none pointer-events-none" />
     </button>
+  );
+}
+
+// Un bucle solo se descarga y se reproduce cuando está a punto de verse.
+function LoopVideo({ src, label }: { src: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? video.play().catch(() => {}) : video.pause()), { rootMargin: '200px 0px' });
+    io.observe(video);
+    return () => io.disconnect();
+  }, [src]);
+  return (
+    <video ref={ref} poster={posterFor(src)} className="w-full h-auto block" muted loop playsInline preload="none" title={label}><VideoSources src={src} /></video>
   );
 }
 
@@ -177,9 +193,13 @@ function MediaFrame({
     return (
       <div className={frame}>
         {isLoopFile(src) ? (
-          <video poster={posterFor(src)} className="w-full h-auto block" autoPlay muted loop playsInline title={label}><VideoSources src={src} /></video>
+          <LoopVideo src={src} label={label} />
         ) : (
-          <video src={src} poster={posterFor(src)} className="w-full h-auto block" controls playsInline preload="none" title={label} />
+          <>
+            {/* La portada de cabecera se pide ya y en webp; el resto, su .jpg de siempre */}
+            {priority && <link rel="preload" as="image" href={HERO_POSTER[src] ?? posterFor(src)} fetchPriority="high" />}
+            <video src={src} poster={(priority && HERO_POSTER[src]) || posterFor(src)} className="w-full h-auto block" controls playsInline preload="none" title={label} />
+          </>
         )}
       </div>
     );

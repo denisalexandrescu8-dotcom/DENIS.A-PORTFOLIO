@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { MousePointer2 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
@@ -95,6 +95,14 @@ export default function EditTimeline() {
     return () => ro.disconnect();
   }, []);
 
+  // El vídeo del monitor pesa: se pide una pantalla y media antes de llegar
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: '150% 0px' });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
   // El monitor enseña el clip que se está colocando; en la fase final, el montaje completo
@@ -170,7 +178,7 @@ export default function EditTimeline() {
           <div className="relative min-w-0 aspect-video md:aspect-auto md:flex-1 [container-type:size]">
             <div style={{ width: 'min(100cqw, 177.78cqh)' }} className="sq absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 aspect-video overflow-hidden rounded-[14px] bg-black shadow-[0_30px_90px_rgba(0,0,0,0.6)] ring-1 ring-white/10">
               <video ref={video} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300" style={{ opacity: signal ? 1 : 0 }}
-                src="/frontier/timeline/reel-scrub.mp4" muted playsInline preload="auto"
+                src="/frontier/timeline/reel-scrub.mp4" muted playsInline preload={near ? 'auto' : 'none'}
                 onSeeked={() => { busy.current = false; seek(); }} />
               {!signal && <div className="mono absolute inset-0 grid place-items-center text-[11px] uppercase tracking-[0.2em] text-white/35">{t.noSignal}</div>}
               <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3 lg:p-4">

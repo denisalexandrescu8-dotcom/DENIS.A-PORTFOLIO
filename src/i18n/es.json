@@ -3,6 +3,7 @@
     "name": "DENIS.A",
     "email": "denisalexandrescu8@gmail.com",
     "whatsapp": "+34666160732",
+    "linkedin": "https://www.linkedin.com/in/denis-mihai-alexandrescu-anghel-870421298/",
     "location": "España"
   },
   "topBannerItems": [
@@ -1288,7 +1289,7 @@
       },
       {
         "title": "3. Confidencialidad y terceros",
-        "content": "No vendo, alquilo ni cedo tus datos a terceros con fines comerciales ni publicitarios. Lo que me cuentes de tu proyecto o tu empresa queda entre nosotros."
+        "content": "No vendo, alquilo ni cedo tus datos con fines comerciales ni publicitarios. Para que me llegue el formulario uso Web3Forms (Web3Creative, con sede en India y servidores en Estados Unidos), que recibe lo que escribes, lo guarda durante un tiempo limitado y me lo envía por correo. También puede registrar tu dirección IP y tu navegador. Si lo prefieres, escríbeme directamente a denisalexandrescu8@gmail.com."
       },
       {
         "title": "4. Seguridad",
@@ -1339,10 +1340,10 @@
     },
     "heroTitleA": "Diseño marcas",
     "heroTitleB": "y las pongo en movimiento.",
-    "heroSub": "Identidad visual, motion graphics y edición de vídeo para negocios, startups y estudios. Desde España, en español e inglés.",
+    "heroSub": "Identidad visual, motion graphics y edición de vídeo para negocios, startups y estudios. En remoto desde España, en español e inglés.",
     "heroCta": "Ver proyectos",
     "scroll": "Baja",
-    "based": "Desde España",
+    "based": "España, en remoto",
     "dragHint": "Arrastra para explorar",
     "reel": {
       "title": "Showreel",
@@ -1483,7 +1484,7 @@
           "l": [
             "Email",
             "WhatsApp",
-            "Instagram"
+            "LinkedIn"
           ]
         }
       ],

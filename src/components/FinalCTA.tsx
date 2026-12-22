@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, Mail, MessageSquare, AlertCircle, Loader2, CheckCircle2, ExternalLink } from 'lucide-react';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { sendContact } from '../lib/contact';
 import CopyToClipboard from './CopyToClipboard';
 
 interface FinalCTAProps {
@@ -74,35 +75,8 @@ export default function FinalCTA({ preselectedService, initialService = -1 }: Fi
     setErrorMessage(null);
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          projectType: selectedProjectType,
-          budget: selectedBudget,
-          message,
-          website,
-          language,
-        }),
-      });
-
-      const data = await response.json().catch(() => ({}));
-
-      if (response.ok && data.success) {
-        if (data.deliveryMode === 'fallback') {
-          setDeliveryState('fallback');
-        } else {
-          setDeliveryState('server');
-        }
-      } else if (response.status >= 400 && response.status < 500 && data.error) {
-        setErrorMessage(data.error);
-      } else {
-        setDeliveryState('fallback');
-      }
+      const sent = await sendContact({ name, email, projectType: selectedProjectType, budget: selectedBudget, message, website, language });
+      setDeliveryState(sent ? 'server' : 'fallback');
     } catch {
       setDeliveryState('fallback');
     } finally {
