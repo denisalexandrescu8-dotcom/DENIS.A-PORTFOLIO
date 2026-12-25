@@ -1,0 +1,21 @@
+// Lo justo de cada proyecto conceptual para la cuadrícula de la portada. Los textos largos están en content-conceptuales.ts.
+export const CONCEPT_INDEX: { id: string; name: string; category: { es: string; en: string }; preview?: true }[] = [
+  { id: 'canal-doce', name: 'Canal Doce', category: { es: 'Motion graphics para televisión', en: 'Motion graphics for television' }, preview: true },
+  { id: 'ultimo-faro', name: 'Último Faro', category: { es: 'Videojuego', en: 'Video game' }, preview: true },
+  { id: 'ferreteria-sinfin', name: 'Ferretería Sinfín', category: { es: 'Iconos y buscador', en: 'Icons and search' } },
+  { id: 'conservas-nordesia', name: 'Conservas Nordesía', category: { es: 'Packaging e identidad', en: 'Packaging and identity' }, preview: true },
+  { id: 'cuerpo-electrico', name: 'Cuerpo Eléctrico', category: { es: 'Visuales para directo', en: 'Live visuals' }, preview: true },
+  { id: 'germen', name: 'Germen', category: { es: 'Identidad generativa', en: 'Generative identity' }, preview: true },
+  { id: 'runrun', name: 'Runrún', category: { es: 'Cuento ilustrado y animación', en: 'Picture book and animation' }, preview: true },
+  { id: 'chaparron', name: 'Chaparrón', category: { es: 'Publicidad exterior interactiva', en: 'Interactive outdoor advertising' } },
+  { id: 'via-estrecha', name: 'Vía Estrecha', category: { es: 'Recortable de papel', en: 'Papercraft' }, preview: true },
+  { id: 'liga-enroque', name: 'Liga Enroque', category: { es: 'Motion graphics para streaming', en: 'Motion graphics for streaming' }, preview: true },
+  { id: 'refugio-medianoche', name: 'Refugio Medianoche', category: { es: 'Campaña en redes', en: 'Social media campaign' } },
+  { id: 'la-erre', name: 'La Erre', category: { es: 'Vídeo tipográfico', en: 'Kinetic type' } },
+  { id: 'cuatro-esquinas', name: 'Cuatro Esquinas', category: { es: 'Rotulación e ilustración', en: 'Vehicle graphics and illustration' } },
+  { id: 'minutero-lento', name: 'Minutero Lento', category: { es: 'Esferas de reloj e interfaz', en: 'Watch faces and interface' } },
+  { id: 'cueva-murcielaga', name: 'Cueva Murciélaga', category: { es: 'Instalación interactiva', en: 'Interactive installation' } },
+  { id: 'catorce-horas', name: 'Catorce Horas', category: { es: 'Identidad para restaurante', en: 'Restaurant identity' } },
+  { id: 'la-hora-prestada', name: 'La hora prestada', category: { es: 'Reportaje de datos', en: 'Data story' } },
+  { id: 'entretanda', name: 'Entretanda', category: { es: 'Diseño de producto', en: 'Product design' } },
+];

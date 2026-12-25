@@ -1,0 +1,22 @@
+<!doctype html><html lang=es><meta charset=utf8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Plantilla de carteles, Refugio Medianoche, proyecto conceptual de Denis Alexandrescu</title>
+<style>*{box-sizing:border-box}body{margin:0;font:500 16px/1.35 Bricolage,sans-serif;background:#0C0A10;color:#fff;display:grid;grid-template-columns:380px 1fr;height:100vh}
+form{padding:28px;overflow:auto;display:grid;gap:18px;align-content:start}h1{font-size:28px;line-height:1;margin:0 0 6px;font-weight:800;letter-spacing:-.03em}
+label{display:grid;gap:6px}input:not([type=range]),textarea,select,button{font:inherit;color:#fff;background:#26222F;border:0;padding:12px 14px;border-radius:18px;corner-shape:squircle;width:100%}
+textarea{height:92px;resize:vertical}button{background:#FFC91F;color:#0C0A10;font-weight:800;cursor:pointer;padding:16px}input[type=range]{accent-color:#FFC91F}:focus-visible{outline:3px solid #FFC91F;outline-offset:2px}
+.c{display:flex;gap:8px}.c button{width:42px;height:42px;padding:0}main{display:grid;place-items:center;padding:24px;min-height:0}main svg{height:calc(100vh - 48px);width:auto;max-width:100%}p{margin:0;color:#CFCBD8;font-size:14px}@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto}main{order:-1;position:sticky;top:0;background:#0C0A10;padding:16px;z-index:1}main svg{height:46vh}form{padding:20px}}</style>
+<form onsubmit="return false"><h1>Haz el cartel del siguiente gato</h1>
+<label>Postura<select id=pose></select></label><label>Nombre<input id=nombre maxlength=12></label><label>Cómo es (una o dos frases)<textarea id=frase></textarea></label>
+<label>Tamaño de la frase<input type=range id=tam min=36 max=96></label><div>Color<div class=c id=col style="margin-top:6px"></div></div>
+<label>Ojos: cuánto los abre<input type=range id=abre min=0 max=1 step=.01></label><label>Hacia dónde mira<input type=range id=mx min=-1 max=1 step=.01></label><label>Pupila, de raya a redonda<input type=range id=pupila min=.15 max=.75 step=.01></label>
+<button id=png>Descargar PNG de 1080 x 1350</button><button id=svg style="background:#26222F;color:#fff">Descargar SVG</button></form><main id=v></main>
+<script src="fuente.js"></script><script src="gatos.js"></script><script src="piezas.js"></script><script>
+const $=i=>document.getElementById(i),st=document.createElement('style');st.textContent=`@font-face{font-family:Bricolage;src:url(data:font/ttf;base64,${FUENTE_B64});font-weight:200 800;font-stretch:75% 100%}`;document.head.append(st);
+let color;for(const k in GATOS)$('pose').add(new Option({regaliz:'Larguísimo, cruza el cartel',albondiga:'Bola',asun:'Se asoma por el borde',chicle:'Estirándose',matilde:'De espaldas, mira de reojo',bulto:'En una caja'}[k],k));
+for(const k in COLORES){const b=document.createElement('button');b.type='button';b.style.background=COLORES[k];b.ariaLabel=k;b.onclick=()=>{color=COLORES[k];pinta()};$('col').append(b)}
+function carga(){const g=GATOS[$('pose').value],P=POSE[$('pose').value];$('nombre').value=g.nombre;$('frase').value=P.frase;$('tam').value=P.f[2];color=g.color;for(const k of['abre','mx','pupila'])$(k).value=g.ojos[k];pinta()}
+const hoy=()=>cartel($('pose').value,{nombre:$('nombre').value,frase:$('frase').value,tam:+$('tam').value,fondo:color,ojos:{abre:+$('abre').value,mx:+$('mx').value,pupila:+$('pupila').value}});
+function pinta(){$('v').innerHTML=hoy()}
+const baja=(u,e)=>{const a=document.createElement('a');a.href=u;a.download=($('nombre').value||'gato')+e;a.click()};
+window.aPNG=()=>new Promise(ok=>{const i=new Image();i.onload=()=>setTimeout(()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;c.getContext('2d').drawImage(i,0,0);ok(c.toDataURL('image/png'))},200);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(hoy())});
+$('png').onclick=async()=>baja(await aPNG(),'.png');$('svg').onclick=()=>baja(URL.createObjectURL(new Blob([hoy()],{type:'image/svg+xml'})),'.svg');
+$('pose').onchange=carga;for(const k of['nombre','frase','tam','abre','mx','pupila'])$(k).oninput=pinta;carga();</script>

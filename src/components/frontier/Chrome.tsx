@@ -82,7 +82,7 @@ export function Header() {
           </RouterLink>
           <span className="hidden sm:contents"><Link to="/#contact" className="btn btn-dark !h-9 !px-4 !text-[13px]">{t.nav.contact}</Link></span>
           <span className="contents md:hidden">
-            <button type="button" aria-label={t.nav.menu} aria-expanded={open} onClick={() => setOpen((o) => !o)} className="btn btn-dark !h-9 !w-9 !px-0">
+            <button type="button" aria-label={t.nav.menu} aria-expanded={open} onClick={() => setOpen((o) => !o)} className="btn btn-dark !h-9 !w-9 !px-0 justify-center">
               {open ? <X size={16} /> : <Menu size={16} />}
             </button>
           </span>

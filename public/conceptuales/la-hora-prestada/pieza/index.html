@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La hora prestada, Diario Meridiano, proyecto conceptual de Denis Alexandrescu</title>
+<meta name="description" content="A qué hora amanece y anochece en tu ciudad con el horario actual, siempre con el de invierno y siempre con el de verano.">
+<meta name="theme-color" content="#0B1026"><link rel="stylesheet" href="estilo.css"></head><body>
+<a class="salta" href="#barra">Ir al selector de ciudad y horario</a>
+<canvas id="lienzo" role="img"></canvas>
+<svg id="rastro" viewBox="0 0 365 24" preserveAspectRatio="none" aria-hidden="true"></svg>
+<main>
+<section id="portada" class="año"><div class="fija">
+ <div class="cabeza tono"><b>Diario Meridiano</b><a href="#metodo">Cómo está hecho</a></div>
+ <h1 class="tono">La hora prestada</h1>
+ <div class="centro tono" data-c="medio">
+  <p class="frase">En <select class="ciudad" aria-label="Ciudad"></select> el sol del <span data-t="fW"></span> sale a las</p>
+  <div class="tres" id="tresA"></div>
+  <p class="frase solo-ancho" style="margin-top:.7em">y el del <span data-t="fS"></span> se pone a las</p>
+  <p class="frase solo-estrecho" style="margin-top:.35em;font-size:17px">y el del <span data-t="fS"></span> se pone a las</p>
+  <div class="tres menor" id="tresB"></div>
+ </div>
+ <p class="nota1 tono solo-ancho" data-c="23.15">Cada tira vertical es un día de 2027. Arriba son las 0:00 y abajo las 24:00.</p>
+</div></section>
+<div class="hueco" id="z1"></div>
+<section id="manana" class="tira" aria-label="Una mañana de invierno">
+ <div class="pon tono" data-e="orto" data-m="-2.75"><h2 data-t="fW"></h2><p data-t="noche"></p></div>
+ <div class="pon tono mv arriba" data-e="alba" data-m="-.03"><p data-t="alba"></p></div>
+ <div class="linea" data-l="orto0"></div><div class="linea" data-l="orto1"></div>
+ <div class="pon tono mv" data-e="orto" data-m=".07"><strong class="hora" data-t="hOrto"></strong><p class="corto" data-t="tOrto" style="margin-top:.45em"></p></div>
+ <div class="pon tono mv" data-e="ortoOtro" data-m=".05"><p class="corto" data-t="tOrtoOtro"></p></div>
+ <div class="unahora mv" data-e="orto0" data-alto="1"><span>una hora</span></div>
+ <div class="pon tono" data-e="orto1" data-m="1.02"><p data-t="octubre"></p></div>
+ <div class="linea" data-l="doce"></div><div class="linea" data-l="noon"></div>
+ <div class="pon tono" data-e="doce" data-m=".06"><p data-t="doce"></p><ul class="sumas" data-t="sumas"></ul></div>
+ <div class="pon tono mv" data-e="noon" data-m=".07"><strong class="hora" data-t="hNoon"></strong><p data-t="tNoon" style="margin-top:.45em"></p></div>
+ <div class="pon tono" data-e="noon1" data-m="1.05"><h2 data-t="h1940"></h2><p data-t="t1940"></p><blockquote>«Oportunamente se señalará la fecha en que haya de restablecerse la hora normal».</blockquote><p data-t="t1940b"></p></div>
+</section>
+<div class="hueco" id="z2"></div>
+<section id="anual" class="año"><div class="fija">
+ <p class="falla tono" id="f1" style="top:9%"></p><p class="falla tono" id="f2" style="top:9%;text-align:right"></p>
+ <div class="centro tono" data-c="medio"><h2 data-t="hAnual"></h2><p data-t="tAnual" style="max-width:33em;margin-top:.7em"></p></div>
+</div></section>
+<div class="hueco" id="z3"></div>
+<section id="tarde" class="tira" aria-label="Una tarde de verano">
+ <div class="pon tono" data-e="ocaso0" data-m="-1.8"><h2 data-t="fS"></h2><p data-t="tarde"></p></div>
+ <div class="linea" data-l="ocaso0"></div><div class="linea" data-l="ocaso1"></div>
+ <div class="pon tono mv" data-e="ocasoOtro" data-m=".05"><p data-t="tOcasoOtro"></p></div>
+ <div class="pon tono mv arriba" data-e="ocaso" data-m="-.03"><p class="corto" data-t="tOcaso" style="margin-bottom:.4em"></p><strong class="hora" data-t="hOcaso"></strong></div>
+ <div class="unahora mv" data-e="ocaso0" data-alto="1"><span>una hora</span></div>
+ <div class="pon tono mv" data-e="anoche" data-m=".04"><p data-t="anoche"></p></div>
+ <div class="pon tono" data-e="fin" data-m="0"><h2>El día dura lo mismo con los tres relojes</h2><p data-t="fin"></p></div>
+</section>
+<div class="hueco" id="z4"></div>
+<section id="comparador" class="año"><div class="fija">
+ <button id="mando" role="slider" aria-label="Hora que quieres mirar" aria-orientation="vertical" aria-valuemin="300" aria-valuemax="1410"><svg viewBox="0 0 365 4" preserveAspectRatio="none" aria-hidden="true"></svg><i></i></button>
+ <div class="centro tono" id="cuenta"><p class="frase" id="preg"></p><div class="tres" id="tresC"></div><p style="font-size:17px;margin-top:.7em">Arrastra la línea hasta la hora que te importe: el despertador, la salida del colegio o la cena.</p></div>
+</div></section>
+<section id="ciudades" aria-label="El mismo amanecer en dieciséis ciudades"><div class="pie"><h2 data-t="hCiud"></h2><p data-t="tCiud"></p></div></section>
+<section id="metodo"><div class="col">
+ <h2>Cómo está hecho</h2>
+ <p>La altura del sol se calcula minuto a minuto con las ecuaciones que publica la NOAA, para las coordenadas de cada ciudad y para todos los días de 2027. El color de cada punto depende solo de esa altura. La escala es una interpretación del cielo despejado y no una medida: lo que sí es exacto es el orden, porque cuanto más alto está el sol, más claro es el color.</p>
+ <p>El sol sale y se pone cuando su centro está 0,833 grados bajo el horizonte, que es el criterio habitual: cuenta la refracción media del aire y el tamaño del disco. Supone un horizonte llano a nivel del mar. Una montaña, un edificio o la niebla cambian la hora a la que ves el sol de verdad.</p>
+ <p>Lo contrastamos con dos fuentes que no comparten código con la nuestra. Con el Observatorio Naval de Estados Unidos, 224 consultas entre las 16 ciudades: el desvío máximo es de 33 segundos, porque publica minutos enteros. Con astronomy-engine, los 365 días de las 16 ciudades: el desvío máximo es de 4 segundos.</p>
+ <p>Los cambios de hora de 2027 son los domingos 28 de marzo y 31 de octubre, según el calendario de la Comisión Europea. En esos dos días la tira usa la hora que rige a mediodía. Los horarios fijos son hipotéticos: «siempre invierno» es la hora oficial de enero todo el año y «siempre verano», la de julio. Este reportaje no recomienda ninguno.</p>
+ <p>El adelanto de 1940 está en la Orden de 7 de marzo de 1940 y lo estudia Pere Planesas en el Anuario del Observatorio Astronómico de Madrid de 2013. Para Canarias las fuentes no coinciden en la fecha, así que no lo afirmamos.</p>
+ <p class="url">BOE núm. 68, 8 de marzo de 1940, págs. 1675 y 1676<br>Diario Oficial de la Unión Europea, C/2026/1660<br>astronomia.ign.es, «La hora oficial en España y sus cambios»<br>gml.noaa.gov/grad/solcalc<br>aa.usno.navy.mil/data/api</p>
+ <details><summary data-t="tablaT"></summary><div class="rueda" id="tabla"></div></details>
+ <p style="margin-top:2.6em;font-size:16px">Diario Meridiano es un medio imaginario. Proyecto conceptual de Denis Alexandrescu.</p>
+</div></section>
+</main>
+<div id="barra"><label><span class="oculto">Ciudad</span><select class="ciudad"></select></label>
+<fieldset><legend class="oculto">Horario</legend>
+<label><input type="radio" name="h" value="actual" checked>Como ahora</label><label><input type="radio" name="h" value="invierno">Siempre invierno</label><label><input type="radio" name="h" value="verano">Siempre verano</label></fieldset></div>
+<div class="oculto" aria-live="polite" id="voz"></div>
+<script src="solar.js"></script><script src="tapiz.js"></script><script src="pagina.js"></script>
+</body></html>

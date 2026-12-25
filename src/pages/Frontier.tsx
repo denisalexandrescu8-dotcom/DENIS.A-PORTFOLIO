@@ -7,6 +7,7 @@ import '@fontsource-variable/geist';
 import './frontier.css';
 import { useLanguage } from '../context/LanguageContext';
 import { PROJECT_PREVIEWS } from '../lib/previews';
+import { CONCEPT_INDEX } from '../conceptuales-indice';
 import { cardWebpSrcSet } from '../lib/utils';
 import SEO from '../components/SEO';
 import InkField, { world } from '../components/frontier/InkField';
@@ -15,6 +16,8 @@ import { ServicesAndAbout } from '../components/frontier/HomeTeasers';
 import FinalCTA from '../components/FinalCTA';
 
 type Project = { id: string; project: string; client: string; category: string; year: string; image: string };
+// En la cuadrícula conviven los trabajos para clientes y los conceptuales, que siempre van etiquetados.
+type CanvasItem = Project & { concept?: true; preview?: string };
 
 const webp = (url: string, w = 800) => {
   const m = url.match(/^\/projects\/cards\/([\w-]+)\.jpg$/);
@@ -83,15 +86,31 @@ function CoverScene({ children, className = '' }: { children: React.ReactNode; c
 /* Hero: an endless, draggable map of the work                        */
 /* ------------------------------------------------------------------ */
 
-const CANVAS_W = 3000;
-const CANVAS_H = 2100;
+const COLS = 7;
+const ROWS = 5;
+const CANVAS_W = COLS * 440;
+const CANVAS_H = ROWS * 430;
 
-type Cell = { p: Project; x: number; y: number; w: number; video?: string };
+type Cell = { p: CanvasItem; x: number; y: number; w: number; video?: string };
 
-function useCanvasLayout(projects: Project[]) {
+// Un trabajo para cliente cada tres tarjetas, para que se repartan por toda la cuadrícula.
+function mixConcepts(clients: Project[], es: boolean): CanvasItem[] {
+  const concepts: CanvasItem[] = CONCEPT_INDEX.map((c) => ({
+    id: c.id, project: c.name, category: es ? c.category.es : c.category.en,
+    client: es ? 'Proyecto conceptual' : 'Concept project', year: '', concept: true,
+    image: `/conceptuales/${c.id}/portada-800.webp`,
+    preview: c.preview && `/conceptuales/${c.id}/avance.mp4`,
+  }));
+  const out: CanvasItem[] = [];
+  const own: CanvasItem[] = clients.map((p) => ({ ...p, preview: PROJECT_PREVIEWS[p.id] }));
+  while (own.length || concepts.length) out.push(...own.splice(0, 1), ...concepts.splice(0, 2));
+  return out;
+}
+
+function useCanvasLayout(projects: CanvasItem[]) {
   return useMemo(() => {
     // Jittered grid: scattered but never overlapping. The plane repeats in every direction.
-    const cols = 6, rows = 4;
+    const cols = COLS, rows = ROWS;
     const cellW = CANVAS_W / cols, cellH = CANVAS_H / rows;
     let seed = 7;
     const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
@@ -100,12 +119,12 @@ function useCanvasLayout(projects: Project[]) {
     let k = 0;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        if (rnd() < 0.18) continue;
+        if (rnd() < 0.12) continue;
         const p = projects[k++ % projects.length];
         const w = 210 + Math.round(rnd() * 150);
         const x = c * cellW + rnd() * (cellW - w - 40) + 20;
         const y = r * cellH + rnd() * (cellH - w * 0.75 - 60) + 40;
-        cards.push({ p, x, y, w, video: !used.has(p.id) ? PROJECT_PREVIEWS[p.id] : undefined });
+        cards.push({ p, x, y, w, video: !used.has(p.id) ? p.preview : undefined });
         used.add(p.id);
       }
     }
@@ -145,9 +164,9 @@ const FloatingCard = memo(function FloatingCard({ c, i, onHover }: { c: Cell; i:
       onPointerEnter={(e) => e.pointerType === 'mouse' && onHover(i)} onPointerLeave={() => onHover(null)}>
       <div className="flex gap-[3px]">
         <span className="chip">{shortCat(c.p.category)}</span>
-        <span className="chip">{c.p.client}</span>
+        <span className={`chip ${c.p.concept ? 'chip-ghost' : ''}`}>{c.p.client}</span>
       </div>
-      <Link to={`/project/${c.p.id}`} draggable={false} className="block fcard-box" onClick={(e) => (window as any).__frDragged && e.preventDefault()}>
+      <Link to={`/${c.p.concept ? 'concept' : 'project'}/${c.p.id}`} draggable={false} className="block fcard-box" onClick={(e) => (window as any).__frDragged && e.preventDefault()}>
         <div className="fcard-media">
           {c.video ? (
             <video ref={videoRef} src={c.video} poster={webp(c.p.image)} muted loop playsInline preload="none" />
@@ -169,9 +188,9 @@ const FloatingCard = memo(function FloatingCard({ c, i, onHover }: { c: Cell; i:
 });
 
 function Hero({ projects, ready }: { projects: Project[]; ready: boolean }) {
-  const { content } = useLanguage();
+  const { content, language } = useLanguage();
   const t = content.frontier;
-  const cards = useCanvasLayout(useMemo(() => lead(projects), [projects]));
+  const cards = useCanvasLayout(useMemo(() => mixConcepts(lead(projects), language === 'es'), [projects, language]));
   const stage = useRef<HTMLDivElement>(null);
   const plane = useRef<HTMLDivElement>(null);
   const tip = useRef<HTMLDivElement>(null);
@@ -283,7 +302,7 @@ function Hero({ projects, ready }: { projects: Project[]; ready: boolean }) {
         {hc && !dragging && (
           <div className="bg-[var(--bg)] px-3 py-2 shadow-[inset_0_0_0_1px_var(--ink)] max-w-[260px]">
             <b className="block font-serif italic font-medium text-[17px] leading-tight">{hc.p.project}</b>
-            <span className="mt-1 flex gap-3 text-[12px]"><span>{hc.p.category}</span><span className="text-[var(--muted)]">{hc.p.year}</span></span>
+            <span className="mt-1 flex gap-3 text-[12px]"><span>{hc.p.category}</span><span className="text-[var(--muted)]">{hc.p.concept ? hc.p.client : hc.p.year}</span></span>
             <span className="mono mt-1.5 block text-[9.5px] text-[var(--soft)]">{timecode(tipCard ?? 0)}  {t.tip.open}</span>
           </div>
         )}

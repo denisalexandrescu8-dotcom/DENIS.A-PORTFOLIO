@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catorce horas, la carta, proyecto conceptual de Denis Alexandrescu</title>
+<meta name="description" content="La carta de Catorce horas es una regla: cada plato está a la distancia que marca su tiempo de fuego.">
+<link rel="icon" href="icono.svg"><meta name="theme-color" content="#1A0A10">
+<link rel="stylesheet" href="carta.css"></head>
+<body>
+<a class="saltar" href="#tira">Ir a la carta</a>
+<div class="hoja">
+<header class="panel">
+  <h1><span class="oculto">Catorce horas</span><svg id="logo" aria-hidden="true"></svg></h1>
+  <p class="lema">La carta es una regla. Baja y verás cuánto tarda cada plato: todas las horas miden lo mismo, también las que no llevan nada escrito.</p>
+  <section class="cocina" aria-labelledby="t-cocina">
+    <h2 id="t-cocina" class="resumen" aria-live="polite"></h2>
+    <ul id="ollas"></ul>
+  </section>
+</header>
+<main id="tira" tabindex="-1" aria-label="La carta, de 3 minutos a 14 horas"></main>
+<section class="barra" aria-label="Hora de la cocina">
+  <label for="hora"><span id="etq">Mira la cocina a otra hora</span> <output id="reloj" for="hora"></output></label>
+  <input id="hora" type="range" min="0" max="1439" step="5">
+  <button id="ahora" type="button">Ahora</button>
+</section>
+<footer class="pie"><h2>Casi ninguna bebida cabe en la regla</h2>
+  <p>A esta escala, cada cosa empezó a esta distancia de tu mesa.</p><ul id="bebidas"></ul>
+  <p id="casa"></p></footer>
+</div>
+<script src="datos.js"></script><script src="motor.js"></script><script src="logo.js"></script><script src="carta.js"></script>
+</body></html>

@@ -100,8 +100,20 @@
         ]
       },
       {
+        "id": "editing",
+        "title": "3. Video editing",
+        "description": "For agencies, production companies and brands that film often and need someone steady to get it ready to publish.",
+        "icon": "Video",
+        "deliverables": [
+          "Reels, Shorts and long YouTube videos",
+          "Editing, sound, color and captions",
+          "Titles and graphics in your brand’s style",
+          "One-off videos or a monthly package"
+        ]
+      },
+      {
         "id": "graphic-pieces",
-        "title": "3. Posters and graphics",
+        "title": "4. Posters and graphics",
         "description": "Posters, thumbnails and ad creatives for launches, events, ongoing content or ad campaigns.",
         "icon": "Share2",
         "deliverables": [
@@ -113,7 +125,7 @@
       },
       {
         "id": "art-direction",
-        "title": "4. One-off art direction",
+        "title": "5. One-off art direction",
         "description": "For brands that need to sort out their look before making more, or a second pair of eyes during a launch.",
         "icon": "Target",
         "deliverables": [
@@ -156,8 +168,8 @@
     ],
     "photoAlt": "Denis Alexandrescu, graphic and motion designer",
     "agencyBlock": {
-      "title": "Are you a studio or an agency?",
-      "description": "I also work as an extra pair of hands for studios, agencies and production companies on visual identity, motion graphics or posters. If it's a fit, email me at",
+      "title": "Are you an agency or production company?",
+      "description": "Send me the raw footage and a reference, and you get back a video that’s ready to deliver to your client, white label. We can start with a small paid test. I also help with motion graphics and visual identity.",
       "email": "denisalexandrescu8@gmail.com"
     }
   },
@@ -204,6 +216,7 @@
       "projectTypeOptions": [
         "Visual identity",
         "Motion graphics",
+        "Video editing",
         "Posters and graphics",
         "Art direction or something else"
       ],

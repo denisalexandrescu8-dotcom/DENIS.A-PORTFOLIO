@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ferretería Sinfín, busca sin saber el nombre, proyecto conceptual de Denis Alexandrescu</title>
+<meta name="description" content="Di para qué sirve o dibújalo, y se abre el cajón. Proyecto conceptual.">
+<link rel="stylesheet" href="estilo.css"></head>
+<body>
+<header>
+  <a class="logo" href="#" aria-label="Ferretería Sinfín, volver a la pared"></a>
+  <form role="search" autocomplete="off">
+    <label for="q">¿Qué buscas? Dilo como te salga.</label>
+    <div class="campo"><input id="q" type="search" enterkeyhint="search" autocapitalize="off" spellcheck="false" placeholder="lo que sujeta el cuadro"><button type="button" class="borra" hidden aria-label="Borrar la búsqueda"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>
+  </form>
+  <button type="button" class="dib" aria-expanded="false" aria-controls="libreta"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span>Dibújalo</span></button>
+</header>
+<p class="dice" role="status" aria-live="polite"></p>
+<main>
+  <nav aria-label="Qué quieres hacer"></nav>
+  <div class="pared" role="grid" aria-label="Pared de 96 cajones"></div>
+</main>
+<section id="libreta" class="libreta" hidden aria-label="Dibuja la pieza">
+  <p>Dibuja la forma con el dedo o el ratón.</p>
+  <canvas width="600" height="600" tabindex="0" aria-label="Hoja para dibujar"></canvas>
+  <div class="pies"><button type="button" class="limpia">Borrar</button><button type="button" class="cierra">Cerrar</button></div>
+</section>
+<div class="velo" hidden></div>
+<section class="abierto" role="dialog" aria-modal="true" aria-labelledby="nom" hidden></section>
+<script src="piezas.js"></script><script src="garabatos.js"></script><script src="buscar.js"></script><script src="pared.js"></script>
+</body></html>

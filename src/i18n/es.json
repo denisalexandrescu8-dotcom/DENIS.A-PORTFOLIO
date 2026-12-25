@@ -100,8 +100,20 @@
         ]
       },
       {
+        "id": "editing",
+        "title": "3. Edición de vídeo",
+        "description": "Para agencias, productoras y marcas que graban a menudo y necesitan a alguien fijo que lo deje listo para publicar.",
+        "icon": "Video",
+        "deliverables": [
+          "Reels, Shorts y vídeos largos para YouTube",
+          "Montaje, sonido, color y subtítulos",
+          "Rótulos y grafismos con la imagen de tu marca",
+          "Vídeos sueltos o un paquete cada mes"
+        ]
+      },
+      {
         "id": "graphic-pieces",
-        "title": "3. Piezas gráficas y cartelería",
+        "title": "4. Piezas gráficas y cartelería",
         "description": "Carteles, miniaturas y creatividades para lanzamientos, eventos, contenido recurrente o campañas de publicidad.",
         "icon": "Share2",
         "deliverables": [
@@ -113,7 +125,7 @@
       },
       {
         "id": "art-direction",
-        "title": "4. Dirección de arte puntual",
+        "title": "5. Dirección de arte puntual",
         "description": "Para marcas que necesitan poner orden antes de producir más, o alguien que revise las piezas durante un lanzamiento.",
         "icon": "Target",
         "deliverables": [
@@ -156,8 +168,8 @@
     ],
     "photoAlt": "Denis Alexandrescu, diseñador gráfico y motion designer",
     "agencyBlock": {
-      "title": "¿Eres un estudio o una agencia?",
-      "description": "También trabajo como refuerzo externo para estudios, agencias y productoras que necesitan más manos en identidad visual, motion graphics o cartelería. Si encajo en tu equipo, escríbeme a",
+      "title": "¿Eres una agencia o productora?",
+      "description": "Pásame el bruto y una referencia, y te devuelvo el vídeo listo para entregar a tu cliente, en marca blanca. Podemos empezar con una prueba pequeña y pagada. También ayudo con motion graphics e identidad visual.",
       "email": "denisalexandrescu8@gmail.com"
     }
   },
@@ -204,6 +216,7 @@
       "projectTypeOptions": [
         "Identidad visual",
         "Motion graphics",
+        "Edición de vídeo",
         "Piezas gráficas y cartelería",
         "Dirección de arte u otra cosa"
       ],

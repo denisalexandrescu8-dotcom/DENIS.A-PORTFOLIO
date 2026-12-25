@@ -134,7 +134,7 @@ export const SERVICE_CONTENT: Record<'motion' | 'identity' | 'editing', ServiceP
     },
   },
   editing: {
-    formIndex: 1,
+    formIndex: 2,
     cases: ['luxe-wear-launch', 'templum-social', 'tabletop-creator'],
     copy: {
       es: {
@@ -159,7 +159,7 @@ export const SERVICE_CONTENT: Record<'motion' | 'identity' | 'editing', ServiceP
           { q: '¿Puedes sacar clips de un vídeo largo?', a: 'Sí. Elijo los momentos que se sostienen solos, los paso a vertical y les pongo subtítulos. Así una grabación da para varias publicaciones.' },
           { q: '¿Te encargas del guion y la locución?', a: 'Puedo hacerlo. En los recorridos de Templum Real Estate escribí el guion y la voz en off formaba parte del encargo.' },
           { q: '¿Los subtítulos van incluidos?', a: 'En los vídeos para redes, sí, porque mucha gente los ve sin sonido. Van con la tipografía y los colores de tu marca.' },
-          { q: '¿Trabajas con agencias y productoras?', a: 'Sí, como refuerzo externo. Me adapto a vuestro manual y a vuestras fechas, y entrego los másters listos para publicar.' },
+          { q: '¿Trabajas con agencias y productoras?', a: 'Sí, como refuerzo externo. Me adapto a vuestro manual, acordamos las fechas antes de empezar y entrego los másters listos para publicar.' },
         ],
       },
       en: {
@@ -184,7 +184,7 @@ export const SERVICE_CONTENT: Record<'motion' | 'identity' | 'editing', ServiceP
           { q: 'Can you cut clips from a long video?', a: 'Yes. I pick the moments that work on their own, reframe them to vertical and add captions, so one recording gives you several posts.' },
           { q: 'Do you handle the script and voiceover?', a: 'I can. For the Templum Real Estate walkthroughs I wrote the script, and the voiceover was part of the job.' },
           { q: 'Are captions included?', a: 'For social videos, yes, because many people watch them on mute. They use your brand’s type and colors.' },
-          { q: 'Do you work with agencies and production companies?', a: 'Yes, as an extra pair of hands. I follow your guidelines and your dates, and deliver masters that are ready to publish.' },
+          { q: 'Do you work with agencies and production companies?', a: 'Yes, as an extra pair of hands. I follow your guidelines, we agree on dates before we start, and I deliver masters that are ready to publish.' },
         ],
       },
     },

@@ -24,7 +24,7 @@ export function ServicesTeaser({ onSelectService }: { onSelectService: (i: numbe
           {content.services.list.map((s, i) => (
             <motion.li key={s.id} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.4, delay: i * 0.05, ease }} className="border-b border-[var(--line)]">
-              <button type="button" onClick={() => onSelectService(Math.min(i, 3))}
+              <button type="button" onClick={() => onSelectService(i)}
                 className="group grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 py-5 sm:py-6 text-left cursor-pointer">
                 <span className="text-sm font-mono tabular-nums text-[var(--muted)]">0{i + 1}</span>
                 <span>
@@ -92,7 +92,7 @@ export function ServicesAndAbout({ onSelectService }: { onSelectService: (i: num
                     <span className="block text-lg sm:text-xl font-display font-semibold text-[var(--ink)] group-hover:underline underline-offset-4 decoration-1">{s.title.replace(/^\d+\.\s*/, '')}</span>
                     <span className="mt-1 block text-[14px] sm:text-[15px] font-light text-[var(--muted)]">{firstSentence(s.description)}</span>
                   </Link>
-                  <button type="button" onClick={() => onSelectService(Math.min(i, 3))} aria-label={`${ts.ask}: ${s.title.replace(/^\d+\.\s*/, '')}`}
+                  <button type="button" onClick={() => onSelectService(i)} aria-label={`${ts.ask}: ${s.title.replace(/^\d+\.\s*/, '')}`}
                     className="inline-flex items-center gap-1.5 text-sm font-display text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer">
                     <span className="hidden sm:inline">{ts.ask}</span> <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
                   </button>

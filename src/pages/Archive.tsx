@@ -7,6 +7,7 @@ import SEO from '../components/SEO';
 import { breadcrumbs } from '../lib/head';
 import { cardWebpSrcSet } from '../lib/utils';
 import { PROJECT_PREVIEWS } from '../lib/previews';
+import ConceptTeaser from '../components/ConceptTeaser';
 
 type FilterKey = 'all' | 'branding' | 'video-social';
 
@@ -173,6 +174,8 @@ export default function Archive() {
               </motion.article>
             ))}
           </div>
+
+          <ConceptTeaser />
         </div>
       </section>
     </>

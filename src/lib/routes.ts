@@ -13,6 +13,7 @@ const PAGES: Record<string, Record<Lang, string>> = {
   '/services/identity': { es: '/servicios/identidad-visual/', en: '/en/services/visual-identity/' },
   '/services/editing': { es: '/servicios/edicion-de-video/', en: '/en/services/video-editing/' },
   '/archive': { es: '/proyectos/', en: '/en/work/' },
+  '/concepts': { es: '/proyectos-conceptuales/', en: '/en/concept-projects/' },
   '/about': { es: '/sobre-mi/', en: '/en/about/' },
   '/privacy': { es: '/privacidad/', en: '/en/privacy/' },
   '/terms': { es: '/terminos/', en: '/en/terms/' },
@@ -22,6 +23,31 @@ const PAGES: Record<string, Record<Lang, string>> = {
 const PROJECTS = es.archive.projects.map((p) => ({ id: p.id, slug: p.slug }));
 for (const p of PROJECTS) {
   PAGES[`/project/${p.id}`] = { es: `/proyectos/${p.slug}/`, en: `/en/work/${p.slug}/` };
+}
+
+// Proyectos conceptuales: el id es también el slug en los dos idiomas. Los textos viven en content-conceptuales.ts.
+export const CONCEPT_IDS = [
+  'ultimo-faro',
+  'cueva-murcielaga',
+  'ferreteria-sinfin',
+  'germen',
+  'chaparron',
+  'la-hora-prestada',
+  'minutero-lento',
+  'via-estrecha',
+  'catorce-horas',
+  'entretanda',
+  'refugio-medianoche',
+  'canal-doce',
+  'cuerpo-electrico',
+  'la-erre',
+  'liga-enroque',
+  'runrun',
+  'cuatro-esquinas',
+  'conservas-nordesia',
+];
+for (const id of CONCEPT_IDS) {
+  PAGES[`/concept/${id}`] = { es: `/proyectos-conceptuales/${id}/`, en: `/en/concept-projects/${id}/` };
 }
 
 const slash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
@@ -64,4 +90,5 @@ export const PROJECT_SERVICE: Record<string, string> = {
 export const SERVICE_PAGES: Record<string, string> = {
   'brand-identity': '/services/identity',
   'video-editing': '/services/motion',
+  editing: '/services/editing',
 };

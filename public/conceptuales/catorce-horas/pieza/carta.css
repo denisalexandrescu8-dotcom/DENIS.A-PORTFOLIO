@@ -1,0 +1,68 @@
+@font-face{font-family:RS;src:url(fuentes/RobotoSerif.ttf);font-weight:100 900;font-stretch:50% 150%;font-display:block}
+@font-face{font-family:RS;font-style:italic;src:url(fuentes/RobotoSerif-Italic.ttf);font-weight:100 900;font-stretch:50% 150%;font-display:block}
+:root{--rem:#7A1230;--pue:#DDE5B6;--tin:#1A0A10;--H:560px;--izq:74px;--der:18px}
+*{box-sizing:border-box}
+html{background:var(--tin);-webkit-text-size-adjust:100%;scroll-padding:120px 0 45vh}
+body{margin:0;font:400 17px/1.45 RS,Georgia,serif;font-variation-settings:"opsz" 14,"wdth" 96;color:var(--pue)}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pue);outline-offset:4px}
+.oculto{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.saltar{position:absolute;left:12px;top:-60px;background:var(--pue);color:var(--tin);padding:10px 16px;z-index:9}.saltar:focus{top:12px}
+.panel{padding:30px 18px 34px}
+#logo{display:block;width:100%;max-width:430px;fill:var(--pue);overflow:visible}
+.lema{margin-top:26px;max-width:34em}
+.cocina{margin-top:34px}
+.resumen{font:400 25px/1.25 RS,Georgia,serif;font-variation-settings:"opsz" 26,"wdth" 92;text-wrap:balance}
+#ollas{margin-top:18px}
+#ollas a{display:flex;justify-content:space-between;gap:14px;align-items:baseline;min-height:44px;padding:9px 0;text-decoration:none}
+#ollas a:hover .n{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+#ollas .n{font-size:20px;line-height:1.2}#ollas .t{flex:none;font-size:16px;font-variant-numeric:lining-nums tabular-nums}
+#ollas .fuera{opacity:.78}
+/* la tira */
+#tira{position:relative;height:calc(var(--H)*14.04);background:var(--pue);color:var(--rem);overflow:hidden;outline-offset:-4px}
+.capa{position:absolute;inset:0}
+.capa.fuego{background:var(--rem);color:var(--pue)}
+.regla{position:absolute;left:0;top:0;height:100%;fill:currentColor;overflow:visible}
+.hilos{position:absolute;left:0;top:0;fill:none;stroke:currentColor;stroke-width:1}
+.h{position:absolute;left:34px;font-size:15px;line-height:1;transform:translateY(-50%);padding:5px 4px;margin-left:-4px;background:var(--pue);font-variant-numeric:lining-nums}
+.fuego .h{background:var(--rem)}
+.plato{position:absolute;left:var(--izq);right:var(--der);margin:0}
+.plato .f{color:var(--tin);font-size:16px;line-height:1.35;max-width:27em}
+.fuego .plato .f{color:var(--pue)}
+.plato .d{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:16px;line-height:1.35;font-weight:650;font-variant-numeric:lining-nums}
+.plato .d .e{font-size:19px;font-weight:700;white-space:nowrap}
+.plato .n{display:block;line-height:.98;text-wrap:balance;margin:.16em 0 0 -.03em;font-weight:inherit}
+.plato .n i{font-style:inherit;display:inline-block;width:0;height:0}
+.linea{position:absolute;left:0;right:0;height:0;pointer-events:none}
+.linea b{position:absolute;right:0;top:0;transform:translateY(calc(-100% + 1px));background:var(--rem);color:var(--pue);font-size:16px;line-height:1;padding:8px var(--der) 9px 14px;font-weight:600;font-variant-numeric:lining-nums}
+.linea.arriba b{transform:none}
+/* mando de la hora */
+.barra{position:sticky;bottom:0;z-index:5;background:var(--tin);display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:10px 18px calc(12px + env(safe-area-inset-bottom))}
+.barra label{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+#reloj{font-size:21px;font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+#hora{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab}
+#hora::-webkit-slider-runnable-track{height:18px;background:repeating-linear-gradient(90deg,var(--pue) 0 1.5px,transparent 1.5px calc((100% - 1.5px)/24))}
+#hora::-moz-range-track{height:18px;background:repeating-linear-gradient(90deg,var(--pue) 0 1.5px,transparent 1.5px calc((100% - 1.5px)/24))}
+#hora::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:40px;margin-top:-11px;background:var(--pue);border:3px solid var(--tin);box-shadow:0 0 0 1px var(--pue)}
+#hora::-moz-range-thumb{width:8px;height:34px;border-radius:0;background:var(--pue);border:3px solid var(--tin)}
+#ahora{font:600 16px RS,Georgia,serif;color:var(--tin);background:var(--pue);border:0;min-height:44px;padding:0 16px;cursor:pointer}
+#ahora[disabled]{background:none;color:var(--pue);cursor:default}
+.pie{padding:56px 18px 60px}.pie h2{font:400 27px/1.2 RS,Georgia,serif;font-variation-settings:"opsz" 28,"wdth" 92;max-width:15em;text-wrap:balance}.pie>p{margin-top:12px}
+#bebidas{margin-top:30px;display:grid;gap:30px 40px}
+#bebidas .m{font-size:46px;line-height:1;font-variant-numeric:lining-nums}#bebidas .m.fino{font-size:34px}
+#bebidas .n{display:flex;justify-content:space-between;font-weight:650;margin-top:8px}
+#casa{margin-top:44px!important}
+@media(min-width:900px){
+ :root{--H:640px;--izq:118px;--der:34px}
+ html{scroll-padding:40vh 0 40vh}
+ .hoja{display:grid;grid-template-columns:minmax(400px,1fr) minmax(0,760px);grid-template-areas:"p t" "b t" "z t" "f f";grid-template-rows:auto auto 1fr auto}
+ .panel{grid-area:p;padding:44px 48px 18px;position:sticky;top:0;max-width:640px}
+ .panel .cocina{margin-top:26px}#ollas{margin-top:10px}#ollas a{min-height:30px;padding:3px 0}#ollas .n{font-size:18px}
+ #tira{grid-area:t}
+ .barra{grid-area:b;top:auto;bottom:0;align-self:end;position:fixed;left:0;width:min(640px,calc(100vw - 760px));padding:12px 48px 26px}
+ .h{left:46px}
+ .pie{grid-area:f;min-height:100vh;align-content:center;padding:80px 48px 90px;background:var(--tin);position:relative;z-index:6}#bebidas{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:900px) and (max-height:820px){.lema{display:none}.panel{padding-top:32px}#ollas a{min-height:27px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

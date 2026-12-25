@@ -1,0 +1,109 @@
+@font-face{font-family:Literata;src:url(fuentes/Literata-VF.ttf);font-weight:200 900}
+@font-face{font-family:Literata;src:url(fuentes/Literata-Italic-VF.ttf);font-weight:200 900;font-style:italic}
+@font-face{font-family:Schibsted;src:url(fuentes/SchibstedGrotesk-VF.ttf);font-weight:400 900}
+:root{--noche:#0B1026;--crema:#FFF4E2;--barra:60px;--vh:100vh;--margen:clamp(20px,7vw,112px);--canal:clamp(58px,8vw,132px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--noche);-webkit-text-size-adjust:100%}
+body{font:400 20px/1.5 Literata,Georgia,serif;color:var(--crema);font-optical-sizing:auto;overflow-x:hidden}
+.d,button,select,.eje{font-family:Schibsted,Arial,sans-serif}
+h1,h2{font-weight:400;letter-spacing:-.022em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(38px,5.2vw,80px)}
+p{text-wrap:pretty}
+.salta{position:fixed;left:8px;top:-60px;background:var(--crema);color:var(--noche);padding:10px 16px;z-index:9}.salta:focus{top:8px}
+:focus-visible{outline:3px solid var(--foco,var(--crema));outline-offset:3px}
+#lienzo{position:fixed;left:0;top:0;width:100%;height:calc(var(--vh) - var(--barra));display:block}
+#rastro{position:fixed;left:0;top:0;width:100%;height:calc(var(--vh) - var(--barra));pointer-events:none;transition:opacity .4s}
+#rastro path{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:2 5;stroke-linecap:round}
+main{position:relative}
+.tono{color:var(--t,var(--crema));transition:color .45s}
+/* vistas del año entero: contenido colocado por hora de reloj */
+.año{position:relative}.fija{position:sticky;top:0;height:calc(var(--vh) - var(--barra));overflow:hidden}
+#portada{height:var(--vh)}
+.eh{position:absolute;left:10px;font-size:13px;line-height:1;transform:translateY(-50%)}
+.em{position:absolute;bottom:9px;font-size:13px;line-height:1}
+.cabeza{position:absolute;left:0;right:0;top:14px;padding:0 var(--margen);display:flex;justify-content:space-between;align-items:baseline;font-size:17px}
+.cabeza a{color:inherit;text-underline-offset:4px;font-size:15px}
+.cabeza b{font-weight:500;font-style:italic;font-size:19px}
+h1{position:absolute;left:var(--margen);right:14px;top:42px;font-size:min(9.2vw,14.2vh);letter-spacing:-.035em;line-height:.9}
+.centro{position:absolute;left:var(--margen);right:var(--margen);transform:translateY(-50%)}
+.frase{font-size:clamp(20px,2.1vw,32px);line-height:1.25}
+.frase select{font:600 1em/1.2 Schibsted;letter-spacing:-.01em;color:inherit;background:none;border:0;border-bottom:2px solid currentColor;border-radius:0;padding:0 .9em 0 0;appearance:none;cursor:pointer;max-width:100%;
+ background:linear-gradient(45deg,transparent 50%,currentColor 50%) right .34em top .62em/.3em .3em no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) right .06em top .62em/.3em .3em no-repeat}
+.frase option{color:#0B1026;background:#fff}
+.tres{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:clamp(14px,5vw,84px)}
+.tres button,.tres div{all:unset;font-family:Schibsted;cursor:pointer;display:block;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.tres div{cursor:default}
+@media(min-width:721px){#tresA,#tresB{grid-template-columns:repeat(3,calc(min(8.6vw,13.4vh)*2.26))}} /* junio cae debajo de enero */
+.tres button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.tres strong{display:block;font-weight:500;font-size:min(8.6vw,13.4vh);line-height:.98;letter-spacing:-.055em}
+.tres span{font-size:clamp(13px,1.25vw,18px);line-height:1.25;display:inline-block;padding-bottom:2px;border-bottom:3px solid transparent}
+.tres [aria-pressed=true] span,.tres .on span{border-color:currentColor;font-weight:600}
+.menor strong{font-size:min(3.2vw,5vh);letter-spacing:-.04em}
+.tres{margin-top:.12em}
+.solo-estrecho{display:none}
+.nota1{position:absolute;left:var(--margen);width:calc(23.5vw - var(--margen) + 0px);font-size:16px;line-height:1.35;transform:translateY(-100%)}
+/* la tira ampliada: cada cosa a su hora */
+.tira{position:relative}
+.eje{position:absolute;left:12px;font-size:14px;line-height:1;transform:translateY(-50%)}
+.pon{position:absolute;left:var(--canal);right:var(--margen)}
+.pon p{max-width:31em}.pon p+p{margin-top:.6em}
+.pon h2+p{margin-top:.55em}
+.linea{position:absolute;left:calc(var(--canal) - 8px);right:0;height:0;border-top:2px solid var(--t);transition:border-color .45s,top .7s cubic-bezier(.5,0,.1,1)}
+.hora{font-family:Schibsted;font-weight:500;letter-spacing:-.06em;line-height:.8;padding-top:.04em;font-size:min(calc(var(--ph)*.72),28vw);display:block;margin-left:-.04em}
+.pon.mv,.mv{transition:top .7s cubic-bezier(.5,0,.1,1),bottom .7s cubic-bezier(.5,0,.1,1),color .45s}
+.chica{font-family:Schibsted;font-weight:600}
+.unahora{position:absolute;right:var(--margen);width:0;border-right:2px solid var(--t);color:var(--t);transition:color .45s,border-color .45s}
+.unahora::before,.unahora::after{content:"";position:absolute;right:-7px;width:12px;border-top:2px solid var(--t)}.unahora::after{bottom:0}
+.unahora span{position:absolute;right:14px;top:var(--lb,50%);transform:translateY(-50%);font:500 17px/1.1 Schibsted;white-space:nowrap}
+.corto{padding-right:84px}
+.sumas{list-style:none;padding:0;margin-top:.5em;font-size:.95em;line-height:1.35}
+.sumas li{display:grid;grid-template-columns:3.1em 1fr}.sumas b{font-family:Schibsted;font-weight:600}
+blockquote{font-style:italic;margin:.5em 0;font-size:1.25em;line-height:1.3;max-width:24em}
+.falla{position:absolute;font-size:clamp(15px,1.3vw,19px);line-height:1.25;width:min(36vw,250px)}
+.falla b{font-family:Schibsted;font-weight:600;display:block}
+/* mando de la hora */
+#mando{position:absolute;left:0;right:0;height:44px;margin-top:-22px;cursor:ns-resize;touch-action:none;background:none;border:0;padding:0;z-index:2}
+#mando svg{position:absolute;left:0;top:20px;width:100%;height:4px;overflow:visible}
+#mando i{position:absolute;right:var(--margen);top:0;height:44px;min-width:92px;background:var(--crema);color:var(--noche);font:600 21px/44px Schibsted;text-align:center;border-radius:16px;corner-shape:squircle;box-shadow:0 0 0 2px var(--noche)}
+/* dieciséis tiras */
+#ciudades{position:relative;height:calc(var(--vh) - var(--barra));display:flex;overflow:hidden;background:var(--noche)}
+#ciudades button{all:unset;position:relative;flex:1;min-width:0;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#ciudades button::before{content:"";position:absolute;left:0;right:0;top:-34%;height:168%;background:var(--g);transform:translateY(var(--dy,0));transition:transform .8s cubic-bezier(.5,0,.1,1);transition-delay:var(--r)}
+#ciudades button+button{box-shadow:-1px 0 0 rgb(11 16 38/.14)}
+#ciudades span{position:absolute;left:50%;writing-mode:vertical-rl;transform:rotate(180deg) translateX(50%);white-space:nowrap;font:500 clamp(14px,1.35vw,20px)/1 Schibsted;top:14px;color:var(--crema)}
+#ciudades em{position:absolute;left:0;right:0;text-align:center;font:600 clamp(11px,1.45vw,21px)/1 Schibsted;letter-spacing:-.03em;color:var(--noche);transition:top .8s cubic-bezier(.5,0,.1,1);transition-delay:var(--r)}
+#ciudades button[aria-pressed=true] span{font-weight:700;background:var(--crema);color:var(--noche);padding:12px 5px;top:0}
+#ciudades button:focus-visible::after{content:"";position:absolute;inset:3px;outline:3px solid var(--noche);box-shadow:0 0 0 3px var(--crema)}
+#ciudades .pie{position:absolute;left:var(--margen);right:var(--margen);bottom:4.5%;color:var(--noche);pointer-events:none}
+#ciudades .pie p{max-width:34em;margin-top:.5em}
+#metodo{position:relative;background:var(--noche);padding:clamp(80px,12vh,150px) var(--margen) calc(var(--barra) + 70px)}
+#metodo .col{max-width:35em}#metodo h2{margin-bottom:.6em}#metodo p{margin-top:.9em}
+#metodo .url{font:400 15px/1.4 Schibsted;overflow-wrap:anywhere}
+details{margin-top:1.6em}summary{font:600 18px/1.4 Schibsted;cursor:pointer}
+.rueda{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;font:400 16px/1.3 Schibsted;font-feature-settings:"tnum";min-width:560px}
+th,td{text-align:left;padding:6px 18px 6px 0;font-weight:400}thead th{font-weight:600;vertical-align:bottom}
+/* barra */
+#barra{position:fixed;left:0;right:0;bottom:0;height:var(--barra);background:var(--noche);color:var(--crema);display:flex;align-items:stretch;justify-content:space-between;padding:0 var(--margen);z-index:5;font:500 17px/1 Schibsted}
+#barra label{display:flex;align-items:center}
+#barra select{font:600 17px/1 Schibsted;color:inherit;background:none;border:0;height:100%;padding:0 22px 0 0;appearance:none;cursor:pointer;max-width:100%;
+ background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 6px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) right 0 center/6px 6px no-repeat}
+#barra option{color:#0B1026;background:#fff}
+#barra fieldset{border:0;padding:0;display:flex;min-width:0}
+#barra fieldset label{padding:0 20px;cursor:pointer;white-space:nowrap}
+#barra input{position:absolute;opacity:0;width:1px;height:1px}
+#barra fieldset label:has(:checked){background:var(--crema);color:var(--noche)}
+#barra fieldset label:has(:focus-visible){outline:3px solid var(--crema);outline-offset:-6px}
+#barra fieldset label:has(:checked:focus-visible){outline-color:var(--noche)}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:720px){
+ :root{--barra:78px}body{font-size:18px;line-height:1.42}
+ #barra{flex-direction:column;padding:0}#barra>label{height:34px;padding:0 var(--margen)}#barra fieldset{flex:1}#barra fieldset label{flex:1;justify-content:center;padding:0 4px;font-size:15px}
+ .solo-ancho{display:none}.solo-estrecho{display:block}.cabeza{top:10px}h1{top:38px;font-size:min(17.2vw,7.4vh)}
+ .cabeza b{font-size:17px}.cabeza a{font-size:14px}.eh{left:6px;font-size:11px}.em{font-size:11px}
+ .tres{column-gap:0;grid-template-columns:repeat(3,1fr)}.tres strong{font-size:min(11.6vw,50px)}.menor strong{font-size:27px}.tres span{line-height:1.15}
+ .eje{left:10px;font-size:13px} .centro{left:50px;right:14px}#mando i{right:14px}.unahora{right:16px}
+}
+@media(max-width:379px){.tres span{font-size:12px;letter-spacing:-.02em}#barra fieldset label{font-size:14px}}
+@media(min-width:721px) and (max-width:1080px){.nota1{display:none}}
+@media(max-width:720px) and (max-height:720px){h1{top:33px;font-size:41px}.tres strong{font-size:38px}.menor strong{font-size:23px}.frase{font-size:17px}.año h2,.pie h2{font-size:29px}#ciudades .pie p{font-size:15px;line-height:1.36}.año .centro p:not(.frase){font-size:15px!important;line-height:1.36}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;transition-delay:0s!important}}
