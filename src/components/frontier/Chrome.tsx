@@ -57,8 +57,11 @@ export function Header() {
       </div>
       <div data-quiet className="relative flex items-center justify-between h-16 px-4 lg:px-6">
         <Link to="/" className="flex items-center gap-3">
-          <span className="sq -mt-9 flex h-[58px] w-9 items-end justify-center rounded-b-md bg-[var(--blue)] pb-2 text-white text-[11px] font-semibold">
-            DA
+          <span className="sq -mt-9 flex h-[58px] w-9 items-end justify-center rounded-b-md bg-[var(--blue)] pb-2">
+            <svg viewBox="250 240 520 520" className="h-[19px] w-[19px]" aria-hidden="true">
+              <path fill="#fff" d="M250 240H510A260 260 0 0 1 510 760H250Z" />
+              <path fill="var(--blue)" d="M405 375V625L622 500Z" />
+            </svg>
           </span>
           <span className="text-[19px] font-semibold tracking-[-0.03em]">DENIS.A</span>
           <span className="hidden sm:block border-l border-[var(--line)] pl-3 text-[11px] leading-[1.15] text-[var(--muted)] whitespace-pre-line max-w-[120px]">
