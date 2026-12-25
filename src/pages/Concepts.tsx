@@ -29,8 +29,8 @@ export default function Concepts() {
           <h1 className="text-4xl md:text-6xl font-display font-semibold mb-4 text-[var(--ink)]">{title}</h1>
           <p className="text-[var(--muted)] text-base sm:text-lg font-light max-w-2xl leading-relaxed">
             {es
-              ? 'Aquí los clientes no existen. Son encargos inventados para hacer cosas que casi nadie pide, llevados hasta el final como si fueran de verdad.'
-              : 'The clients here do not exist. These are made-up briefs for things hardly anyone asks for, taken all the way as if they were real.'}
+              ? 'Aquí los clientes no existen. Son encargos inventados y llevados hasta el final, con troqueles, planos de montaje, hojas técnicas y prototipos que funcionan.'
+              : 'The clients here do not exist. These are made-up briefs taken all the way, with die lines, installation plans, technical sheets and working prototypes.'}
           </p>
 
           {GRUPOS.map((g) => (

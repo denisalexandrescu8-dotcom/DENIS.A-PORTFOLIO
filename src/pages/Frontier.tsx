@@ -93,43 +93,103 @@ const CANVAS_H = ROWS * 430;
 
 type Cell = { p: CanvasItem; x: number; y: number; w: number; video?: string };
 
-// Un trabajo para cliente cada tres tarjetas, para que se repartan por toda la cuadrícula.
-function mixConcepts(clients: Project[], es: boolean): CanvasItem[] {
+// El mapa enseña 20 proyectos: los 6 primeros de LEAD siempre, y 14 que rotan en cada visita.
+const FIXED = 6;
+const ROTATING = 14;
+const SEEN_KEY = 'hero-vistos';
+// Vive en memoria: al volver de un proyecto sale el mismo mapa; al recargar o volver otro día, otro.
+let visitPick: string[] | null = null;
+
+// Primero lo que esta persona no ha visto (al azar); después, lo que vio hace más tiempo.
+function pickRotating(ids: string[]): string[] {
+  if (typeof window === 'undefined') return ids.slice(0, ROTATING);
+  if (visitPick) return visitPick;
+  let seen: string[] = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(SEEN_KEY) ?? '[]');
+    if (Array.isArray(saved)) seen = saved.filter((id) => ids.includes(id));
+  } catch { /* sin almacenamiento: sale al azar */ }
+  const fresh = ids.filter((id) => !seen.includes(id));
+  for (let i = fresh.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fresh[i], fresh[j]] = [fresh[j], fresh[i]];
+  }
+  visitPick = [...fresh, ...seen].slice(0, ROTATING);
+  try {
+    localStorage.setItem(SEEN_KEY, JSON.stringify([...seen.filter((id) => !visitPick!.includes(id)), ...visitPick]));
+  } catch { /* modo privado */ }
+  return visitPick;
+}
+
+// Los fijos van primero en la lista; los rotativos, detrás.
+function heroItems(clients: Project[], es: boolean): CanvasItem[] {
+  const own: CanvasItem[] = clients.map((p) => ({ ...p, preview: PROJECT_PREVIEWS[p.id] }));
   const concepts: CanvasItem[] = CONCEPT_INDEX.map((c) => ({
     id: c.id, project: c.name, category: es ? c.category.es : c.category.en,
     client: es ? 'Proyecto conceptual' : 'Concept project', year: '', concept: true,
     image: `/conceptuales/${c.id}/portada-800.webp`,
     preview: c.preview && `/conceptuales/${c.id}/avance.mp4`,
   }));
-  const out: CanvasItem[] = [];
-  const own: CanvasItem[] = clients.map((p) => ({ ...p, preview: PROJECT_PREVIEWS[p.id] }));
-  while (own.length || concepts.length) out.push(...own.splice(0, 1), ...concepts.splice(0, 2));
-  return out;
+  const pool = [...own.slice(FIXED), ...concepts];
+  const byId = new Map(pool.map((p) => [p.id, p]));
+  return [...own.slice(0, FIXED), ...pickRotating(pool.map((p) => p.id)).map((id) => byId.get(id)!)];
 }
 
-function useCanvasLayout(projects: CanvasItem[]) {
+type Slot = { x: number; y: number; w: number };
+// Jittered grid: scattered but never overlapping. The plane repeats in every direction.
+const SLOTS: Slot[] = (() => {
+  const cellW = CANVAS_W / COLS, cellH = CANVAS_H / ROWS;
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  const slots: Slot[] = [];
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      if (rnd() < 0.12) continue;
+      const w = 210 + Math.round(rnd() * 150);
+      slots.push({ w, x: c * cellW + rnd() * (cellW - w - 40) + 20, y: r * cellH + rnd() * (cellH - w * 0.75 - 60) + 40 });
+    }
+  }
+  return slots;
+})();
+
+// Margen por el que las tarjetas salen de pantalla antes de dar la vuelta.
+const WRAP = 400;
+// Veces que se repite el plano a lo ancho y a lo alto: 1 × 1 salvo en pantallas enormes.
+const planeRepeat = (el: HTMLElement) => {
+  const z = el.clientWidth < 640 ? 0.6 : 1;
+  return {
+    nx: Math.max(1, Math.ceil((el.clientWidth / z + WRAP) / CANVAS_W)),
+    ny: Math.max(1, Math.ceil((el.clientHeight / z + WRAP) / CANVAS_H)),
+  };
+};
+// Zona que se ve al entrar, por encima del titular.
+const ENTRY = { x: 1600, y: 700 };
+
+function useCanvasLayout(projects: CanvasItem[], nx: number, ny: number) {
   return useMemo(() => {
-    // Jittered grid: scattered but never overlapping. The plane repeats in every direction.
-    const cols = COLS, rows = ROWS;
-    const cellW = CANVAS_W / cols, cellH = CANVAS_H / rows;
-    let seed = 7;
-    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-    const cards: Cell[] = [];
-    const used = new Set<string>();
-    let k = 0;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        if (rnd() < 0.12) continue;
-        const p = projects[k++ % projects.length];
-        const w = 210 + Math.round(rnd() * 150);
-        const x = c * cellW + rnd() * (cellW - w - 40) + 20;
-        const y = r * cellH + rnd() * (cellH - w * 0.75 - 60) + 40;
-        cards.push({ p, x, y, w, video: !used.has(p.id) ? p.preview : undefined });
-        used.add(p.id);
-      }
+    const planeW = CANVAS_W * nx, planeH = CANVAS_H * ny;
+    // Distancia en pantallas (más anchas que altas), contando que el plano da la vuelta.
+    const distance = (a: { x: number; y: number }, b: { x: number; y: number }) => {
+      const dx = Math.abs(a.x - b.x), dy = Math.abs(a.y - b.y);
+      return Math.hypot(Math.min(dx, planeW - dx) / 16, Math.min(dy, planeH - dy) / 9);
+    };
+    const slots: Slot[] = [];
+    for (let r = 0; r < ny; r++) for (let c = 0; c < nx; c++) {
+      for (const slot of SLOTS) slots.push({ ...slot, x: slot.x + c * CANVAS_W, y: slot.y + r * CANVAS_H });
+    }
+    slots.sort((a, b) => distance(a, ENTRY) - distance(b, ENTRY));
+    const cards: Cell[] = projects.slice(0, slots.length).map((p, i) => ({ ...slots[i], p, video: p.preview }));
+    // Los huecos que sobran repiten proyecto, lo más lejos posible de sus otras copias y sin vídeo.
+    let pending: CanvasItem[] = [];
+    for (const slot of slots.slice(cards.length)) {
+      if (!pending.length) pending = [...projects];
+      const gap = (p: CanvasItem) => Math.min(...cards.filter((c) => c.p.id === p.id).map((c) => distance(c, slot)));
+      const far = pending.reduce((best, p) => (gap(p) > gap(best) ? p : best));
+      pending.splice(pending.indexOf(far), 1);
+      cards.push({ ...slot, p: far });
     }
     return cards;
-  }, [projects]);
+  }, [projects, nx, ny]);
 }
 
 // Pieces inside each cover (in % of the image), framed on hover.
@@ -190,14 +250,29 @@ const FloatingCard = memo(function FloatingCard({ c, i, onHover }: { c: Cell; i:
 function Hero({ projects, ready }: { projects: Project[]; ready: boolean }) {
   const { content, language } = useLanguage();
   const t = content.frontier;
-  const cards = useCanvasLayout(useMemo(() => mixConcepts(lead(projects), language === 'es'), [projects, language]));
+  const [{ nx, ny }, setRepeat] = useState({ nx: 1, ny: 1 });
+  const cards = useCanvasLayout(useMemo(() => heroItems(lead(projects), language === 'es'), [projects, language]), nx, ny);
   const stage = useRef<HTMLDivElement>(null);
   const plane = useRef<HTMLDivElement>(null);
   const tip = useRef<HTMLDivElement>(null);
   const hovered = useRef<number | null>(null);
   const [tipCard, setTipCard] = useState<number | null>(null);
   const [dragging, setDragging] = useState(false);
-  const st = useRef({ ox: 0, oy: 0, vx: 0, vy: 0, fx: 0, fy: 0, speed: 16, down: false, lx: 0, ly: 0, lt: 0, moved: 0, mx: -1, my: -1 });
+  const st = useRef({ ox: -CANVAS_W * 0.32, oy: -CANVAS_H * 0.18, vx: 0, vy: 0, fx: 0, fy: 0, speed: 16, down: false, lx: 0, ly: 0, lt: 0, moved: 0, mx: -1, my: -1 });
+
+  // El plano crece si la ventana es más grande que él, para que nunca queden huecos.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const measure = () => {
+      const next = planeRepeat(el);
+      setRepeat((now) => (now.nx === next.nx && now.ny === next.ny ? now : next));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => { world.hero = stage.current; return () => { world.hero = null; }; }, []);
 
@@ -208,7 +283,7 @@ function Hero({ projects, ready }: { projects: Project[]; ready: boolean }) {
     const still = reduceMotion();
     const phone = el.clientWidth < 640;
     const z = phone ? 0.6 : 1;
-    s.ox = -CANVAS_W * 0.32; s.oy = -CANVAS_H * 0.18;
+    const planeW = CANVAS_W * nx, planeH = CANVAS_H * ny;
     let raf = 0, last = performance.now();
     const mod = (v: number, m: number) => ((v % m) + m) % m;
     const nodes = () => [...(plane.current?.querySelectorAll<HTMLElement>('[data-card-i]') ?? [])];
@@ -232,8 +307,8 @@ function Hero({ projects, ready }: { projects: Project[]; ready: boolean }) {
       for (const n of els) {
         const c = cards[Number(n.dataset.cardI)];
         // Wrap every card around the plane so the canvas never ends.
-        const x = mod(c.x + s.ox + 400, CANVAS_W) - 400;
-        const y = mod(c.y + s.oy + 400, CANVAS_H) - 400;
+        const x = mod(c.x + s.ox + WRAP, planeW) - WRAP;
+        const y = mod(c.y + s.oy + WRAP, planeH) - WRAP;
         const visible = x > -c.w - 40 && x < W + 40 && y > -c.w && y < H + 40;
         n.style.transform = `translate3d(${x * z}px, ${y * z}px, 0) scale(${z})`;
         n.style.visibility = visible ? 'visible' : 'hidden';
@@ -243,7 +318,16 @@ function Hero({ projects, ready }: { projects: Project[]; ready: boolean }) {
       }
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+    // Colocadas desde el primer momento, para que nunca se vean apiladas en la esquina.
+    tick(last);
+    // Fuera de pantalla el mapa se para; al volver sigue donde estaba.
+    const io = new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf);
+      if (!e.isIntersecting) return;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    });
+    io.observe(el);
 
     const down = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return; // touch scrolls the page
@@ -276,13 +360,14 @@ function Hero({ projects, ready }: { projects: Project[]; ready: boolean }) {
     window.addEventListener('pointerup', up);
     el.addEventListener('pointerleave', leave);
     return () => {
+      io.disconnect();
       cancelAnimationFrame(raf);
       el.removeEventListener('pointerdown', down);
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
       el.removeEventListener('pointerleave', leave);
     };
-  }, [cards]);
+  }, [cards, ready, nx, ny]);
 
   const onHover = useCallback((i: number | null) => { hovered.current = i; setTipCard(i); }, []);
   const hc = tipCard !== null ? cards[tipCard] : null;

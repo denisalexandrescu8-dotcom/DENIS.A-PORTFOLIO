@@ -14,6 +14,8 @@ export interface Conceptual {
   note: T;
   idea: T;
   text: { es: string[]; en: string[] };
+  /** Qué se entregó, en una línea */
+  includes: T;
   /** Qué hacer con la pieza interactiva */
   play?: T;
   /** El vídeo existe en public/conceptuales/<id>/video.mp4 (y -av1) */
@@ -40,6 +42,7 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
       en: ['You play with a single gesture: moving the light. Ships sail on while you light them and lose their way when you leave them in the dark. First comes one, then two at once, then the fog. Halfway through the night the lamp stops and you have to find the crank inside the lighthouse.', 'The waltz starts with a lone double bass and fills up with every ship that makes it in. If one is lost, the music drops out for a moment and the logbook keeps the gap.'],
     },
     play: { es: 'Mueve la luz. Una noche dura unos dos minutos y medio.', en: 'Move the light. A night lasts about two and a half minutes.' },
+    includes: { es: 'Diseño de juego, dibujo píxel, guion, programación, sonido y tráiler.', en: 'Game design, pixel art, writing, programming, sound and trailer.' },
     images: [['01', 'Dos barcos y una sola luz', 'Two ships, one light'], ['02', 'Barcos, objetos y personajes', 'Ships, objects and characters'], ['03', 'La radio, a mitad de noche', 'The radio, halfway through the night'], ['04', 'En el móvil', 'On a phone'], ['05', 'El amanecer', 'Sunrise']],
   },
   {
@@ -48,10 +51,11 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
     note: { es: 'La cueva y su centro de visitantes no existen. Los datos sobre murciélagos son reales.', en: 'The cave and its visitor centre do not exist. The facts about bats are real.' },
     idea: { es: 'Nadie explica cómo ve un murciélago. Tocas la pared, el eco dibuja la roca y ya lo has hecho tú.', en: 'Nobody explains how a bat sees. You touch the wall, the echo draws the rock, and you have just done it yourself.' },
     text: {
-      es: ['No hay instrucciones. Quien toca la pared suelta un chasquido, y desde ese punto sale una esfera que va encendiendo la roca. Lo cercano se ve blanco y suena agudo. Lo lejano llega más tarde, granate y grave. El sonido va doce veces más lento que en la realidad para que dé tiempo a oír cada eco.', 'Si toca un colegio entero, la cueva se enciende a la vez y no hay quien la entienda. Cuando todos se callan, salen los murciélagos y la dibujan ellos. También se puede recorrer solo de oído, y la sala tiene una mesa a la altura de una silla de ruedas y un banco que vibra.'],
-      en: ['There are no instructions. Touch the wall and it clicks, and from that point a sphere spreads out and lights up the rock. What is close looks white and sounds high. What is far arrives later, dark red and low. Sound moves twelve times slower than in real life so you have time to hear each echo.', 'If a whole school touches it, the cave lights up at once and nobody can make sense of it. When everyone goes quiet, the bats come out and draw it themselves. You can also explore it by ear alone, and the room has a table at wheelchair height and a bench that vibrates.'],
+      es: ['No hay instrucciones. Quien toca la pared suelta un chasquido, y desde ese punto sale una esfera que va encendiendo la roca. Lo cercano se ve blanco y suena agudo. Lo lejano llega más tarde, granate y grave. El sonido va doce veces más lento que en la realidad para que dé tiempo a oír cada eco.', 'Si un colegio entero toca la pared a la vez, la cueva se enciende entera y no hay quien la entienda. Cuando todos se callan, salen los murciélagos y la dibujan ellos. También se puede recorrer solo de oído, y la sala tiene una mesa a la altura de una silla de ruedas y un banco que vibra.'],
+      en: ['There are no instructions. Touch the wall and it clicks, and from that point a sphere spreads out and lights up the rock. What is close looks white and sounds high. What is far arrives later, dark red and low. Sound moves twelve times slower than in real life so you have time to hear each echo.', 'If a whole school touches the wall at once, the entire cave lights up and nobody can make sense of it. When everyone goes quiet, the bats come out and draw it themselves. You can also explore it by ear alone, and the room has a table at wheelchair height and a bench that vibrates.'],
     },
     play: { es: 'Toca la oscuridad y espera al eco. Mejor con auriculares.', en: 'Touch the dark and wait for the echo. Better with headphones.' },
+    includes: { es: 'Experiencia interactiva, sonido, diseño del espacio y material para clase.', en: 'Interactive experience, sound, space design and classroom material.' },
     images: [['01', 'El eco llega al fondo', 'The echo reaches the back'], ['02', 'La sala', 'The room'], ['03', 'La cueva junto al agua', 'The cave by the water'], ['04', 'En el móvil', 'On a phone'], ['05', 'Plano de montaje', 'Installation plan']],
   },
   {
@@ -64,6 +68,7 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
       en: ['Hardly anyone walks into a hardware shop knowing the name of what they need. They ask for the thing that holds the picture, the rubber bit on the chair leg or that thing that spins. So the drawers are sorted by verbs: turn, hang, cover, join, cut, measure, seal and move.', 'The search is the wall itself. Type whatever comes to mind and a drawer opens, with the real name inside for next time. You can also draw it, and the closest matches light up. It does not always get it first time, so it shows you several.'],
     },
     play: { es: 'Escribe "lo que sujeta el cuadro" o pulsa Dibújalo y haz unas tijeras.', en: 'Press Dibújalo and sketch a pair of scissors.' },
+    includes: { es: '96 iconos, identidad, etiquetas, bolsa, papel y buscador interactivo.', en: '96 icons, identity, labels, bag, wrapping paper and interactive search.' },
     images: [['01', 'El buscador, con texto y con dibujo', 'Search by text or by drawing'], ['02', 'El mismo icono, para el cajón y en pequeño', 'The same icon, for the drawer and at small size'], ['03', 'La pared de cajones', 'The wall of drawers'], ['04', 'Etiquetas', 'Labels'], ['05', 'Bolsa y papel de envolver', 'Bag and wrapping paper']],
   },
   {
@@ -75,7 +80,8 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
       es: ['Un banco de semillas guarda miles de sobres iguales con un código. En Germen cada sobre lleva un dibujo que sale de su nombre. La primera letra elige la planta: con la C crece una calabaza, con la G un girasol. Después cada consonante pone una hoja, la A saca una rama, la O un fruto y la U una flor.', 'Todo va a dos tintas, con el registro un poco movido, y cuando el dibujo se imprime muy pequeño la planta pierde detalle para que se siga entendiendo. En el carné de préstamo, cada persona lleva la planta de su nombre.'],
       en: ['A seed bank stores thousands of identical packets with a code on them. At Germen every packet carries a drawing that comes from its name. The first letter picks the plant: C grows a pumpkin, G a sunflower. After that each consonant adds a leaf, A sprouts a branch, O a fruit and U a flower.', 'Everything prints in two inks, slightly out of register, and when the drawing gets very small the plant drops detail so it still reads. On the lending card, each person carries the plant of their own name.'],
     },
-    play: { es: 'Escribe tu nombre. La planta que salga será siempre la tuya.', en: 'Type your name. The plant you get will always be yours.' },
+    play: { es: 'Escribe tu nombre. La planta que salga será siempre la tuya, y te la puedes descargar.', en: 'Type your name. The plant you get will always be yours, and you can download it.' },
+    includes: { es: 'Identidad, herramienta web, papelería, cartel, animación y sonido.', en: 'Identity, web tool, stationery, poster, animation and sound.' },
     images: [['01', 'Sobres de semillas', 'Seed packets'], ['02', 'Cartel de variedades', 'Poster of varieties'], ['03', 'La herramienta', 'The tool'], ['04', 'Papelería y carnés', 'Stationery and lending cards'], ['05', 'Gigantona, letra a letra', 'Gigantona, letter by letter']],
   },
   {
@@ -88,6 +94,7 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
       en: ['Under a dry sky it reads "Hasta que llueve, nadie coge un paraguas aquí al lado" (until it rains, nobody takes an umbrella from right here). When the rain starts, the ink runs down the paper and takes half the sentence with it. No water falls under the drawn umbrella, so what stays is "coge un paraguas aquí al lado": take an umbrella from right here. They hang just to the right.', 'The ink is simulated with water, pigment and paper: each drop wets a spot and the colour gathers at the edge as it dries. There are four posters, one for each sky. In the sun, the canopy gives shade for a nap. In a storm, the wind knocks the sentence over.'],
     },
     play: { es: 'Cambia el tiempo y mira qué frase queda en pie.', en: 'Change the weather and see which words survive.' },
+    includes: { es: 'Cuatro carteles, simulador de lluvia, soporte para paraguas, animación y sonido.', en: 'Four posters, rain simulator, umbrella stand, animation and sound.' },
     images: [['01', 'Un cartel para cada cielo', 'One poster for each sky'], ['02', 'La tinta, de cerca', 'The ink, up close'], ['03', 'El soporte de los paraguas', 'The umbrella stand'], ['04', 'El simulador', 'The simulator'], ['05', 'Se cuelgan del mango', 'They hang by the handle']],
   },
   {
@@ -100,6 +107,7 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
       en: ['Twice a year people argue about changing the clocks, and hardly anyone knows what it would mean where they live. Here you pick a Spanish city and see when the sun would rise with the current system, always on winter time and always on summer time.', 'It all comes from a single image. Each strip is a day, each height is an hour and each colour is how high the sun is at that minute. The two cuts in the tapestry are the clock changes in March and October. It does not recommend any option.'],
     },
     play: { es: 'Elige tu ciudad y cambia de horario.', en: 'Pick a city and switch the time system.' },
+    includes: { es: 'Cálculo y diseño de datos, texto, web, vídeo y gráficas para redes.', en: 'Data calculation and design, writing, website, video and social charts.' },
     images: [['01', 'La primera pantalla', 'The first screen'], ['02', 'Un amanecer, minuto a minuto', 'One sunrise, minute by minute'], ['03', 'La misma mañana en cada ciudad', 'The same morning in each city'], ['04', 'En el móvil', 'On a phone'], ['05', 'Gráficas para redes', 'Charts for social media']],
   },
   {
@@ -108,10 +116,11 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
     note: { es: 'La marca y el reloj son inventados. Las esferas dan la hora de verdad.', en: 'The brand and the watch are made up. The faces do tell the time.' },
     idea: { es: 'Seis preguntas en lugar de seis estilos.', en: 'Six questions instead of six styles.' },
     text: {
-      es: ['Miras el reloj para saber la hora y acabas viendo los pasos, dos correos y un anillo a medio cerrar. Minutero Lento es para quien se lo quitó por eso. Lo que cambia es la pregunta: cuánto queda de luz, si es pronto o es tarde, cuánto falta para la hora en punto o qué hora es para alguien que vive lejos.', 'Cada una se lee a su manera. Las cifras se echan hacia atrás si vas con tiempo y hacia delante si llegas tarde. La próxima hora es un número roto que va encajando. Y la última esfera pone "casi las siete y cuarto", como lo diría una persona.'],
-      en: ['You check your watch for the time and end up looking at your steps, two emails and a half-closed ring. Minutero Lento is for people who took theirs off because of that. What changes is the question: how much daylight is left, whether it is early or late, how long until the hour, or what time it is for someone far away.', 'Each one reads in its own way. The digits lean back if you have time to spare and forward if you are running late. The next hour is a broken number slowly fitting together. And the last face says "casi las siete y cuarto", almost quarter past seven, the way a person would.'],
+      es: ['Miras el reloj para saber la hora y acabas viendo los pasos, dos correos y un anillo a medio cerrar. Minutero Lento es para quien se lo quitó por eso. Lo que cambia es la pregunta: cuánto queda de luz, si es pronto o es tarde, cuánto falta para la hora en punto o qué hora es para alguien que vive lejos.', 'Cada pregunta se lee a su manera. Las cifras se echan hacia atrás si vas con tiempo y hacia delante si llegas tarde. La próxima hora es un número roto que va encajando. Y la última esfera pone "casi las siete y cuarto", como lo diría una persona.'],
+      en: ['You check your watch for the time and end up looking at your steps, two emails and a half-closed ring. Minutero Lento is for people who took theirs off because of that. What changes is the question: how much daylight is left, whether it is early or late, how long until the hour, or what time it is for someone far away.', 'Each question reads in its own way. The digits lean back if you have time to spare and forward if you are running late. The next hour is a broken number slowly fitting together. And the last face says "casi las siete y cuarto", almost quarter past seven, the way a person would.'],
     },
     play: { es: 'Está en hora. Adelanta el día y cambia de esfera.', en: 'It is showing your time. Move the day forward and switch faces.' },
+    includes: { es: 'Seis esferas que funcionan, marca, web, vídeo y caja.', en: 'Six working faces, brand, website, video and box.' },
     images: [['01', 'Las seis esferas', 'The six faces'], ['02', 'La web para probarlas', 'The site to try them on'], ['03', 'La caja', 'The box'], ['04', 'Un día entero en cada esfera', 'A whole day on each face'], ['05', 'Siempre encendido, casi apagado', 'Always on, almost off']],
   },
   {
@@ -124,18 +133,20 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
       en: ['It is three A4 sheets: a station, a carriage and a locomotive called La Cabra, the goat. Side by side they form a single landscape. The top half is the shore and the bottom half its reflection, which rises and turns upright as you fold.', 'The sun in the sky is the boiler door. Before you glue it you can see the fire painted inside. After that it stays shut, and only whoever built the train knows it is there.'],
     },
     play: { es: 'Mueve el control y el papel se dobla. Tarda un poco en cargar.', en: 'Move the slider and the paper folds. It takes a moment to load.' },
+    includes: { es: 'Diseño del recortable, ilustración, sobre, vista 3D, animación y sonido.', en: 'Papercraft design, illustration, envelope, 3D view, animation and sound.' },
     images: [['01', 'El tren sobre sus pliegos', 'The train on its sheets'], ['02', 'Un solo paisaje en tres hojas', 'One landscape across three sheets'], ['03', 'El fuego de la caldera', 'The fire in the boiler'], ['04', 'El sobre', 'The envelope'], ['05', 'La vista 3D', 'The 3D view']],
   },
   {
     id: 'catorce-horas', grupo: 'probar',
     description: { es: 'La carta de un restaurante de guisos es una regla impresa en una tira de 1,41 metros. Cada hora de fuego ocupa diez centímetros.', en: 'The menu of a stew restaurant is a ruler printed on a strip 1.41 metres long. Every hour on the stove takes up ten centimetres.' },
-    note: { es: 'El restaurante, los platos y los precios son inventados.', en: 'The restaurant, the dishes and the prices are made up.' },
+    note: { es: 'El restaurante, los platos y los precios son inventados. Los tiempos salen de recetas publicadas, menos las catorce horas del rabo, que son una estimación.', en: 'The restaurant, the dishes and the prices are made up. Cooking times come from published recipes, except the fourteen hours for the oxtail, which are an estimate.' },
     idea: { es: 'Si un guiso tarda catorce horas, que se note en el papel. La carta mide lo que tarda la cocina.', en: 'If a stew takes fourteen hours, the paper should show it. The menu is as long as the cooking.' },
     text: {
       es: ['Los boquerones, que tardan tres minutos, son lo primero que se lee. El rabo de toro está al final. Entre la manzana asada y el rabo hay cuarenta centímetros sin nada escrito: son las cuatro horas que los separan. La letra también se cocina, y va cogiendo peso y anchura hasta el último plato.', 'La regla sigue en la mesa. El mantel mide la sobremesa y la cuenta sale tan larga como tu plato más lento. En el móvil, la carta mira el reloj y dice qué ollas están ya en el fuego.'],
       en: ['The fried anchovies, three minutes, are the first thing you read. The oxtail is at the very end. Between the baked apple and the oxtail there are forty centimetres of blank paper: the four hours between them. The type cooks too, gaining weight and width until the last dish.', 'The ruler carries on across the table. The placemat measures the long talk after lunch and the bill is as long as your slowest dish. On a phone, the menu checks the clock and tells you which pots are already on.'],
     },
     play: { es: 'Baja por la carta. Según la hora, verás qué hay ya en el fuego.', en: 'Scroll down the menu. Depending on the time, you will see what is already cooking.' },
+    includes: { es: 'Nombre, identidad, textos, carta impresa, carta web y rótulo.', en: 'Naming, identity, copy, printed menu, web menu and sign.' },
     images: [['01', 'La mesa entera', 'The whole table'], ['04', 'Mantel, posavasos y cuenta', 'Placemat, coasters and bill'], ['02', 'La primera hora', 'The first hour'], ['03', 'La carta en el móvil', 'The menu on a phone'], ['05', 'El rótulo', 'The sign']],
   },
   {
@@ -148,18 +159,20 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
       en: ['When siblings look after their mother, almost everything is organised in a group chat where things get lost. The delicate moment is the handover: who is staying, what has happened and what is left to do.', 'Everyone has their own colour on the ring. To hand over, you drag your stretch, which follows your finger and closes around whoever is staying. Until they accept, it shows in stripes and you are still the one in charge.'],
     },
     play: { es: 'Arrastra tu tramo del anillo hasta otra persona.', en: 'Drag your stretch of the ring onto someone else.' },
+    includes: { es: 'Diseño de la app, identidad, prototipo que funciona y animación.', en: 'App design, identity, working prototype and animation.' },
     images: [['03', 'El gesto de pasar el turno', 'The handover gesture'], ['01', 'La nota para quien llega', 'A note for whoever comes next'], ['02', 'Historial y medicinas', 'History and medicines']],
   },
   {
     id: 'refugio-medianoche', grupo: 'probar', video: 'v',
     description: { es: 'Campaña para un refugio de gatos negros en la que el gato es una mancha y todo el carácter está en los ojos.', en: 'A campaign for a black cat shelter where the cat is a blot and all the character is in the eyes.' },
     note: { es: 'El refugio y sus gatos son inventados.', en: 'The shelter and its cats are made up.' },
-    idea: { es: 'Si no sale en la foto, enséñale los ojos.', en: 'If the cat does not show up in the photo, show its eyes.' },
+    idea: { es: 'Si el gato no sale en la foto, que se le vean los ojos.', en: 'If the cat does not show up in the photo, show its eyes.' },
     text: {
       es: ['Un gato negro sale mal en las fotos del móvil: se ve una mancha. La campaña parte de ahí. Cada gato es una silueta plana y los ojos son huecos por los que asoma el color del fondo. La mirada cuenta cómo es: Asun te estudia, Matilde está ofendida, Albóndiga no piensa moverse.', 'Regaliz es tan largo que en el carrusel su cuerpo cruza todas las láminas. En el reel, a oscuras, solo hay ojos. Y el refugio se queda con una plantilla para hacer el cartel de cada gato nuevo.'],
       en: ['A black cat comes out badly in phone photos: all you see is a blot. The campaign starts there. Each cat is a flat silhouette, and the eyes are holes where the background colour shows through. The look tells you who they are: Asun is studying you, Matilde is offended, Albóndiga is not going anywhere.', 'Regaliz is so long that the body runs through every slide of the carousel. In the reel, in the dark, there are only eyes. And the shelter keeps a template to make a poster for every new cat.'],
     },
     play: { es: 'Elige postura, color y mirada, y ponle nombre a tu gato.', en: 'Pick a pose, a colour and a look, and name your cat.' },
+    includes: { es: 'Logotipo, ilustración, textos, carteles, carrusel, reel y plantilla para el refugio.', en: 'Logo, illustration, copy, posters, carousel, reel and a template for the shelter.' },
     images: [['01', 'Un cartel por gato', 'One poster per cat'], ['02', 'Regaliz, a lo largo del carrusel', 'Regaliz, all along the carousel'], ['03', 'En historias', 'In stories'], ['04', 'Anuncio', 'Ad']],
   },
   {
@@ -171,6 +184,7 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
       es: ['Por la mañana lo llenan panes, tazas y cubiertos. En los informativos, doce bloques que encajan justos. En deporte, pelotas que rebosan. De madrugada nadie lo toca: una lámpara se balancea ante unos trastos y su sombra lo dibuja en la pared.', 'El peso sale de una simulación con el roce y el rebote de cada material, guiada para que las tres últimas piezas caigan a tiempo. Las tres notas finales son las tres piezas del logotipo, y en cada franja las toca un instrumento distinto.'],
       en: ['In the morning it fills up with bread, cups and cutlery. For the news, twelve blocks that fit exactly. For sport, balls that spill over. Late at night nobody touches it: a lamp swings in front of some junk and the shadow draws it on the wall.', 'The weight comes from a simulation of how each material rubs and bounces, guided so the last three pieces land on time. The three closing notes are the three pieces of the logo, and a different instrument plays them in each slot.'],
     },
+    includes: { es: 'Logotipo, cuatro cortinillas 3D con sonido, rótulos y guía de emisión.', en: 'Logo, four 3D idents with sound, lower thirds and broadcast guide.' },
     images: [['01', 'Deporte', 'Sport'], ['02', 'Informativos', 'News'], ['03', 'Cine de madrugada', 'Late-night film'], ['04', 'Rótulo y mosca', 'Lower third and channel bug'], ['05', 'Fichas de programa', 'Programme cards']],
   },
   {
@@ -182,6 +196,7 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
       es: ['Primero hay un baile completo para cada canción, con su falda y sus mangas. Luego cada punto de la pantalla lee ese baile en un momento diferente. Según el orden en que se lea, la bailarina se vuelve una cinta, tres cabos que se cruzan, una peonza o una hoguera.', 'Cada bucle dura un número entero de compases y el centro de abajo se queda a oscuras para que se vea a quien canta. El técnico recibe una hoja con el tempo, las entradas y qué hacer si algo falla.'],
       en: ['First there is a full dance for each song, skirt and sleeves included. Then every point on the screen reads that dance at a different moment. Depending on the order, the dancer becomes a ribbon, three crossing strands, a spinning top or a bonfire.', 'Each loop lasts a whole number of bars and the lower centre stays dark so you can see who is singing. The technician gets a sheet with the tempo, the cues and what to do if something fails.'],
     },
+    includes: { es: 'Cinco bucles para pantalla, música, hoja técnica, cartel y acreditaciones.', en: 'Five screen loops, music, technical sheet, poster and passes.' },
     images: [['02', 'Prende, a 150 pulsaciones', 'Prende, at 150 bpm'], ['01', 'Los cinco bucles', 'The five loops'], ['05', 'Acreditaciones', 'Passes'], ['03', 'La peonza, en cuatro momentos', 'The spinning top, at four moments'], ['04', 'Cartel de gira', 'Tour poster']],
   },
   {
@@ -193,6 +208,7 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
       es: ['"El pulpo prieto aprieta al perro y el perro preso lame al pulpo." La frase acaba donde empieza, así que se puede repetir sin parar, y el vídeo hace justo eso. Despacio, luego más rápido y luego demasiado rápido, hasta que las letras se anudan y toca volver a empezar.', 'En rosa está solo lo que la lengua toca en ese momento. La misma partitura mueve las letras y toca la percusión: el cajón hace las pes, los bongos las erres y la cabasa las eses. Sin sonido se entiende igual.'],
       en: ['"El pulpo prieto aprieta al perro y el perro preso lame al pulpo": the octopus squeezes the dog and the dog licks the octopus. The sentence ends where it starts, so you can repeat it forever, and that is what the video does. Slowly, then faster, then too fast, until the letters tie themselves in a knot and you have to start again.', 'Pink marks only what the tongue is touching at that moment. The same score moves the letters and plays the percussion: the cajón does the Ps, the bongos the Rs and the cabasa the Ss. It still makes sense on mute.'],
     },
+    includes: { es: 'Trabalenguas, animación tipográfica, sonido, tres carteles y logotipo.', en: 'Tongue twisters, kinetic type, sound, three posters and logo.' },
     images: [['03', 'El atasco', 'The jam'], ['01', 'Los carteles en la calle', 'The posters on the street'], ['04', 'Un cartel por sonido', 'One poster per sound'], ['02', 'El vídeo, paso a paso', 'The video, step by step']],
   },
   {
@@ -204,6 +220,7 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
       es: ['Una partida rápida se decide por el reloj, y en pantalla casi nunca se nota. Aquí el bloque naranja marca a quién le corre el tiempo. Cuando un jugador pulsa, el bloque cruza al otro lado. Por debajo de diez segundos empieza a crecer con cada segundo que cae.', 'El mismo cruce mueve el logotipo, la transición, los rótulos y hasta la clasificación cuando alguien adelanta. A cada jugada la acompaña una frase corta para quien no sabe leer la notación.'],
       en: ['Fast chess is decided by the clock, and on screen you hardly ever feel it. Here the orange block shows whose time is running. When a player hits the clock, the block crosses over. Under ten seconds it starts growing with every second that falls.', 'The same crossing moves the logo, the transition, the lower thirds and even the standings when someone climbs. Every move comes with a short sentence for people who cannot read chess notation.'],
     },
+    includes: { es: 'Identidad, presentación, rótulos, clasificación, sonido y marcador para OBS.', en: 'Identity, opening, lower thirds, standings, sound and scoreboard for OBS.' },
     images: [['01', 'El marcador, con un segundo en el reloj', 'The scoreboard, one second left'], ['02', 'Jaque mate enrocando', 'Checkmate by castling'], ['03', 'Presentación', 'Opening card'], ['04', 'Clasificación', 'Standings'], ['05', 'Ganadora', 'Winner']],
   },
   {
@@ -215,6 +232,7 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
       es: ['En una resonancia hay que quedarse quieto dentro de un tubo que hace muchísimo ruido. El cuento lo dice tal cual, y les pone cara a los ruidos: Toc llama a la puerta, Zum solo se sabe una nota, Brrr tiembla, Pi se oye desde la calle y Clanc siempre entra cayéndose.', 'Lola es el público. Si se le escapa un pie, la banda se lía y empieza otra vez, sin regañar a nadie. La misma banda sale del libro a la animación, a las pegatinas y a la pared de la sala.'],
       en: ['In an MRI you have to keep still inside a tube that makes an awful lot of noise. The book says so plainly and gives each noise a face: Toc knocks on the door, Zum only knows one note, Brrr shivers, Pi can be heard from the street and Clanc always falls in.', 'Lola is the audience. If a foot slips, the band gets muddled and starts again, and nobody gets told off. The same band leaves the book for the animation, the stickers and the wall of the scan room.'],
     },
+    includes: { es: 'Texto, ilustración, diseño del libro, animación, pegatinas y vinilos para la sala.', en: 'Story, illustration, book design, animation, stickers and wall graphics.' },
     images: [['01', 'Toda la banda a la vez', 'The whole band at once'], ['02', 'La sala de resonancia', 'The scan room'], ['04', 'Pegatinas', 'Stickers'], ['03', 'Se le escapa un pie', 'A foot slips'], ['05', 'Y empiezan otra vez', 'And they start again']],
   },
   {
@@ -226,6 +244,7 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
       es: ['Es el día de la mudanza y cada cuarto va a su ritmo. En el salón el gato sigue dormido en el sofá. En la cocina ya hay una caja con los platos. Del cuarto pequeño quedan un calcetín, una pelota y la marca de los muebles en el papel de estrellas.', 'El último cuarto se ve vacío porque ahí se pliega la puerta trasera. Al abrirla contra el costado, su cara interior trae la cómoda, el cuadro y la estantería, cada cosa encima de su hueco. Las cajas, apiladas, también hacen una casa.'],
       en: ['It is moving day and every room goes at its own pace. In the living room the cat is still asleep on the sofa. In the kitchen there is already a box of plates. All that is left in the small bedroom is a sock, a ball and the outline of the furniture on the starry wallpaper.', 'The last room looks empty because the rear door folds back over it. Open it flat against the side and its inner face brings the chest of drawers, the picture and the shelves, each one over its own gap. Stack the boxes and they make a house too.'],
     },
+    includes: { es: 'Marca, ilustración, rotulación de la flota, cajas y vestuario.', en: 'Brand, illustration, fleet graphics, boxes and workwear.' },
     images: [['01', 'Con la puerta cerrada', 'With the door closed'], ['02', 'Con la puerta plegada', 'With the door folded back'], ['03', 'Los dos costados', 'Both sides'], ['04', 'Las cajas hacen una casa', 'The boxes make a house'], ['05', 'Plano de la flota', 'Fleet plan']],
   },
   {
@@ -237,6 +256,7 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
       es: ['En la balda gourmet casi todo es papel crema, grabado antiguo y letra de época. Aquí se buscaba reconocer la marca a tres metros y distinguir cada producto sin leer.', 'Cada lata lleva líneas horizontales que se abren y engordan al pasar por un pulpo, unas navajas o un bonito. No hay contorno: el animal aparece por lo que les pasa a las líneas. En los estuches salen por los lados a la misma altura, así que al ponerlos juntos el dibujo sigue de uno a otro.'],
       en: ['On the gourmet shelf almost everything is cream paper, old engravings and period lettering. The goal here was to recognise the brand from three metres away and tell each product apart without reading.', 'Each tin carries horizontal lines that open and thicken as they pass over an octopus, some razor clams or a tuna. There is no outline: the animal appears because of what happens to the lines. On the boxes they run off the sides at the same height, so the drawing carries on from one to the next.'],
     },
+    includes: { es: 'Identidad, ilustración, seis latas con su estuche, troqueles y pack de regalo.', en: 'Identity, illustration, six tins with their boxes, die lines and gift pack.' },
     images: [['01', 'Lata y estuche', 'Tin and box'], ['02', 'La gama', 'The range'], ['03', 'Pack de regalo', 'Gift pack'], ['04', 'Una segunda tinta por producto', 'A second ink for each product']],
   },
 ];

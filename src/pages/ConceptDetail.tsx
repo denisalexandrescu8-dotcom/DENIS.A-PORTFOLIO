@@ -117,6 +117,7 @@ export default function ConceptDetail() {
             <p className="lg:col-span-5 text-2xl sm:text-3xl font-display font-medium leading-snug tracking-[-0.02em] text-[var(--ink)]">{c.idea[l]}</p>
             <div className="lg:col-span-7 space-y-5 text-base md:text-lg font-light leading-relaxed text-[var(--muted)] max-w-[65ch]">
               {c.text[l].map((p) => <p key={p}>{p}</p>)}
+              <p><span className="font-medium text-[var(--ink)]">{es ? 'Qué incluye:' : 'What it includes:'}</span> {c.includes[l]}</p>
             </div>
           </div>
 
