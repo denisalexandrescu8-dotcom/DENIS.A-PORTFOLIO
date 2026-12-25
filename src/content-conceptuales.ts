@@ -46,6 +46,19 @@ const DATOS: Omit<Conceptual, 'name' | 'category'>[] = [
     images: [['01', 'Dos barcos y una sola luz', 'Two ships, one light'], ['02', 'Barcos, objetos y personajes', 'Ships, objects and characters'], ['03', 'La radio, a mitad de noche', 'The radio, halfway through the night'], ['04', 'En el móvil', 'On a phone'], ['05', 'El amanecer', 'Sunrise']],
   },
   {
+    id: 'tu-veras', grupo: 'probar', video: 'h',
+    description: { es: 'Un sistema para reloj que no agobia. Si has dormido poco, la manta no llega a los pies. Si suena la alarma, un ojo se abre a medias y dice «tú verás».', en: 'A watch system that leaves you alone. Sleep too little and the blanket does not reach your feet. When the alarm goes off, an eye half opens and says «tú verás», which is Spanish for “up to you”.' },
+    note: { es: 'El sistema es un prototipo para el navegador y los datos son inventados.', en: 'The system is a browser prototype and the data is made up.' },
+    idea: { es: 'Cada dato es una postura, y se entiende antes de leerlo.', en: 'Every piece of data is a posture, and you get it before you read it.' },
+    text: {
+      es: ['Los relojes inteligentes mandan mucho: levántate, respira, cierra los anillos. Tú Verás te cuenta cómo va la cosa y lo deja en tus manos. La chaqueta se sube la cremallera cuando refresca y la batería se va tumbando hasta que avisa de que aguanta hasta la cena.', 'La hora se dice como la diría cualquiera, «las nueve menos veinte», y la frase se inclina según avanzan los minutos. Si necesitas la cifra exacta, tocas y se pone recta. Cada giro de la corona es una pregunta y cada color, una función.'],
+      en: ['Smartwatches give a lot of orders: stand up, breathe, close your rings. Tú Verás tells you how things are going and leaves the rest to you. The jacket zips itself up when it gets chilly, and the battery slowly lies down until it warns you it will last until dinner.', 'The time is told the way anyone would say it, “twenty to nine”, and the sentence tilts as the minutes go by. If you need the exact figure, tap and it straightens up. Each turn of the crown is a question and each colour is a function.'],
+    },
+    play: { es: 'Arrastra la pantalla y toca lo que veas. También puedes pasar un día entero.', en: 'Drag the screen and tap whatever you see. You can also run through a whole day.' },
+    includes: { es: 'Identidad, diseño de producto, ocho pantallas animadas, prototipo, 3D, vídeo y sonido.', en: 'Identity, product design, eight animated screens, prototype, 3D, video and sound.' },
+    images: [['01', 'Las ocho pantallas', 'The eight screens'], ['02', 'Con cuatro horas de sueño', 'After four hours of sleep'], ['03', 'Los mensajes y el tiempo', 'Messages and weather'], ['04', 'La frase se inclina con los minutos', 'The sentence tilts with the minutes']],
+  },
+  {
     id: 'cueva-murcielaga', grupo: 'probar', video: 'h',
     description: { es: 'Una sala a oscuras en la que cada toque es un chasquido y la cueva aparece por donde pasa el eco.', en: 'A dark room where every touch is a click and the cave appears wherever the echo travels.' },
     note: { es: 'La cueva y su centro de visitantes no existen. Los datos sobre murciélagos son reales.', en: 'The cave and its visitor centre do not exist. The facts about bats are real.' },

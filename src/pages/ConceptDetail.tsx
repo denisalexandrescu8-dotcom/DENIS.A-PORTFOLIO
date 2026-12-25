@@ -13,7 +13,7 @@ import NotFound from './NotFound';
 const FRAME = 'relative w-full overflow-hidden rounded-2xl [corner-shape:squircle] bg-[#e9e9e6]';
 
 // Solo se ofrece AV1 donde pesa menos que el H.264
-const AV1 = new Set<string>(['canal-doce', 'chaparron', 'conservas-nordesia', 'cuerpo-electrico', 'cueva-murcielaga', 'germen', 'la-hora-prestada', 'minutero-lento', 'ultimo-faro', 'via-estrecha']);
+const AV1 = new Set<string>(['canal-doce', 'chaparron', 'conservas-nordesia', 'cuerpo-electrico', 'cueva-murcielaga', 'germen', 'la-hora-prestada', 'minutero-lento', 'tu-veras', 'ultimo-faro', 'via-estrecha']);
 
 export default function ConceptDetail() {
   const { slug } = useParams();

@@ -2,6 +2,7 @@
 export const CONCEPT_INDEX: { id: string; name: string; category: { es: string; en: string }; preview?: true }[] = [
   { id: 'canal-doce', name: 'Canal Doce', category: { es: 'Motion graphics para televisión', en: 'Motion graphics for television' }, preview: true },
   { id: 'ultimo-faro', name: 'Último Faro', category: { es: 'Videojuego', en: 'Video game' }, preview: true },
+  { id: 'tu-veras', name: 'Tú Verás', category: { es: 'Sistema para reloj, interfaz y motion', en: 'Watch system, interface and motion' }, preview: true },
   { id: 'ferreteria-sinfin', name: 'Ferretería Sinfín', category: { es: 'Iconos y buscador', en: 'Icons and search' } },
   { id: 'conservas-nordesia', name: 'Conservas Nordesía', category: { es: 'Packaging e identidad', en: 'Packaging and identity' }, preview: true },
   { id: 'cuerpo-electrico', name: 'Cuerpo Eléctrico', category: { es: 'Visuales para directo', en: 'Live visuals' }, preview: true },

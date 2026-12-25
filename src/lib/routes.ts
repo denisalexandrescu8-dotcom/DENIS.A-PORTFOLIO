@@ -28,6 +28,7 @@ for (const p of PROJECTS) {
 // Proyectos conceptuales: el id es también el slug en los dos idiomas. Los textos viven en content-conceptuales.ts.
 export const CONCEPT_IDS = [
   'ultimo-faro',
+  'tu-veras',
   'cueva-murcielaga',
   'ferreteria-sinfin',
   'germen',
