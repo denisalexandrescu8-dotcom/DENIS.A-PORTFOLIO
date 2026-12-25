@@ -247,7 +247,7 @@
   "archive": {
     "title": "Project",
     "titleHighlight": "Archive",
-    "subtitle": "Client work: visual identities, graphic campaigns and video.",
+    "subtitle": "Client work and my own products: visual identities, graphic campaigns, video and apps.",
     "projects": [
       {
         "id": "tabletop-creator",
@@ -671,6 +671,182 @@
         ],
         "seoTitle": "Teros: motion graphics for an AI product | Denis Alexandrescu",
         "seoDescription": "Animated graphics for the tutorials of Teros, an AI agent platform: voice notes, agent cards and flows that explain what you can’t see on screen."
+      },
+      {
+        "id": "zonely",
+        "slug": "zonely",
+        "year": "2026",
+        "client": "Personal project",
+        "project": "Zonely",
+        "category": "Digital Product & Motion Graphics",
+        "image": "/projects/cards/zonely.jpg",
+        "hero": "/projects/cards/zonely.jpg",
+        "share": "/projects/zonely/thumb.jpg",
+        "gallery": [
+          "/projects/cards/zonely.jpg",
+          "/projects/zonely/zonely.mp4",
+          "/projects/zonely/ventana-a-lo-ancho.jpg",
+          "/projects/zonely/repartos.jpg",
+          "/projects/zonely/editor.jpg",
+          "/projects/zonely/atajos.jpg"
+        ],
+        "sections": [
+          {
+            "title": "In motion",
+            "text": "A line of text runs across the entire monitor and the camera has to chase it. One shortcut puts it in its zone.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/zonely/zonely.mp4",
+                "caption": "Presentation video"
+              }
+            ]
+          },
+          {
+            "title": "The same window, in its place",
+            "text": "Above, at full width. Below, in its zone, with room for everything else.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/zonely/ventana-a-lo-ancho.jpg"
+              }
+            ]
+          },
+          {
+            "title": "A layout for each task",
+            "text": "Writing, reviewing and editing call for different layouts on the same monitor.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/zonely/repartos.jpg"
+              }
+            ]
+          },
+          {
+            "title": "Editor and shortcuts",
+            "text": "Zones are split and adjusted with the mouse. From then on, the keyboard does the work.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/zonely/editor.jpg",
+                "caption": "Profile editor"
+              },
+              {
+                "src": "/projects/zonely/atajos.jpg",
+                "caption": "Shortcuts on macOS"
+              }
+            ]
+          }
+        ],
+        "description": "A desktop app that splits a wide monitor into zones and puts each window in its place with a shortcut.",
+        "role": "Concept, product, interface, identity and video",
+        "startingPoint": "On a very wide monitor, maximizing a window makes it worse: lines of text run across the whole desk and everything else gets covered. I wanted to use mine as if it were several screens.",
+        "idea": "A wide monitor is several screens, as long as the windows know where to go.",
+        "execution": [
+          "Zonely divides the screen into zones and places windows in them, with a keyboard shortcut or by dragging. Each layout is saved as a profile: one for writing, one for reviewing, one for editing video. A shortcut opens the picker and one click applies it.",
+          "The logo is a screen split in three, and the presentation starts there: three windows form it on the cover, and the video ends when the monitor’s zones turn into it.",
+          "It is open source. The Windows version is the most mature; the macOS one is recent and still experimental."
+        ],
+        "deliverables": [
+          "Desktop app for Windows and macOS",
+          "Panel and zone editor interface",
+          "Logo and identity",
+          "Presentation video"
+        ],
+        "seoTitle": "Zonely: window manager for wide monitors | Denis Alexandrescu",
+        "seoDescription": "Zonely splits an ultrawide monitor into zones and places each window with a shortcut. Personal project: product, interface, identity and video."
+      },
+      {
+        "id": "finanzas",
+        "slug": "finanzas",
+        "year": "2026",
+        "client": "Personal project",
+        "project": "Finanzas",
+        "category": "Digital Product & Motion Graphics",
+        "image": "/projects/cards/finanzas.jpg",
+        "hero": "/projects/cards/finanzas.jpg",
+        "share": "/projects/finanzas/thumb.jpg",
+        "gallery": [
+          "/projects/cards/finanzas.jpg",
+          "/projects/finanzas/una-cifra.jpg",
+          "/projects/finanzas/finanzas.mp4",
+          "/projects/finanzas/apuntar-un-gasto.jpg",
+          "/projects/finanzas/claro-y-oscuro.jpg",
+          "/projects/finanzas/escritorio.jpg"
+        ],
+        "sections": [
+          {
+            "title": "The math nobody does",
+            "text": "What is in the account, minus what is still to be charged.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/finanzas/una-cifra.jpg"
+              }
+            ]
+          },
+          {
+            "title": "In motion",
+            "text": "The number drops with every charge until it settles inside the app. Tap the phone to hear it.",
+            "layout": "phones",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/finanzas/finanzas.mp4",
+                "caption": "Presentation video"
+              }
+            ]
+          },
+          {
+            "title": "Logging an expense",
+            "text": "Amount, what it was, done: the category picks itself and the number updates.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/finanzas/apuntar-un-gasto.jpg"
+              }
+            ]
+          },
+          {
+            "title": "Light, dark and desktop",
+            "text": "The same data on your phone and on your computer.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/finanzas/claro-y-oscuro.jpg",
+                "caption": "Month and net worth"
+              },
+              {
+                "src": "/projects/finanzas/escritorio.jpg",
+                "caption": "Desktop version"
+              }
+            ]
+          }
+        ],
+        "description": "A personal finance app that opens with a single number: what you can spend this month.",
+        "role": "Concept, product, interface and video",
+        "startingPoint": "Your bank balance is misleading: it still includes the gym fee due on the 22nd and the music subscription on the 27th. To know if you can afford something, you have to do the math in your head.",
+        "idea": "Your bank balance says what you have. This app says what you have left to spend.",
+        "execution": [
+          "The app subtracts upcoming charges before showing you anything and opens with the result. Below it is the minimum you need to decide: how much is left for today, how much per day, and whether you are above or below your usual pace.",
+          "To log an expense, you type the amount and what it was. The app detects the category from what you have logged before, and the number drops when you save.",
+          "The look is black, warm white and very little color, reserved for what goes up, what goes down and progress. The data shown in the images is made up."
+        ],
+        "deliverables": [
+          "App for phone and desktop",
+          "Light and dark interface",
+          "Icon",
+          "Presentation video"
+        ],
+        "seoTitle": "Finanzas: expense tracking app design | Denis Alexandrescu",
+        "seoDescription": "A personal finance app that opens with a single number: what you can spend this month. Personal project: product, interface and video."
       },
       {
         "id": "conef-2025",

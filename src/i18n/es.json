@@ -247,7 +247,7 @@
   "archive": {
     "title": "Archivo de",
     "titleHighlight": "Proyectos",
-    "subtitle": "Trabajo para clientes: identidades visuales, campañas gráficas y vídeo.",
+    "subtitle": "Trabajo para clientes y productos propios: identidades visuales, campañas gráficas, vídeo y apps.",
     "projects": [
       {
         "id": "tabletop-creator",
@@ -671,6 +671,182 @@
         ],
         "seoTitle": "Teros: motion graphics para una app de IA | Denis Alexandrescu",
         "seoDescription": "Gráficos animados para los tutoriales de Teros, una plataforma de agentes de IA: notas de voz, fichas de agente y flujos que explican lo que no se ve."
+      },
+      {
+        "id": "zonely",
+        "slug": "zonely",
+        "year": "2026",
+        "client": "Proyecto personal",
+        "project": "Zonely",
+        "category": "Producto digital y motion graphics",
+        "image": "/projects/cards/zonely.jpg",
+        "hero": "/projects/cards/zonely.jpg",
+        "share": "/projects/zonely/thumb.jpg",
+        "gallery": [
+          "/projects/cards/zonely.jpg",
+          "/projects/zonely/zonely.mp4",
+          "/projects/zonely/ventana-a-lo-ancho.jpg",
+          "/projects/zonely/repartos.jpg",
+          "/projects/zonely/editor.jpg",
+          "/projects/zonely/atajos.jpg"
+        ],
+        "sections": [
+          {
+            "title": "En movimiento",
+            "text": "Una línea de texto cruza el monitor entero y la cámara tiene que perseguirla. Un atajo la mete en su zona.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/zonely/zonely.mp4",
+                "caption": "Vídeo de presentación"
+              }
+            ]
+          },
+          {
+            "title": "La misma ventana, en su sitio",
+            "text": "Arriba, a todo lo ancho. Abajo, en su zona, con sitio para lo demás.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/zonely/ventana-a-lo-ancho.jpg"
+              }
+            ]
+          },
+          {
+            "title": "Un reparto para cada cosa",
+            "text": "Escribir, repasar y montar piden repartos distintos en el mismo monitor.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/zonely/repartos.jpg"
+              }
+            ]
+          },
+          {
+            "title": "Editor y atajos",
+            "text": "Las zonas se dividen y se ajustan con el ratón. Después, todo se maneja con el teclado.",
+            "layout": "grid",
+            "columns": 2,
+            "items": [
+              {
+                "src": "/projects/zonely/editor.jpg",
+                "caption": "Editor de perfiles"
+              },
+              {
+                "src": "/projects/zonely/atajos.jpg",
+                "caption": "Atajos en macOS"
+              }
+            ]
+          }
+        ],
+        "description": "Una app de escritorio que reparte un monitor ancho en zonas y coloca cada ventana en la suya con un atajo.",
+        "role": "Idea, producto, interfaz, identidad y vídeo",
+        "startingPoint": "En un monitor muy ancho, maximizar una ventana la empeora: las líneas de texto cruzan la mesa entera y todo lo demás queda tapado. Quería usar el mío como si fueran varias pantallas.",
+        "idea": "Un monitor ancho son varias pantallas si las ventanas saben dónde ponerse.",
+        "execution": [
+          "Zonely divide la pantalla en zonas y coloca las ventanas en ellas, con un atajo de teclado o arrastrando. Cada reparto se guarda como un perfil: uno para escribir, otro para repasar, otro para montar vídeo. Un atajo abre el selector y un clic lo aplica.",
+          "El logo es una pantalla repartida en tres, y la presentación parte de ahí: en la portada lo forman tres ventanas y el vídeo termina cuando las zonas del monitor se convierten en él.",
+          "Es de código abierto. La versión de Windows es la más madura; la de macOS es reciente y todavía experimental."
+        ],
+        "deliverables": [
+          "App de escritorio para Windows y macOS",
+          "Interfaz del panel y del editor de zonas",
+          "Logotipo e identidad",
+          "Vídeo de presentación"
+        ],
+        "seoTitle": "Zonely: app para dividir un monitor ancho | Denis Alexandrescu",
+        "seoDescription": "Zonely reparte un monitor ultrapanorámico en zonas y coloca cada ventana con un atajo. Proyecto personal: producto, interfaz, identidad y vídeo."
+      },
+      {
+        "id": "finanzas",
+        "slug": "finanzas",
+        "year": "2026",
+        "client": "Proyecto personal",
+        "project": "Finanzas",
+        "category": "Producto digital y motion graphics",
+        "image": "/projects/cards/finanzas.jpg",
+        "hero": "/projects/cards/finanzas.jpg",
+        "share": "/projects/finanzas/thumb.jpg",
+        "gallery": [
+          "/projects/cards/finanzas.jpg",
+          "/projects/finanzas/una-cifra.jpg",
+          "/projects/finanzas/finanzas.mp4",
+          "/projects/finanzas/apuntar-un-gasto.jpg",
+          "/projects/finanzas/claro-y-oscuro.jpg",
+          "/projects/finanzas/escritorio.jpg"
+        ],
+        "sections": [
+          {
+            "title": "La cuenta que nadie echa",
+            "text": "Lo que hay en la cuenta, menos lo que todavía te van a cobrar.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/finanzas/una-cifra.jpg"
+              }
+            ]
+          },
+          {
+            "title": "En movimiento",
+            "text": "La cifra baja con cada cobro hasta quedarse dentro de la app. Toca el móvil para escucharlo.",
+            "layout": "phones",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/finanzas/finanzas.mp4",
+                "caption": "Vídeo de presentación"
+              }
+            ]
+          },
+          {
+            "title": "Apuntar un gasto",
+            "text": "Importe, qué era y listo: la categoría se elige sola y la cifra se actualiza.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/finanzas/apuntar-un-gasto.jpg"
+              }
+            ]
+          },
+          {
+            "title": "Claro, oscuro y escritorio",
+            "text": "Los mismos datos en el móvil y en el ordenador.",
+            "layout": "wide",
+            "columns": 1,
+            "items": [
+              {
+                "src": "/projects/finanzas/claro-y-oscuro.jpg",
+                "caption": "El mes y el patrimonio"
+              },
+              {
+                "src": "/projects/finanzas/escritorio.jpg",
+                "caption": "Versión de escritorio"
+              }
+            ]
+          }
+        ],
+        "description": "Una app de finanzas personales que abre con una sola cifra: lo que puedes gastar este mes.",
+        "role": "Idea, producto, interfaz y vídeo",
+        "startingPoint": "El saldo del banco engaña: incluye el gimnasio que te cobran el 22 y la música del 27. Para saber si puedes permitirte algo, tienes que echar la cuenta de cabeza.",
+        "idea": "El saldo del banco dice lo que tienes. Esta app dice lo que te queda para gastar.",
+        "execution": [
+          "La app resta los cobros que aún no han llegado antes de enseñarte nada y abre con el resultado. Debajo está lo mínimo para decidir: cuánto queda para hoy, cuánto por día y si vas por encima o por debajo de tu ritmo.",
+          "Para apuntar un gasto escribes el importe y qué era. La app detecta la categoría con lo que has apuntado otras veces, y la cifra baja al guardar.",
+          "El aspecto es negro, blanco cálido y muy poco color, reservado para lo que sube, lo que baja y el progreso. Los datos que se ven en las imágenes son inventados."
+        ],
+        "deliverables": [
+          "App para móvil y escritorio",
+          "Interfaz en claro y oscuro",
+          "Icono",
+          "Vídeo de presentación"
+        ],
+        "seoTitle": "Finanzas: diseño de una app de gastos | Denis Alexandrescu",
+        "seoDescription": "App de finanzas personales que abre con una sola cifra: lo que puedes gastar este mes. Proyecto personal: producto, interfaz y vídeo."
       },
       {
         "id": "conef-2025",

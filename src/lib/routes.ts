@@ -79,6 +79,8 @@ export const LEGACY: Record<string, string> = Object.fromEntries([
 export const PROJECT_SERVICE: Record<string, string> = {
   'tabletop-creator': '/services/motion',
   'teros-motion': '/services/motion',
+  zonely: '/services/motion',
+  finanzas: '/services/motion',
   'arcade-shangoclub': '/services/motion',
   'vanguard-campaign': '/services/identity',
   'conef-2025': '/services/identity',

@@ -60,7 +60,7 @@ const DESK_SPOTS = [
   { x: 51, y: 74.5, w: 20.5, h: 13 }, // sugar sachet
 ]
 // Flagship work leads; the older projects stay out of the hero.
-const LEAD = ['tabletop-creator', 'vanguard-campaign', 'creator-pro-assets', 'teros-motion', 'conef-2025', 'techflow-web', 'luxe-wear-launch', 'templum-social'];
+const LEAD = ['tabletop-creator', 'vanguard-campaign', 'creator-pro-assets', 'teros-motion', 'conef-2025', 'techflow-web', 'luxe-wear-launch', 'templum-social', 'zonely', 'finanzas'];
 const order = (projects: Project[]) => [...projects].sort((a, b) => (LEAD.indexOf(a.id) + 1 || 99) - (LEAD.indexOf(b.id) + 1 || 99));
 const lead = (projects: Project[]) => order(projects).filter((p) => LEAD.includes(p.id));
 type Spot = { x: number; y: number; w: number; h: number };
